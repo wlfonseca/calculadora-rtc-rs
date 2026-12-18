@@ -3,6 +3,7 @@
 
 pub mod decimal;
 pub mod json;
+pub mod http;
 
 /// Crate version, printed by the binary.
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");
