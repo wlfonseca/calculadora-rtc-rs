@@ -1,0 +1,1 @@
+{"type":"http://rtc-regular/errors/erro-generico-validacao","title":"Erro genérico de validação","status":422,"detail":"A quantidade do Imposto Seletivo deve ser informada para alíquota ad rem","instance":"/api/calculadora/regime-geral","timestamp":"2026-12-18T22:26:18.370069452Z"}

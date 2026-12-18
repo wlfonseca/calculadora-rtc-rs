@@ -1,0 +1,1 @@
+{"type":"http://rtc-regular/errors/imposto-seletivo-nao-admitido-tipo-documento","title":"Imposto Seletivo não admitido pelo tipo de documento","status":422,"detail":"O tipo de documento fiscal (tpDoc) 62 não admite Imposto Seletivo, exigido para NCM de código 24021000","instance":"/api/calculadora/regime-geral","timestamp":"2026-12-18T22:26:22.828669827Z"}

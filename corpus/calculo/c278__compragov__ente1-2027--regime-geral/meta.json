@@ -1,0 +1,13 @@
+{
+  "status": 200,
+  "headers": {
+    "content-type": "application/json",
+    "x-calc-db-version": "V0059",
+    "x-calc-app-version": "1.6.1",
+    "x-warning-dados-simulados": "6",
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+  },
+  "grupo": "compragov",
+  "ramo": "compra governamental ente 1: pTransferenciaCBS em 2027, efetiva x bruta",
+  "lote": 4
+}

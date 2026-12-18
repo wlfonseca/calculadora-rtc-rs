@@ -5,7 +5,7 @@ Rotas com o context-path `/api`. `request.json` é o corpo byte a byte (mesmo pa
 Casos com `repete_de` repetem a mesma entrada de outro caso, para detectar não determinismo; `meta.json` registra `nao_deterministico` e `variacao_entre_repeticoes`. O `timestamp` dos ProblemDetail sempre varia (`variavel: ["timestamp"]`).
 `itens` = tamanho de `objetos`; `erros` = soma dos `erros` por item mais `errors` do corpo, ou 1 para ProblemDetail sem lista; na NFS-e `itens` = 1 quando há `baseCalculo`.
 
-Total: **254** casos.
+Total: **355** casos.
 
 ## Distribuição
 
@@ -14,17 +14,17 @@ Total: **254** casos.
 | rota | casos |
 |---|---|
 | `/api/calculadora/nfse/base-calculo` | 3 |
-| `/api/calculadora/observabilidade/regime-geral` | 63 |
-| `/api/calculadora/regime-geral` | 188 |
+| `/api/calculadora/observabilidade/regime-geral` | 83 |
+| `/api/calculadora/regime-geral` | 269 |
 
 ### Por status HTTP
 
 | status | casos |
 |---|---|
-| 200 | 150 |
-| 400 | 36 |
-| 404 | 16 |
-| 422 | 51 |
+| 200 | 226 |
+| 400 | 47 |
+| 404 | 18 |
+| 422 | 63 |
 | 500 | 1 |
 
 ### Rota x status
@@ -33,26 +33,26 @@ Total: **254** casos.
 |---|---|---|
 | `/api/calculadora/nfse/base-calculo` | 200 | 2 |
 | `/api/calculadora/nfse/base-calculo` | 400 | 1 |
-| `/api/calculadora/observabilidade/regime-geral` | 200 | 52 |
+| `/api/calculadora/observabilidade/regime-geral` | 200 | 71 |
 | `/api/calculadora/observabilidade/regime-geral` | 400 | 4 |
-| `/api/calculadora/observabilidade/regime-geral` | 422 | 6 |
+| `/api/calculadora/observabilidade/regime-geral` | 422 | 7 |
 | `/api/calculadora/observabilidade/regime-geral` | 500 | 1 |
-| `/api/calculadora/regime-geral` | 200 | 96 |
-| `/api/calculadora/regime-geral` | 400 | 31 |
-| `/api/calculadora/regime-geral` | 404 | 16 |
-| `/api/calculadora/regime-geral` | 422 | 45 |
+| `/api/calculadora/regime-geral` | 200 | 153 |
+| `/api/calculadora/regime-geral` | 400 | 42 |
+| `/api/calculadora/regime-geral` | 404 | 18 |
+| `/api/calculadora/regime-geral` | 422 | 56 |
 
 ### Por grupo
 
 | grupo | casos |
 |---|---|
 | classificacao | 75 |
-| componentes | 36 |
-| compragov | 3 |
+| componentes | 38 |
+| compragov | 41 |
 | datas | 34 |
-| desoneracao | 3 |
+| desoneracao | 12 |
 | diferimento | 3 |
-| is | 3 |
+| is | 55 |
 | itens | 3 |
 | json | 2 |
 | monofasia | 3 |
@@ -294,15 +294,116 @@ Nenhuma variação além do `timestamp` até agora.
 | c216__componentes__valor-negativo--regime-geral | `/api/calculadora/regime-geral` | 400 |  | 1 | componentes | @PositiveOrZero em componente |
 | c217__componentes__muitas-casas--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | componentes | arredondamento da soma dos componentes em 8 casas |
 | c218__componentes__nulos--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | componentes | componentes nulos são ignorados |
+| c219__componentes__com-is--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | componentes | componentes com grupo impostoSeletivo (baseIS) |
+| c220__componentes__com-is-base-diverge--regime-geral | `/api/calculadora/regime-geral` | 422 |  | 1 | componentes | REG-034 base do IS declarada diverge |
 | c221__is__com-calculo-padrao--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 200 | 1 | 0 | is | IS tratamento 1: ad valorem + ad rem |
+| c222__is__sem-aliquota-informada-ncm-sem-lei--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 200 | 1 | 1 | is | REG-035 incidência sem alíquota definida em lei |
+| c223__is__sem-grupo-is-ncm-com-incidencia--regime-geral | `/api/calculadora/regime-geral` | 422 |  | 1 | is | REG-013 incidência sem grupo impostoSeletivo |
+| c224__is__is-2026-nominais--regime-geral | `/api/calculadora/regime-geral` | 422 |  | 1 | is | REG-036 alíquota nominal de IS antes de 2027 |
+| c225__is__is-2026-sem-nominais--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | is | IS informado em 2026 sem incidência (ignorado) |
+| c226__is__aliq-so-ad-valorem--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | is | validação e cálculo das alíquotas nominais do IS |
+| c227__is__aliq-so-ad-valorem--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 200 | 1 | 0 | is | validação e cálculo das alíquotas nominais do IS |
+| c228__is__aliq-so-ad-rem--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 200 | 1 | 0 | is | validação e cálculo das alíquotas nominais do IS |
+| c229__is__aliq-zeros--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | is | validação e cálculo das alíquotas nominais do IS |
+| c230__is__aliq-acima-de-cem--regime-geral | `/api/calculadora/regime-geral` | 400 |  | 1 | is | validação e cálculo das alíquotas nominais do IS |
+| c231__is__aliq-acima-de-cem--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 200 | 1 | 1 | is | validação e cálculo das alíquotas nominais do IS |
+| c232__is__aliq-quatro-casas--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | is | validação e cálculo das alíquotas nominais do IS |
+| c233__is__aliq-adrem-grande--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | is | validação e cálculo das alíquotas nominais do IS |
 | c234__is__aliq-adrem-negativo--regime-geral | `/api/calculadora/regime-geral` | 400 |  | 1 | is | validação e cálculo das alíquotas nominais do IS |
+| c235__is__adrem-sem-unidade--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 200 | 1 | 1 | is | REG-023 adRem informado sem unidade |
+| c236__is__unidade-diferente-da-base--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | is | unidade do IS diferente da do banco |
+| c237__is__quantidade-is-10--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | is | quantidade do IS (não a do item) entra no ad rem |
+| c238__is__quantidade-is-10--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 200 | 1 | 0 | is | quantidade do IS (não a do item) entra no ad rem |
+| c239__is__quantidade-is-__RAW00001__--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | is | quantidade do IS (não a do item) entra no ad rem |
+| c240__is__quantidade-is-null--regime-geral | `/api/calculadora/regime-geral` | 422 |  | 1 | is | quantidade do IS (não a do item) entra no ad rem |
+| c241__is__quantidade-is-1--regime-geral | `/api/calculadora/regime-geral` | 400 |  | 1 | is | quantidade do IS (não a do item) entra no ad rem |
+| c242__is__base-ii-10-base-consistente--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | is | validarBaseCalculoLegado: REG-023/025/026/027 e derivação da base |
+| c243__is__base-ii-10-base-ausente--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 200 | 1 | 0 | is | validarBaseCalculoLegado: REG-023/025/026/027 e derivação da base |
+| c244__is__base-ii-10-base-inconsistente--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 200 | 1 | 1 | is | validarBaseCalculoLegado: REG-023/025/026/027 e derivação da base |
+| c245__is__base-ii-ausente-base-ausente--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | is | validarBaseCalculoLegado: REG-023/025/026/027 e derivação da base |
+| c246__is__base-ii-ausente-base-menor--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 200 | 1 | 1 | is | validarBaseCalculoLegado: REG-023/025/026/027 e derivação da base |
 | c247__is__base-ii-ausente-base-maior--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | is | validarBaseCalculoLegado: REG-023/025/026/027 e derivação da base |
+| c248__is__base-bcis-ausente--regime-geral | `/api/calculadora/regime-geral` | 400 |  | 1 | is | validarBaseCalculoLegado: REG-023/025/026/027 e derivação da base |
+| c249__is__base-bcis-zero--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | is | validarBaseCalculoLegado: REG-023/025/026/027 e derivação da base |
+| c250__is__cst-000-000001--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | is | CST/classificação do próprio grupo IS (tributo 1, tratamento 1) |
+| c251__is__cst-000-000002--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | is | CST/classificação do próprio grupo IS (tributo 1, tratamento 1) |
+| c252__is__cst-200-200001--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | is | CST/classificação do próprio grupo IS (tributo 1, tratamento 2) |
+| c253__is__cst-200-200001--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 200 | 1 | 0 | is | CST/classificação do próprio grupo IS (tributo 1, tratamento 2) |
+| c254__is__cst-100-100001--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | is | CST/classificação do próprio grupo IS (tributo 1, tratamento 2) |
+| c255__is__cst-300-300001--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | is | CST/classificação do próprio grupo IS (tributo 1, tratamento 2) |
+| c256__is__cst-400-400001--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | is | CST/classificação do próprio grupo IS (tributo 1, tratamento 2) |
+| c257__is__cst-600-600001--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | is | CST/classificação do próprio grupo IS (tributo 1, tratamento 2) |
+| c258__is__cst-000-999999--regime-geral | `/api/calculadora/regime-geral` | 404 |  | 1 | is | CST/classificação do próprio grupo IS (tributo 1, tratamento inexistente) |
+| c259__is__cst-999-000001--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 200 | 1 | 1 | is | CST/classificação do próprio grupo IS (tributo 1, tratamento inexistente) |
+| c260__is__cst-410-410001--regime-geral | `/api/calculadora/regime-geral` | 404 |  | 1 | is | CST/classificação do próprio grupo IS (tributo 1, tratamento inexistente) |
+| c261__is__ncm-bebida-22030000--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | is | incidência do IS por NCM/NBS (prefixo mais longo, exceções) |
+| c262__is__ncm-veiculo-87032100--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | is | incidência do IS por NCM/NBS (prefixo mais longo, exceções) |
+| c263__is__ncm-mineral-26011100--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | is | incidência do IS por NCM/NBS (prefixo mais longo, exceções) |
+| c264__is__ncm-ncm-sem-incidencia--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | is | incidência do IS por NCM/NBS (prefixo mais longo, exceções) |
+| c265__is__ncm-servico-nbs--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | is | incidência do IS por NCM/NBS (prefixo mais longo, exceções) |
+| c266__is__tpdoc-55--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | is | REG-032 IS fora de NF-e/NFC-e |
+| c267__is__tpdoc-65--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | is | REG-032 IS fora de NF-e/NFC-e |
+| c268__is__tpdoc-91--regime-geral | `/api/calculadora/regime-geral` | 422 |  | 1 | is | REG-032 IS fora de NF-e/NFC-e |
+| c269__is__tpdoc-62--regime-geral | `/api/calculadora/regime-geral` | 422 |  | 1 | is | REG-032 IS fora de NF-e/NFC-e |
+| c270__is__grupo-sem-cst--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 200 | 1 | 1 | is | IS sem cst (validação) |
+| c271__is__grupo-sem-base--regime-geral | `/api/calculadora/regime-geral` | 400 |  | 1 | is | IS sem baseCalculo (validação) |
+| c272__is__grupo-cclass-curto--regime-geral | `/api/calculadora/regime-geral` | 400 |  | 1 | is | IS com cClassTrib de 5 dígitos |
+| c273__is__grupo-nulo--regime-geral | `/api/calculadora/regime-geral` | 422 |  | 1 | is | impostoSeletivo: null |
+| c274__is__is-multiplos-itens--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 200 | 2 | 0 | is | dois itens, um com IS e um sem |
+| c275__is__total-is-2-itens--regime-geral | `/api/calculadora/regime-geral` | 200 | 2 | 0 | is | ISTot soma de dois itens com IS |
 | c276__compragov__ente1-2029--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | compragov | compra governamental ente 1: pTransferenciaCBS em 2029, efetiva x bruta |
+| c277__compragov__ente1-2029--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 200 | 1 | 0 | compragov | compra governamental ente 1: pTransferenciaCBS em 2029, efetiva x bruta |
+| c278__compragov__ente1-2027--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | compragov | compra governamental ente 1: pTransferenciaCBS em 2027, efetiva x bruta |
+| c279__compragov__ente2-2026--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | compragov | compra governamental ente 2: pTransferenciaCBS em 2026, efetiva x bruta |
+| c280__compragov__ente2-2029--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 200 | 1 | 0 | compragov | compra governamental ente 2: pTransferenciaCBS em 2029, efetiva x bruta |
+| c280__compragov__ente2-2029--observabilidade-regime-geral__rep2 | `/api/calculadora/observabilidade/regime-geral` | 200 | 1 | 0 | compragov | compra governamental ente 2: pTransferenciaCBS em 2029, efetiva x bruta [repetição] |
+| c281__compragov__ente2-2033--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | compragov | compra governamental ente 2: pTransferenciaCBS em 2033, efetiva x bruta |
+| c282__compragov__ente3-2026--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | compragov | compra governamental ente 3: pTransferenciaCBS em 2026, efetiva x bruta |
+| c283__compragov__ente3-2029--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | compragov | compra governamental ente 3: pTransferenciaCBS em 2029, efetiva x bruta |
+| c284__compragov__ente3-2033--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | compragov | compra governamental ente 3: pTransferenciaCBS em 2033, efetiva x bruta |
+| c285__compragov__ente4-2026--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | compragov | compra governamental ente 4: pTransferenciaCBS em 2026, efetiva x bruta |
 | c286__compragov__ente4-2029--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | compragov | compra governamental ente 4: pTransferenciaCBS em 2029, efetiva x bruta |
+| c287__compragov__ente4-2033--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | compragov | compra governamental ente 4: pTransferenciaCBS em 2033, efetiva x bruta |
+| c288__compragov__ente4-2027--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | compragov | compra governamental ente 4: pTransferenciaCBS em 2027, efetiva x bruta |
+| c289__compragov__ente5-2029--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | compragov | compra governamental ente 5: pTransferenciaCBS em 2029, efetiva x bruta |
+| c290__compragov__ente5-2033--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | compragov | compra governamental ente 5: pTransferenciaCBS em 2033, efetiva x bruta |
+| c291__compragov__ente6-2029--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | compragov | compra governamental ente 6: pTransferenciaCBS em 2029, efetiva x bruta |
+| c292__compragov__ente6-2033--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | compragov | compra governamental ente 6: pTransferenciaCBS em 2033, efetiva x bruta |
+| c293__compragov__tpoper-2--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | compragov | tpOperGov 1..5 e fora do domínio |
+| c294__compragov__tpoper-3--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | compragov | tpOperGov 1..5 e fora do domínio |
+| c295__compragov__tpoper-4--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | compragov | tpOperGov 1..5 e fora do domínio |
 | c296__compragov__tpoper-0--regime-geral | `/api/calculadora/regime-geral` | 400 |  | 1 | compragov | tpOperGov 1..5 e fora do domínio |
+| c297__compragov__tpoper-6--regime-geral | `/api/calculadora/regime-geral` | 400 |  | 1 | compragov | tpOperGov 1..5 e fora do domínio |
+| c298__compragov__invalido-ente-0--regime-geral | `/api/calculadora/regime-geral` | 400 |  | 1 | compragov | enum TipoEnteGovernamental / @NotNull |
+| c299__compragov__invalido-ente-7--regime-geral | `/api/calculadora/regime-geral` | 400 |  | 1 | compragov | enum TipoEnteGovernamental / @NotNull |
+| c300__compragov__invalido-ente-texto--regime-geral | `/api/calculadora/regime-geral` | 400 |  | 1 | compragov | enum TipoEnteGovernamental / @NotNull |
+| c301__compragov__invalido-ente-nulo--regime-geral | `/api/calculadora/regime-geral` | 400 |  | 1 | compragov | enum TipoEnteGovernamental / @NotNull |
+| c302__compragov__invalido-sem-ente--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 422 |  | 1 | compragov | enum TipoEnteGovernamental / @NotNull |
+| c303__compragov__invalido-ente-string-num--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | compragov | enum TipoEnteGovernamental / @NotNull |
+| c304__compragov__invalido-objeto-vazio--regime-geral | `/api/calculadora/regime-geral` | 400 |  | 1 | compragov | enum TipoEnteGovernamental / @NotNull |
+| c305__compragov__invalido-nulo--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | compragov | enum TipoEnteGovernamental / @NotNull |
+| c306__compragov__ente1-base-0--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | compragov | compra governamental com bases extremas (soma sem reescalar) |
+| c307__compragov__ente1-base-__RAW100000099__--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | compragov | compra governamental com bases extremas (soma sem reescalar) |
+| c308__compragov__ente2-base-0--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | compragov | compra governamental com bases extremas (soma sem reescalar) |
+| c309__compragov__ente2-base-__RAW100000099__--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | compragov | compra governamental com bases extremas (soma sem reescalar) |
+| c310__compragov__ente4-base-0--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | compragov | compra governamental com bases extremas (soma sem reescalar) |
+| c311__compragov__ente4-base-__RAW100000099__--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | compragov | compra governamental com bases extremas (soma sem reescalar) |
+| c312__compragov__com-reducao-cst200--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | compragov | compra gov + alíquota reduzida (gRed / pRedutor) |
+| c313__compragov__cst410-sem-grupo--regime-geral | `/api/calculadora/regime-geral` | 422 |  | 1 | compragov | compra gov em CST sem grupo IBS/CBS |
+| c314__compragov__dois-itens--regime-geral | `/api/calculadora/regime-geral` | 422 |  | 1 | compragov | compra gov com 2 itens (totais) |
+| c315__compragov__dois-itens--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 200 | 2 | 2 | compragov | compra gov com 2 itens (totais) |
 | c316__desoneracao__550001-reg-000--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 200 | 1 | 0 | desoneracao | exige grupo de desoneração: REG-009/010/012 e troca de CST/cClassTrib |
+| c317__desoneracao__550001-reg-200--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | desoneracao | exige grupo de desoneração: REG-009/010/012 e troca de CST/cClassTrib |
+| c318__desoneracao__550001-reg-550--regime-geral | `/api/calculadora/regime-geral` | 422 |  | 1 | desoneracao | exige grupo de desoneração: REG-009/010/012 e troca de CST/cClassTrib |
+| c319__desoneracao__550001-reg-550--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 200 | 1 | 1 | desoneracao | exige grupo de desoneração: REG-009/010/012 e troca de CST/cClassTrib |
 | c320__desoneracao__550001-reg-sem-cst--regime-geral | `/api/calculadora/regime-geral` | 400 |  | 1 | desoneracao | exige grupo de desoneração: REG-009/010/012 e troca de CST/cClassTrib |
+| c321__desoneracao__550001-reg-sem-cst--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 200 | 1 | 1 | desoneracao | exige grupo de desoneração: REG-009/010/012 e troca de CST/cClassTrib |
+| c322__desoneracao__550001-reg-410--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | desoneracao | exige grupo de desoneração: REG-009/010/012 e troca de CST/cClassTrib |
+| c323__desoneracao__550001-reg-200044--regime-geral | `/api/calculadora/regime-geral` | 422 |  | 1 | desoneracao | exige grupo de desoneração: REG-009/010/012 e troca de CST/cClassTrib |
 | c324__desoneracao__550001-reg-nulo--regime-geral | `/api/calculadora/regime-geral` | 422 |  | 1 | desoneracao | exige grupo de desoneração: REG-009/010/012 e troca de CST/cClassTrib |
+| c325__desoneracao__550002-reg-000--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | desoneracao | tratamento com exige-desoneração (550002) |
+| c326__desoneracao__550016-reg-000--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | desoneracao | tratamento com exige-desoneração (550016) |
+| c327__desoneracao__550023-reg-000--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | desoneracao | tratamento com exige-desoneração (550023) |
 | c334__diferimento__510001-base-0--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | diferimento | diferimento: vDif subtraído duas vezes e piso 0 (CST 510) |
 | c336__diferimento__510001-base-33333--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | diferimento | diferimento: vDif subtraído duas vezes e piso 0 (CST 510) |
 | c338__diferimento__510001-base-100000099--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | diferimento | diferimento: vDif subtraído duas vezes e piso 0 (CST 510) |
