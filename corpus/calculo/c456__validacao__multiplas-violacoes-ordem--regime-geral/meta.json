@@ -17,6 +17,6 @@
   "nao_deterministico": true,
   "variacao_entre_repeticoes": [
     "timestamp",
-    "conteúdo do corpo"
+    "ordem das violações em detail (mesmo conjunto)"
   ]
 }

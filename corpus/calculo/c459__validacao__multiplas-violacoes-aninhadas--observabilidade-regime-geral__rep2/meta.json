@@ -14,6 +14,6 @@
   "repetido": true,
   "nao_deterministico": true,
   "variacao_entre_repeticoes": [
-    "conteúdo do corpo"
+    "ordem das violações em detail (mesmo conjunto)"
   ]
 }

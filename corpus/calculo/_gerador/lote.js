@@ -84,7 +84,25 @@ if (modo === 'gravar') {
 }
 
 const norm = (t) => t.replace(/"timestamp":"[^"]*"/g, '"timestamp":"T"');
-const conj = (t) => norm(t).replace(/(\[[^\[\]]*?: [^\[\]]*?\] ?)+/g, (m) => (m.match(/\[[^\[\]]*?\]/g) || []).sort().join(' '));
+const conj = (t) => {
+  try {
+    const j = JSON.parse(norm(t));
+    const ord = (x) => {
+      if (Array.isArray(x)) return x.map(ord).sort((a, b) => (JSON.stringify(a) < JSON.stringify(b) ? -1 : 1));
+      if (x && typeof x === 'object') {
+        const o = {};
+        for (const k of Object.keys(x)) {
+          if (k === 'detail' && typeof x[k] === 'string' && x[k].startsWith('Um ou mais campos são inválidos - '))
+            o[k] = x[k].replace('Um ou mais campos são inválidos - ', '').split(/(?<=\]) (?=\[)/).map((z) => z.trim()).sort().join(' ');
+          else o[k] = ord(x[k]);
+        }
+        return o;
+      }
+      return x;
+    };
+    return JSON.stringify(ord(j));
+  } catch (e) { return norm(t); }
+};
 
 if (modo === 'pares') {
   const [dir] = args;
