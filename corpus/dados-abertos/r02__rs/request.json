@@ -1,0 +1,8 @@
+{
+  "method": "GET",
+  "path": "/api/calculadora/dados-abertos/ufs/municipios",
+  "query": {
+    "siglaUf": "RS"
+  },
+  "url": "/api/calculadora/dados-abertos/ufs/municipios?siglaUf=RS"
+}

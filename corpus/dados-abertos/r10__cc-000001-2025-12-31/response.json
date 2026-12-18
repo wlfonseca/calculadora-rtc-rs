@@ -1,0 +1,1 @@
+{"type":"http://rtc-regular/errors/classificacao-tributaria-nao-encontrada","title":"Classificação tributária não encontrada","status":404,"detail":"Classificação tributária não encontrada para código 000001 e data 2025-12-31 (IS)","instance":"/api/calculadora/dados-abertos/classificacoes-tributarias/is/class-trib/000001","timestamp":"2026-12-18T19:26:31.303375849Z"}

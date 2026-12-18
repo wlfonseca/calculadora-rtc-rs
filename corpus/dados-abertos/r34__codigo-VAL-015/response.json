@@ -1,0 +1,1 @@
+{"codigo":"VAL-015","titulo":"Condição atendida indevidamente","descricao":"A condição de validação (assert false) foi atendida quando não deveria."}

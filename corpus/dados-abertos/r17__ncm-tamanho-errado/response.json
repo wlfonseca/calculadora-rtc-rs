@@ -1,0 +1,1 @@
+{"type":"http://rtc-regular/errors/erro-de-sistema-nao-previsto","title":"Erro de sistema não previsto","status":500,"detail":"O campo NCM deve ter exatamente 8 dígitos.","instance":"/api/calculadora/dados-abertos/classificacoes-tributarias/ncm-aplicavel","timestamp":"2026-12-18T19:26:53.147372403Z"}

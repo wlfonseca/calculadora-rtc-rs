@@ -1,0 +1,8 @@
+{
+  "method": "GET",
+  "path": "/api/calculadora/dados-abertos/transferencias-cbs",
+  "query": {
+    "data": "2027-01-01"
+  },
+  "url": "/api/calculadora/dados-abertos/transferencias-cbs?data=2027-01-01"
+}

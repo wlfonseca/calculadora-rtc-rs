@@ -1,0 +1,8 @@
+{
+  "method": "GET",
+  "path": "/api/calculadora/dados-abertos/ncm",
+  "query": {
+    "ncm": "01012100"
+  },
+  "url": "/api/calculadora/dados-abertos/ncm?ncm=01012100"
+}

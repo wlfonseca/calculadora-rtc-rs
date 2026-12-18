@@ -1,0 +1,8 @@
+{
+  "method": "GET",
+  "path": "/api/calculadora/dados-abertos/fundamentacoes-legais",
+  "query": {
+    "data": ""
+  },
+  "url": "/api/calculadora/dados-abertos/fundamentacoes-legais?data="
+}

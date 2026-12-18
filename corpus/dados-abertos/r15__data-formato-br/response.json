@@ -1,0 +1,1 @@
+{"type":"http://rtc-regular/errors/tipo-argumento-invalido","title":"Tipo de argumento inválido","status":400,"detail":"Parâmetro inválido [data: 01/01/2027] ","instance":"/api/calculadora/dados-abertos/classificacoes-tributarias/cbs-ibs/NFE/000001","timestamp":"2026-12-18T19:26:49.569532386Z"}

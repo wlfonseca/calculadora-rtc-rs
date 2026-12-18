@@ -1,0 +1,8 @@
+{
+  "method": "GET",
+  "path": "/api/calculadora/dados-abertos/situacoes-tributarias/cbs-ibs",
+  "query": {
+    "data": "2026-99-99"
+  },
+  "url": "/api/calculadora/dados-abertos/situacoes-tributarias/cbs-ibs?data=2026-99-99"
+}

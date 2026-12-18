@@ -1,0 +1,9 @@
+{
+  "method": "GET",
+  "path": "/api/calculadora/dados-abertos/nbs-aplicaveis",
+  "query": {
+    "cClassTrib": "000001",
+    "data": "2026-99-99"
+  },
+  "url": "/api/calculadora/dados-abertos/nbs-aplicaveis?cClassTrib=000001&data=2026-99-99"
+}

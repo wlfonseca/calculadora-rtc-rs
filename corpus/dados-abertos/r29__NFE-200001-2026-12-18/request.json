@@ -1,0 +1,8 @@
+{
+  "method": "GET",
+  "path": "/api/calculadora/dados-abertos/nomenclatura/NFE/200001",
+  "query": {
+    "data": "2026-12-18"
+  },
+  "url": "/api/calculadora/dados-abertos/nomenclatura/NFE/200001?data=2026-12-18"
+}

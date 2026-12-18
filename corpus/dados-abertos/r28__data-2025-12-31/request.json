@@ -1,0 +1,8 @@
+{
+  "method": "GET",
+  "path": "/api/calculadora/dados-abertos/ator/grupos",
+  "query": {
+    "data": "2025-12-31"
+  },
+  "url": "/api/calculadora/dados-abertos/ator/grupos?data=2025-12-31"
+}

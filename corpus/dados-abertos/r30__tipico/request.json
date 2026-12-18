@@ -1,0 +1,6 @@
+{
+  "method": "GET",
+  "path": "/api/calculadora/dados-abertos/redutores-compra-governamental",
+  "query": {},
+  "url": "/api/calculadora/dados-abertos/redutores-compra-governamental"
+}

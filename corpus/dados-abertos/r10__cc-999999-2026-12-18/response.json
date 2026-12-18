@@ -1,0 +1,1 @@
+{"type":"http://rtc-regular/errors/classificacao-tributaria-nao-encontrada","title":"Classificação tributária não encontrada","status":404,"detail":"Classificação tributária não encontrada para código 999999 e data 2026-12-18 (IS)","instance":"/api/calculadora/dados-abertos/classificacoes-tributarias/is/class-trib/999999","timestamp":"2026-12-18T19:26:31.771296668Z"}

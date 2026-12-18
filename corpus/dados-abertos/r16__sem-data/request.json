@@ -1,0 +1,9 @@
+{
+  "method": "GET",
+  "path": "/api/calculadora/dados-abertos/classificacoes-tributarias/nbs-aplicavel",
+  "query": {
+    "cClassTrib": "000001",
+    "nbs": "101011100"
+  },
+  "url": "/api/calculadora/dados-abertos/classificacoes-tributarias/nbs-aplicavel?cClassTrib=000001&nbs=101011100"
+}

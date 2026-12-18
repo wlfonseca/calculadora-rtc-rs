@@ -1,0 +1,9 @@
+{
+  "method": "GET",
+  "path": "/api/calculadora/dados-abertos/aliquota-uf",
+  "query": {
+    "codigoUf": "",
+    "data": "2026-12-18"
+  },
+  "url": "/api/calculadora/dados-abertos/aliquota-uf?codigoUf=&data=2026-12-18"
+}
