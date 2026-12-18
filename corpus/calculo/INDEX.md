@@ -5,7 +5,7 @@ Rotas com o context-path `/api`. `request.json` é o corpo byte a byte (mesmo pa
 Casos com `repete_de` repetem a mesma entrada de outro caso, para detectar não determinismo; `meta.json` registra `nao_deterministico` e `variacao_entre_repeticoes`. O `timestamp` dos ProblemDetail sempre varia (`variavel: ["timestamp"]`).
 `itens` = tamanho de `objetos`; `erros` = soma dos `erros` por item mais `errors` do corpo, ou 1 para ProblemDetail sem lista; na NFS-e `itens` = 1 quando há `baseCalculo`.
 
-Total: **465** casos.
+Total: **572** casos.
 
 ## Distribuição
 
@@ -13,34 +13,38 @@ Total: **465** casos.
 
 | rota | casos |
 |---|---|
-| `/api/calculadora/nfse/base-calculo` | 3 |
-| `/api/calculadora/observabilidade/regime-geral` | 122 |
-| `/api/calculadora/regime-geral` | 340 |
+| `/api/calculadora/nfse/base-calculo` | 38 |
+| `/api/calculadora/observabilidade/regime-geral` | 144 |
+| `/api/calculadora/regime-geral` | 390 |
 
 ### Por status HTTP
 
 | status | casos |
 |---|---|
-| 200 | 288 |
-| 400 | 63 |
+| 200 | 322 |
+| 400 | 120 |
 | 404 | 32 |
-| 422 | 80 |
-| 500 | 2 |
+| 415 | 5 |
+| 422 | 89 |
+| 500 | 4 |
 
 ### Rota x status
 
 | rota | status | casos |
 |---|---|---|
-| `/api/calculadora/nfse/base-calculo` | 200 | 2 |
-| `/api/calculadora/nfse/base-calculo` | 400 | 1 |
-| `/api/calculadora/observabilidade/regime-geral` | 200 | 102 |
-| `/api/calculadora/observabilidade/regime-geral` | 400 | 6 |
-| `/api/calculadora/observabilidade/regime-geral` | 422 | 13 |
+| `/api/calculadora/nfse/base-calculo` | 200 | 16 |
+| `/api/calculadora/nfse/base-calculo` | 400 | 20 |
+| `/api/calculadora/nfse/base-calculo` | 500 | 2 |
+| `/api/calculadora/observabilidade/regime-geral` | 200 | 110 |
+| `/api/calculadora/observabilidade/regime-geral` | 400 | 14 |
+| `/api/calculadora/observabilidade/regime-geral` | 415 | 1 |
+| `/api/calculadora/observabilidade/regime-geral` | 422 | 18 |
 | `/api/calculadora/observabilidade/regime-geral` | 500 | 1 |
-| `/api/calculadora/regime-geral` | 200 | 184 |
-| `/api/calculadora/regime-geral` | 400 | 56 |
+| `/api/calculadora/regime-geral` | 200 | 196 |
+| `/api/calculadora/regime-geral` | 400 | 86 |
 | `/api/calculadora/regime-geral` | 404 | 32 |
-| `/api/calculadora/regime-geral` | 422 | 67 |
+| `/api/calculadora/regime-geral` | 415 | 4 |
+| `/api/calculadora/regime-geral` | 422 | 71 |
 | `/api/calculadora/regime-geral` | 500 | 1 |
 
 ### Por grupo
@@ -55,15 +59,15 @@ Total: **465** casos.
 | diferimento | 8 |
 | is | 55 |
 | itens | 44 |
-| json | 2 |
+| json | 34 |
 | monofasia | 4 |
-| nfse | 3 |
+| nfse | 38 |
 | nomenclatura | 34 |
 | quantidade | 20 |
 | reducao | 7 |
 | suspensao | 4 |
 | uf | 26 |
-| validacao | 22 |
+| validacao | 62 |
 | valores | 30 |
 
 ### Não determinismo entre repetições
@@ -72,6 +76,16 @@ Total: **465** casos.
 - c381__itens__dois-invalidos-erros-distintos--regime-geral__rep2 (timestamp; conteúdo do corpo)
 - c383__itens__dois-invalidos-validacao--regime-geral (timestamp; conteúdo do corpo)
 - c383__itens__dois-invalidos-validacao--regime-geral__rep2 (timestamp; conteúdo do corpo)
+- c456__validacao__multiplas-violacoes-ordem--regime-geral (timestamp; conteúdo do corpo)
+- c456__validacao__multiplas-violacoes-ordem--regime-geral__rep2 (timestamp; conteúdo do corpo)
+- c458__validacao__multiplas-violacoes-aninhadas--regime-geral (timestamp; conteúdo do corpo)
+- c458__validacao__multiplas-violacoes-aninhadas--regime-geral__rep2 (timestamp; conteúdo do corpo)
+- c459__validacao__multiplas-violacoes-aninhadas--observabilidade-regime-geral (conteúdo do corpo)
+- c459__validacao__multiplas-violacoes-aninhadas--observabilidade-regime-geral__rep2 (conteúdo do corpo)
+- c460__validacao__multiplas-violacoes-compgov--regime-geral (timestamp; conteúdo do corpo)
+- c460__validacao__multiplas-violacoes-compgov--regime-geral__rep2 (timestamp; conteúdo do corpo)
+- c545__nfse__vazio--nfse-base-calculo (timestamp; ordem das violações em detail (mesmo conjunto))
+- c545__nfse__vazio--nfse-base-calculo__rep2 (timestamp; ordem das violações em detail (mesmo conjunto))
 
 ## Casos
 
@@ -537,8 +551,115 @@ Total: **465** casos.
 | c444__validacao__cst-2-digitos--regime-geral | `/api/calculadora/regime-geral` | 400 |  | 1 | validacao | @Size(3) + @Pattern(\d+) em cst |
 | c445__validacao__cst-2-digitos--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 200 | 1 | 1 | validacao | @Size(3) + @Pattern(\d+) em cst |
 | c446__validacao__cst-letras--regime-geral | `/api/calculadora/regime-geral` | 400 |  | 1 | validacao | @Size(3) + @Pattern(\d+) em cst |
+| c447__validacao__cst-letras--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 200 | 1 | 1 | validacao | @Size(3) + @Pattern(\d+) em cst |
+| c448__validacao__cst-numero--regime-geral | `/api/calculadora/regime-geral` | 400 |  | 1 | validacao | @Size(3) + @Pattern(\d+) em cst |
+| c449__validacao__cst-vazio--regime-geral | `/api/calculadora/regime-geral` | 400 |  | 1 | validacao | @Size(3) + @Pattern(\d+) em cst |
+| c450__validacao__cst-unicode--regime-geral | `/api/calculadora/regime-geral` | 400 |  | 1 | validacao | @Size(3) + @Pattern(\d+) em cst |
+| c451__validacao__cclasstrib-5--regime-geral | `/api/calculadora/regime-geral` | 400 |  | 1 | validacao | @Size(6) + @Pattern em cClassTrib |
+| c452__validacao__cclasstrib-5--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 200 | 1 | 1 | validacao | @Size(6) + @Pattern em cClassTrib |
+| c453__validacao__cclasstrib-letras--regime-geral | `/api/calculadora/regime-geral` | 400 |  | 1 | validacao | @Size(6) + @Pattern em cClassTrib |
+| c454__validacao__cclasstrib-numero--regime-geral | `/api/calculadora/regime-geral` | 400 |  | 1 | validacao | @Size(6) + @Pattern em cClassTrib |
+| c455__validacao__cclasstrib-vazio--regime-geral | `/api/calculadora/regime-geral` | 400 |  | 1 | validacao | @Size(6) + @Pattern em cClassTrib |
+| c456__validacao__multiplas-violacoes-ordem--regime-geral | `/api/calculadora/regime-geral` | 400 |  | 1 | validacao | ordem das violações do Hibernate Validator (não determinística) [NÃO DETERMINÍSTICO] |
+| c456__validacao__multiplas-violacoes-ordem--regime-geral__rep2 | `/api/calculadora/regime-geral` | 400 |  | 1 | validacao | ordem das violações do Hibernate Validator (não determinística) [repetição, NÃO DETERMINÍSTICO] |
+| c457__validacao__multiplas-violacoes-ordem--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 422 |  | 3 | validacao | ordem das violações do Hibernate Validator (não determinística) |
+| c457__validacao__multiplas-violacoes-ordem--observabilidade-regime-geral__rep2 | `/api/calculadora/observabilidade/regime-geral` | 422 |  | 3 | validacao | ordem das violações do Hibernate Validator (não determinística) [repetição] |
+| c458__validacao__multiplas-violacoes-aninhadas--regime-geral | `/api/calculadora/regime-geral` | 400 |  | 1 | validacao | violações aninhadas (IS e aliquotasNominais) [NÃO DETERMINÍSTICO] |
+| c458__validacao__multiplas-violacoes-aninhadas--regime-geral__rep2 | `/api/calculadora/regime-geral` | 400 |  | 1 | validacao | violações aninhadas (IS e aliquotasNominais) [repetição, NÃO DETERMINÍSTICO] |
+| c459__validacao__multiplas-violacoes-aninhadas--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 200 | 1 | 10 | validacao | violações aninhadas (IS e aliquotasNominais) [NÃO DETERMINÍSTICO] |
+| c459__validacao__multiplas-violacoes-aninhadas--observabilidade-regime-geral__rep2 | `/api/calculadora/observabilidade/regime-geral` | 200 | 1 | 10 | validacao | violações aninhadas (IS e aliquotasNominais) [repetição, NÃO DETERMINÍSTICO] |
+| c460__validacao__multiplas-violacoes-compgov--regime-geral | `/api/calculadora/regime-geral` | 400 |  | 1 | validacao | violações em gCompraGov e itens [NÃO DETERMINÍSTICO] |
+| c460__validacao__multiplas-violacoes-compgov--regime-geral__rep2 | `/api/calculadora/regime-geral` | 400 |  | 1 | validacao | violações em gCompraGov e itens [repetição, NÃO DETERMINÍSTICO] |
+| c461__validacao__multiplas-violacoes-compgov--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 422 |  | 2 | validacao | violações em gCompraGov e itens |
+| c461__validacao__multiplas-violacoes-compgov--observabilidade-regime-geral__rep2 | `/api/calculadora/observabilidade/regime-geral` | 422 |  | 2 | validacao | violações em gCompraGov e itens [repetição] |
+| c462__validacao__aliquotas-nominais-acima--regime-geral | `/api/calculadora/regime-geral` | 400 |  | 1 | validacao | aliquotasNominais acima de 100.00 |
+| c463__validacao__aliquotas-nominais-zero--regime-geral | `/api/calculadora/regime-geral` | 422 |  | 1 | validacao | aliquotasNominais zeradas |
+| c464__validacao__aliquotas-nominais-zero--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 200 | 1 | 1 | validacao | aliquotasNominais zeradas |
+| c465__validacao__aliquotas-nominais-parciais--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 200 | 1 | 1 | validacao | REG-037 só cbs informado |
+| c466__validacao__aliquotas-nominais-vazias--regime-geral | `/api/calculadora/regime-geral` | 422 |  | 1 | validacao | aliquotasNominais objeto vazio |
+| c467__validacao__aliquotas-nominais-vazias--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 200 | 1 | 1 | validacao | aliquotasNominais objeto vazio |
+| c468__validacao__aliquotas-nominais-so-ibs--regime-geral | `/api/calculadora/regime-geral` | 422 |  | 1 | validacao | só ibsEstadual/ibsMunicipal sem cbs |
+| c469__validacao__aliquotas-nominais-cst410--regime-geral | `/api/calculadora/regime-geral` | 422 |  | 1 | validacao | nominais em CST sem grupo IBS/CBS (2027) |
+| c470__validacao__campo-desconhecido--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | validacao | campo desconhecido ignorado (fail-on-unknown=false) |
+| c471__validacao__id-gigante--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | validacao | string gigante em id (10 mil caracteres) |
+| c472__validacao__id-gigante-100k--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | validacao | string gigante em id (200 mil caracteres) |
+| c473__validacao__unidade-gigante--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | validacao | string gigante em unidade |
+| c474__validacao__id-vazio--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | validacao | id vazio |
+| c475__validacao__id-unicode--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | validacao | id com unicode e caracteres de controle |
+| c476__validacao__versao-numero--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | validacao | versao como número |
+| c477__validacao__uf-e-municipio-nulos--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 422 |  | 1 | validacao | uf e municipio nulos |
+| c478__validacao__profundidade--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | validacao | objeto aninhado profundo em campo desconhecido |
+| c479__validacao__numero-gigante-literal--regime-geral | `/api/calculadora/regime-geral` | 400 |  | 1 | validacao | literal numérico com 400 dígitos em baseCalculo |
+| c480__validacao__numero-expoente-enorme--regime-geral | `/api/calculadora/regime-geral` | 400 |  | 1 | validacao | expoente enorme em baseCalculo |
 | c481__json__vazio--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 400 |  | 1 | json | corpo vazio (HttpMessageNotReadable: Required request body is missing) |
+| c482__json__so-espacos--regime-geral | `/api/calculadora/regime-geral` | 400 |  | 1 | json | corpo só com espaços |
+| c483__json__so-espacos--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 400 |  | 1 | json | corpo só com espaços |
+| c484__json__abre-chave--regime-geral | `/api/calculadora/regime-geral` | 400 |  | 1 | json | JSON truncado |
+| c485__json__truncado-no-meio--regime-geral | `/api/calculadora/regime-geral` | 400 |  | 1 | json | JSON truncado no meio de um item |
+| c486__json__truncado-no-meio--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 400 |  | 1 | json | JSON truncado no meio de um item |
+| c487__json__virgula-final--regime-geral | `/api/calculadora/regime-geral` | 400 |  | 1 | json | vírgula sobrando |
+| c488__json__virgula-final--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 400 |  | 1 | json | vírgula sobrando |
 | c489__json__aspas-simples--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 400 |  | 1 | json | aspas simples |
+| c490__json__sem-aspas-chave--regime-geral | `/api/calculadora/regime-geral` | 400 |  | 1 | json | chave sem aspas |
+| c491__json__sem-aspas-chave--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 400 |  | 1 | json | chave sem aspas |
+| c492__json__nulo--regime-geral | `/api/calculadora/regime-geral` | 400 |  | 1 | json | corpo null |
+| c493__json__lista-vazia--regime-geral | `/api/calculadora/regime-geral` | 400 |  | 1 | json | corpo [] no lugar de objeto |
+| c494__json__lista-vazia--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 400 |  | 1 | json | corpo [] no lugar de objeto |
+| c495__json__lista-de-objetos--regime-geral | `/api/calculadora/regime-geral` | 400 |  | 1 | json | corpo lista de operações |
+| c496__json__lista-de-objetos--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 400 |  | 1 | json | corpo lista de operações |
+| c497__json__numero--regime-geral | `/api/calculadora/regime-geral` | 400 |  | 1 | json | corpo número |
+| c498__json__string--regime-geral | `/api/calculadora/regime-geral` | 400 |  | 1 | json | corpo string |
+| c499__json__string--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 400 |  | 1 | json | corpo string |
+| c500__json__booleano--regime-geral | `/api/calculadora/regime-geral` | 400 |  | 1 | json | corpo true |
+| c501__json__booleano--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 400 |  | 1 | json | corpo true |
+| c502__json__bom--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 200 | 1 | 0 | json | BOM UTF-8 antes do JSON |
+| c503__json__duas-raizes--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | json | dois objetos JSON seguidos |
+| c504__json__chave-duplicada--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | json | chave duplicada (última vence?) |
+| c505__json__comentario--regime-geral | `/api/calculadora/regime-geral` | 400 |  | 1 | json | comentário em JSON |
+| c506__json__xml--regime-geral | `/api/calculadora/regime-geral` | 400 |  | 1 | json | XML com Content-Type JSON |
+| c507__json__utf8-invalido--regime-geral | `/api/calculadora/regime-geral` | 400 |  | 1 | json | bytes inválidos |
+| c508__json__content-type-texto--regime-geral | `/api/calculadora/regime-geral` | 415 |  | 1 | json | Content-Type text/plain (415) |
+| c509__json__content-type-texto--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 415 |  | 1 | json | Content-Type text/plain (415) |
+| c510__json__content-type-ausente--regime-geral | `/api/calculadora/regime-geral` | 415 |  | 1 | json | sem Content-Type |
+| c511__json__content-type-json-charset--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | json | application/json; charset=utf-8 |
+| c512__json__content-type-json-latin1--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | json | application/json; charset=ISO-8859-1 com acento |
+| c513__json__content-type-form--regime-geral | `/api/calculadora/regime-geral` | 415 |  | 1 | json | application/x-www-form-urlencoded |
+| c514__json__content-type-problem--regime-geral | `/api/calculadora/regime-geral` | 415 |  | 1 | json | application/problem+json |
 | c515__nfse__todos-campos--nfse-base-calculo | `/api/calculadora/nfse/base-calculo` | 200 | 1 | 0 | nfse | subtração de todos os descontos |
 | c515__nfse__todos-campos--nfse-base-calculo__rep2 | `/api/calculadora/nfse/base-calculo` | 200 | 1 | 0 | nfse | subtração de todos os descontos [repetição] |
+| c516__nfse__ano-1--nfse-base-calculo | `/api/calculadora/nfse/base-calculo` | 400 |  | 1 | nfse | limites de ano: <2026, >=2027 (PIS/COFINS), >=2033 (ISS) |
+| c517__nfse__ano-2026--nfse-base-calculo | `/api/calculadora/nfse/base-calculo` | 200 | 1 | 0 | nfse | limites de ano: <2026, >=2027 (PIS/COFINS), >=2033 (ISS) |
+| c518__nfse__ano-2027--nfse-base-calculo | `/api/calculadora/nfse/base-calculo` | 200 | 1 | 0 | nfse | limites de ano: <2026, >=2027 (PIS/COFINS), >=2033 (ISS) |
+| c519__nfse__ano-2032--nfse-base-calculo | `/api/calculadora/nfse/base-calculo` | 200 | 1 | 0 | nfse | limites de ano: <2026, >=2027 (PIS/COFINS), >=2033 (ISS) |
+| c520__nfse__ano-2033--nfse-base-calculo | `/api/calculadora/nfse/base-calculo` | 200 | 1 | 0 | nfse | limites de ano: <2026, >=2027 (PIS/COFINS), >=2033 (ISS) |
+| c521__nfse__ano-2099--nfse-base-calculo | `/api/calculadora/nfse/base-calculo` | 200 | 1 | 0 | nfse | limites de ano: <2026, >=2027 (PIS/COFINS), >=2033 (ISS) |
+| c522__nfse__ano-0--nfse-base-calculo | `/api/calculadora/nfse/base-calculo` | 400 |  | 1 | nfse | limites de ano: <2026, >=2027 (PIS/COFINS), >=2033 (ISS) |
+| c523__nfse__ano-99999999999--nfse-base-calculo | `/api/calculadora/nfse/base-calculo` | 400 |  | 1 | nfse | limites de ano: <2026, >=2027 (PIS/COFINS), >=2033 (ISS) |
+| c524__nfse__ano-2026-pis--nfse-base-calculo | `/api/calculadora/nfse/base-calculo` | 200 | 1 | 0 | nfse | PIS por ano |
+| c525__nfse__ano-2026-iss--nfse-base-calculo | `/api/calculadora/nfse/base-calculo` | 200 | 1 | 0 | nfse | ISS por ano |
+| c526__nfse__ano-2027-pis--nfse-base-calculo | `/api/calculadora/nfse/base-calculo` | 400 |  | 1 | nfse | PIS por ano |
+| c527__nfse__ano-2027-iss--nfse-base-calculo | `/api/calculadora/nfse/base-calculo` | 200 | 1 | 0 | nfse | ISS por ano |
 | c528__nfse__ano-2032-pis--nfse-base-calculo | `/api/calculadora/nfse/base-calculo` | 400 |  | 1 | nfse | PIS por ano |
+| c529__nfse__ano-2032-iss--nfse-base-calculo | `/api/calculadora/nfse/base-calculo` | 200 | 1 | 0 | nfse | ISS por ano |
+| c530__nfse__ano-2033-pis--nfse-base-calculo | `/api/calculadora/nfse/base-calculo` | 400 |  | 1 | nfse | PIS por ano |
+| c531__nfse__ano-2033-iss--nfse-base-calculo | `/api/calculadora/nfse/base-calculo` | 400 |  | 1 | nfse | ISS por ano |
+| c532__nfse__ano-2040-pis--nfse-base-calculo | `/api/calculadora/nfse/base-calculo` | 400 |  | 1 | nfse | PIS por ano |
+| c533__nfse__ano-2040-iss--nfse-base-calculo | `/api/calculadora/nfse/base-calculo` | 400 |  | 1 | nfse | ISS por ano |
+| c534__nfse__2033-iss-e-pis--nfse-base-calculo | `/api/calculadora/nfse/base-calculo` | 400 |  | 1 | nfse | PIS/COFINS antes de ISS |
+| c535__nfse__valor-zero--nfse-base-calculo | `/api/calculadora/nfse/base-calculo` | 400 |  | 1 | nfse | valorServico: @Positive, coerção e escala da subtração |
+| c536__nfse__valor-negativo--nfse-base-calculo | `/api/calculadora/nfse/base-calculo` | 400 |  | 1 | nfse | valorServico: @Positive, coerção e escala da subtração |
+| c537__nfse__valor-muitas-casas--nfse-base-calculo | `/api/calculadora/nfse/base-calculo` | 200 | 1 | 0 | nfse | valorServico: @Positive, coerção e escala da subtração |
+| c538__nfse__valor-cientifica-pequena--nfse-base-calculo | `/api/calculadora/nfse/base-calculo` | 200 | 1 | 0 | nfse | valorServico: @Positive, coerção e escala da subtração |
+| c539__nfse__valor-enorme--nfse-base-calculo | `/api/calculadora/nfse/base-calculo` | 200 | 1 | 0 | nfse | valorServico: @Positive, coerção e escala da subtração |
+| c540__nfse__valor-inteiro-grande--nfse-base-calculo | `/api/calculadora/nfse/base-calculo` | 200 | 1 | 0 | nfse | valorServico: @Positive, coerção e escala da subtração |
+| c541__nfse__valor-string-letras--nfse-base-calculo | `/api/calculadora/nfse/base-calculo` | 400 |  | 1 | nfse | valorServico: @Positive, coerção e escala da subtração |
+| c542__nfse__valor-booleano--nfse-base-calculo | `/api/calculadora/nfse/base-calculo` | 400 |  | 1 | nfse | valorServico: @Positive, coerção e escala da subtração |
+| c543__nfse__valor-lista--nfse-base-calculo | `/api/calculadora/nfse/base-calculo` | 400 |  | 1 | nfse | valorServico: @Positive, coerção e escala da subtração |
+| c544__nfse__sem-ano--nfse-base-calculo | `/api/calculadora/nfse/base-calculo` | 400 |  | 1 | nfse | anoFatoGerador obrigatório |
+| c545__nfse__vazio--nfse-base-calculo | `/api/calculadora/nfse/base-calculo` | 400 |  | 1 | nfse | objeto vazio: duas violações em ordem variável [NÃO DETERMINÍSTICO] |
+| c545__nfse__vazio--nfse-base-calculo__rep2 | `/api/calculadora/nfse/base-calculo` | 400 |  | 1 | nfse | objeto vazio: duas violações em ordem variável [repetição, NÃO DETERMINÍSTICO] |
+| c546__nfse__ano-string--nfse-base-calculo | `/api/calculadora/nfse/base-calculo` | 200 | 1 | 0 | nfse | coerção "2026" |
+| c547__nfse__ano-nulo--nfse-base-calculo | `/api/calculadora/nfse/base-calculo` | 400 |  | 1 | nfse | anoFatoGerador nulo |
+| c548__nfse__descontoIncondicional-nulo--nfse-base-calculo | `/api/calculadora/nfse/base-calculo` | 500 |  | 1 | nfse | NPE com campo nulo explícito (500) ou aceito |
+| c549__nfse__vCalcReeRepRes-nulo--nfse-base-calculo | `/api/calculadora/nfse/base-calculo` | 500 |  | 1 | nfse | NPE com campo nulo explícito (500) ou aceito |
+| c550__nfse__vCalcReeRepRes-negativo--nfse-base-calculo | `/api/calculadora/nfse/base-calculo` | 400 |  | 1 | nfse | @PositiveOrZero |

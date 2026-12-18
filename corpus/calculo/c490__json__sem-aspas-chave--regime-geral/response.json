@@ -1,0 +1,1 @@
+{"type":"http://rtc-regular/errors/erro-de-sistema-nao-previsto","title":"Erro de sistema não previsto","status":400,"detail":"JSON parse error: Unexpected character ('i' (code 105)): was expecting double-quote to start field name","instance":"/api/calculadora/regime-geral","timestamp":"2026-12-18T22:27:25.778165875Z"}

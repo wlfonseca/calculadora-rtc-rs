@@ -1,0 +1,14 @@
+{
+  "status": 415,
+  "headers": {
+    "content-type": "application/problem+json",
+    "x-calc-db-version": null,
+    "x-calc-app-version": null,
+    "x-warning-dados-simulados": null,
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+  },
+  "grupo": "json",
+  "ramo": "sem Content-Type",
+  "lote": 6,
+  "content_type_requisicao": null
+}

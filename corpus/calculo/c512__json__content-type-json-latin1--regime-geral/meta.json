@@ -1,0 +1,14 @@
+{
+  "status": 200,
+  "headers": {
+    "content-type": "application/json",
+    "x-calc-db-version": "V0059",
+    "x-calc-app-version": "1.6.1",
+    "x-warning-dados-simulados": null,
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+  },
+  "grupo": "json",
+  "ramo": "application/json; charset=ISO-8859-1 com acento",
+  "lote": 6,
+  "content_type_requisicao": "application/json; charset=ISO-8859-1"
+}

@@ -1,0 +1,23 @@
+{
+  "status": 400,
+  "headers": {
+    "content-type": "application/problem+json",
+    "x-calc-db-version": null,
+    "x-calc-app-version": null,
+    "x-warning-dados-simulados": null,
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+  },
+  "grupo": "nfse",
+  "ramo": "objeto vazio: duas violações em ordem variável",
+  "lote": 6,
+  "repete_de": "c545__nfse__vazio--nfse-base-calculo",
+  "variavel": [
+    "timestamp"
+  ],
+  "repetido": true,
+  "nao_deterministico": true,
+  "variacao_entre_repeticoes": [
+    "timestamp",
+    "ordem das violações em detail (mesmo conjunto)"
+  ]
+}

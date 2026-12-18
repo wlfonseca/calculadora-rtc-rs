@@ -1,0 +1,32 @@
+{
+  "id": "6194602ea71cbf9431c236de4409d920",
+  "versao": "0.0.1",
+  "dhFatoGerador": "2026-03-01T10:00:00-03:00",
+  "municipio": 4314902,
+  "uf": "RS",
+  "itens": [
+    {
+      "numero": 1,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 200,
+      "quantidade": 1,
+      "unidade": "UN",
+      "impostoSeletivo": {
+        "cst": "0",
+        "quantidade": -1,
+        "impostoInformado": -1
+      },
+      "aliquotasNominais": {
+        "cbs": -1,
+        "ibsEstadual": 101,
+        "ibsMunicipal": 1.00001,
+        "impostoSeletivo": {
+          "adValorem": -2,
+          "adRem": -3
+        }
+      }
+    }
+  ]
+}

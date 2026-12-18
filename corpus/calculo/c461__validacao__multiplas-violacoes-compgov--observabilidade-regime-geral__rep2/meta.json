@@ -1,0 +1,22 @@
+{
+  "status": 422,
+  "headers": {
+    "content-type": "application/problem+json",
+    "x-calc-db-version": null,
+    "x-calc-app-version": null,
+    "x-warning-dados-simulados": null,
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+  },
+  "grupo": "validacao",
+  "ramo": "violações em gCompraGov e itens",
+  "lote": 6,
+  "repete_de": "c461__validacao__multiplas-violacoes-compgov--observabilidade-regime-geral",
+  "variavel": [
+    "timestamp"
+  ],
+  "repetido": true,
+  "nao_deterministico": false,
+  "variacao_entre_repeticoes": [
+    "timestamp"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "status": 422,
+  "headers": {
+    "content-type": "application/problem+json",
+    "x-calc-db-version": null,
+    "x-calc-app-version": null,
+    "x-warning-dados-simulados": null,
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+  },
+  "grupo": "validacao",
+  "ramo": "ordem das violações do Hibernate Validator (não determinística)",
+  "lote": 6,
+  "repete_de": "c457__validacao__multiplas-violacoes-ordem--observabilidade-regime-geral",
+  "variavel": [
+    "timestamp"
+  ],
+  "repetido": true,
+  "nao_deterministico": false,
+  "variacao_entre_repeticoes": [
+    "timestamp"
+  ]
+}
