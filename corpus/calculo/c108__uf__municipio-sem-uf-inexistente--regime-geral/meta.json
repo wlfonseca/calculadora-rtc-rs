@@ -1,0 +1,16 @@
+{
+  "status": 404,
+  "headers": {
+    "content-type": "application/problem+json",
+    "x-calc-db-version": null,
+    "x-calc-app-version": null,
+    "x-warning-dados-simulados": null,
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+  },
+  "grupo": "uf",
+  "ramo": "uf nula e município inexistente",
+  "lote": 2,
+  "variavel": [
+    "timestamp"
+  ]
+}

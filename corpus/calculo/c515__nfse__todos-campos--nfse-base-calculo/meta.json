@@ -9,5 +9,8 @@
   },
   "grupo": "nfse",
   "ramo": "subtração de todos os descontos",
-  "lote": 1
+  "lote": 1,
+  "repetido": true,
+  "nao_deterministico": false,
+  "variacao_entre_repeticoes": []
 }

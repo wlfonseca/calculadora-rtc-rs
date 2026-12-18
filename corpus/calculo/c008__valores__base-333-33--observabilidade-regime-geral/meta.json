@@ -9,5 +9,8 @@
   },
   "grupo": "valores",
   "ramo": "baseCalculo: limite numérico / @Digits / @PositiveOrZero / tipo",
-  "lote": 1
+  "lote": 1,
+  "repetido": true,
+  "nao_deterministico": false,
+  "variacao_entre_repeticoes": []
 }

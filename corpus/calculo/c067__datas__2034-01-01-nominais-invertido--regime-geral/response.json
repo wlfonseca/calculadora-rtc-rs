@@ -1,0 +1,1 @@
+{"type":"http://rtc-regular/errors/aliquotas-nominais-nao-informadas","title":"Alíquotas nominais não informadas","status":422,"detail":"As alíquotas nominais (os três campos cbs, ibsEstadual e ibsMunicipal) devem ser informadas para operações com fato gerador a partir de 01/01/2027","instance":"/api/calculadora/regime-geral","timestamp":"2026-12-18T22:25:17.703167771Z"}
