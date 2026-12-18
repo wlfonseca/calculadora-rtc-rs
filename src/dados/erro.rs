@@ -163,7 +163,7 @@ pub fn metodo_nao_permitido(req: &Request) -> Response {
     Falha::Spring { status: 405, title: "Method Not Allowed", detail: d }.render(req)
 }
 
-fn problema(tipo: &str, title: &str, status: u16, detail: &str, req: &Request, com_timestamp: bool) -> String {
+pub(super) fn problema(tipo: &str, title: &str, status: u16, detail: &str, req: &Request, com_timestamp: bool) -> String {
     let mut b = Json::obj()
         .put("type", Json::str(tipo))
         .put("title", Json::str(title))
@@ -177,7 +177,7 @@ fn problema(tipo: &str, title: &str, status: u16, detail: &str, req: &Request, c
 }
 
 /// `scheme://host`, sem porta (`ServletUriComponentsBuilder.fromCurrentRequestUri`, `getHost()`).
-fn base_url(req: &Request) -> String {
+pub(super) fn base_url(req: &Request) -> String {
     let esquema = match req.header("x-forwarded-proto") {
         Some("https") => "https",
         _ => "http",

@@ -43,7 +43,7 @@ fn nbs_ou_ncm_digitos(nome: &str, v: &str) -> Result<(), Falha> {
     Ok(())
 }
 
-fn existe_ncm(d: &Dados, ncm: &str, data: &str) -> Result<bool, Falha> {
+pub(super) fn existe_ncm(d: &Dados, ncm: &str, data: &str) -> Result<bool, Falha> {
     d.db.existe(
         "SELECT EXISTS (SELECT 1 FROM NCM n WHERE n.NCM_CD = :codigo \
          AND :data BETWEEN n.NCM_INICIO_VIGENCIA AND COALESCE(n.NCM_FIM_VIGENCIA, :data))",
@@ -51,7 +51,7 @@ fn existe_ncm(d: &Dados, ncm: &str, data: &str) -> Result<bool, Falha> {
     )
 }
 
-fn existe_nbs(d: &Dados, nbs: &str, data: &str) -> Result<bool, Falha> {
+pub(super) fn existe_nbs(d: &Dados, nbs: &str, data: &str) -> Result<bool, Falha> {
     d.db.existe(
         "SELECT EXISTS (SELECT 1 FROM NBS n WHERE n.NBS_CD = :codigo \
          AND :data BETWEEN n.NBS_INICIO_VIGENCIA AND COALESCE(n.NBS_FIM_VIGENCIA, :data))",
@@ -78,7 +78,7 @@ fn descricao_nbs(d: &Dados, nbs: &str, limite: i64, data: &str) -> Result<Option
 }
 
 /// Alíquota ad valorem do Imposto Seletivo para o NCM: `Some(valor)` se há linha (o valor pode ser nulo).
-fn ad_valorem_produto(d: &Dados, ncm: &str, data: &str) -> Result<Option<Option<Json>>, Falha> {
+pub(super) fn ad_valorem_produto(d: &Dados, ncm: &str, data: &str) -> Result<Option<Option<Json>>, Falha> {
     let l = d.db.linhas(
         "SELECT CAST(aadv.AADV_VALOR AS TEXT) FROM ALIQUOTA_AD_VALOREM_PRODUTO a \
          JOIN ALIQUOTA_AD_VALOREM aadv ON aadv.AADV_ID = a.AAVP_AADV_ID \
@@ -96,7 +96,7 @@ fn ad_valorem_produto(d: &Dados, ncm: &str, data: &str) -> Result<Option<Option<
 }
 
 /// Alíquota ad rem do Imposto Seletivo para o NCM: valor (pode ser nulo) e sigla da unidade.
-fn ad_rem_produto(d: &Dados, ncm: &str, data: &str) -> Result<Option<(Option<Json>, Option<Json>)>, Falha> {
+pub(super) fn ad_rem_produto(d: &Dados, ncm: &str, data: &str) -> Result<Option<(Option<Json>, Option<Json>)>, Falha> {
     let l = d.db.linhas(
         "SELECT CAST(ar.AARE_VALOR AS TEXT), um.UNMD_SIGLA FROM ALIQUOTA_AD_REM_PRODUTO a \
          JOIN ALIQUOTA_AD_REM ar ON ar.AARE_ID = a.AARP_AARE_ID JOIN UNIDADE_MEDIDA um ON um.UNMD_ID = ar.AARE_UNMD_ID \
@@ -114,7 +114,7 @@ fn ad_rem_produto(d: &Dados, ncm: &str, data: &str) -> Result<Option<(Option<Jso
 }
 
 /// Alíquota ad valorem do Imposto Seletivo para o NBS (sem `LIMIT`: mais de uma linha é erro).
-fn ad_valorem_servico(d: &Dados, nbs: &str, data: &str) -> Result<Option<Option<Json>>, Falha> {
+pub(super) fn ad_valorem_servico(d: &Dados, nbs: &str, data: &str) -> Result<Option<Option<Json>>, Falha> {
     let sem_classificacao = Value::Null;
     let l = d.db.linhas(
         "SELECT CAST(aadv.AADV_VALOR AS TEXT) FROM ALIQUOTA_AD_VALOREM_SERVICO a \
@@ -296,7 +296,7 @@ pub fn classificacoes_por_nbs(d: &Dados, r: &Request) -> Res {
 
 /// Qual dos dois (NCM ou NBS) a validação trata.
 #[derive(Clone, Copy)]
-enum Nom {
+pub(super) enum Nom {
     Ncm,
     Nbs,
 }
@@ -318,7 +318,7 @@ impl Nom {
     }
 }
 
-fn sql_tem(n: Nom) -> String {
+pub(super) fn sql_tem(n: Nom) -> String {
     let (ta, pa, _, _) = n.tabelas();
     let mut s = String::from("SELECT EXISTS (SELECT 1 FROM ");
     s.push_str(ta);
@@ -332,7 +332,7 @@ fn sql_tem(n: Nom) -> String {
     s
 }
 
-fn sql_aplicavel(n: Nom) -> String {
+pub(super) fn sql_aplicavel(n: Nom) -> String {
     let (ta, pa, _, _) = n.tabelas();
     let mut s = String::from("SELECT EXISTS (SELECT 1 FROM ");
     s.push_str(ta);
@@ -354,7 +354,7 @@ fn sql_aplicavel(n: Nom) -> String {
     s
 }
 
-fn sql_excecao(n: Nom) -> String {
+pub(super) fn sql_excecao(n: Nom) -> String {
     let (ta, pa, te, pe) = n.tabelas();
     let r = n.rotulo();
     let mut s = String::from("SELECT EXISTS (SELECT 1 FROM ");
@@ -393,7 +393,7 @@ fn sql_excecao(n: Nom) -> String {
     s
 }
 
-fn sql_sem_excecao(n: Nom) -> String {
+pub(super) fn sql_sem_excecao(n: Nom) -> String {
     let (ta, pa, te, pe) = n.tabelas();
     let r = n.rotulo();
     let mut s = String::from("SELECT EXISTS (SELECT 1 FROM ");
@@ -522,7 +522,7 @@ pub fn nomenclatura(d: &Dados, r: &Request) -> Res {
 }
 
 /// `NomenclaturaService.determinarResultado`.
-fn decidir(sigla: &str, cod: &str, ncm: bool, nbs: bool) -> &'static str {
+pub(super) fn decidir(sigla: &str, cod: &str, ncm: bool, nbs: bool) -> &'static str {
     let ncm_aplicavel = matches!(sigla, "NFSE" | "NFE" | "NFCE");
     let nbs_aplicavel = sigla == "NFSE";
     if cod == "200038" {

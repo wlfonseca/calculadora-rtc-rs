@@ -12,7 +12,14 @@ use crate::json::Json;
 use rusqlite::types::Value;
 use rusqlite::ToSql;
 
-fn consultar(d: &Dados, tributo: i64, uf: Option<i64>, municipio: Option<i64>, data: &str) -> Res {
+/// `AliquotaPadraoService.buscarAliquota`: (referência, alíquota própria já resolvida, forma de aplicação).
+pub(super) fn resolver(
+    d: &Dados,
+    tributo: i64,
+    uf: Option<i64>,
+    municipio: Option<i64>,
+    data: &str,
+) -> Result<(Decimal, Option<Decimal>, Option<String>), Falha> {
     let vuf = uf.map(Value::Integer).unwrap_or(Value::Null);
     let vmun = municipio.map(Value::Integer).unwrap_or(Value::Null);
     let l = d.db.linhas(
@@ -64,6 +71,12 @@ fn consultar(d: &Dados, tributo: i64, uf: Option<i64>, municipio: Option<i64>, d
     } else if forma.is_some() {
         return Err(Falha::sistema("Alíquota padrão não encontrada"));
     }
+    Ok((referencia, propria, forma.map(|f| f.to_string())))
+}
+
+fn consultar(d: &Dados, tributo: i64, uf: Option<i64>, municipio: Option<i64>, data: &str) -> Res {
+    let (referencia, propria, forma) = resolver(d, tributo, uf, municipio, data)?;
+    let forma = forma.as_deref();
     let j = Json::obj()
         .put("aliquotaReferencia", Json::dec(&referencia))
         .opt("aliquotaPropria", propria.as_ref().map(Json::dec))
