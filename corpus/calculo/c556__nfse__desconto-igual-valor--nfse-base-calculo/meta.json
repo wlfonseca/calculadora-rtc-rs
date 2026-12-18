@@ -1,0 +1,13 @@
+{
+  "status": 200,
+  "headers": {
+    "content-type": "application/json",
+    "x-calc-db-version": null,
+    "x-calc-app-version": null,
+    "x-warning-dados-simulados": null,
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+  },
+  "grupo": "nfse",
+  "ramo": "base exatamente zero",
+  "lote": 7
+}

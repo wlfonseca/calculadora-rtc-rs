@@ -5,7 +5,7 @@ Rotas com o context-path `/api`. `request.json` é o corpo byte a byte (mesmo pa
 Casos com `repete_de` repetem a mesma entrada de outro caso, para detectar não determinismo; `meta.json` registra `nao_deterministico` e `variacao_entre_repeticoes`. O `timestamp` dos ProblemDetail sempre varia (`variavel: ["timestamp"]`).
 `itens` = tamanho de `objetos`; `erros` = soma dos `erros` por item mais `errors` do corpo, ou 1 para ProblemDetail sem lista; na NFS-e `itens` = 1 quando há `baseCalculo`.
 
-Total: **572** casos.
+Total: **588** casos.
 
 ## Distribuição
 
@@ -13,7 +13,7 @@ Total: **572** casos.
 
 | rota | casos |
 |---|---|
-| `/api/calculadora/nfse/base-calculo` | 38 |
+| `/api/calculadora/nfse/base-calculo` | 54 |
 | `/api/calculadora/observabilidade/regime-geral` | 144 |
 | `/api/calculadora/regime-geral` | 390 |
 
@@ -21,20 +21,21 @@ Total: **572** casos.
 
 | status | casos |
 |---|---|
-| 200 | 322 |
-| 400 | 120 |
+| 200 | 329 |
+| 400 | 126 |
 | 404 | 32 |
-| 415 | 5 |
+| 415 | 6 |
 | 422 | 89 |
-| 500 | 4 |
+| 500 | 6 |
 
 ### Rota x status
 
 | rota | status | casos |
 |---|---|---|
-| `/api/calculadora/nfse/base-calculo` | 200 | 16 |
-| `/api/calculadora/nfse/base-calculo` | 400 | 20 |
-| `/api/calculadora/nfse/base-calculo` | 500 | 2 |
+| `/api/calculadora/nfse/base-calculo` | 200 | 23 |
+| `/api/calculadora/nfse/base-calculo` | 400 | 26 |
+| `/api/calculadora/nfse/base-calculo` | 415 | 1 |
+| `/api/calculadora/nfse/base-calculo` | 500 | 4 |
 | `/api/calculadora/observabilidade/regime-geral` | 200 | 110 |
 | `/api/calculadora/observabilidade/regime-geral` | 400 | 14 |
 | `/api/calculadora/observabilidade/regime-geral` | 415 | 1 |
@@ -61,7 +62,7 @@ Total: **572** casos.
 | itens | 44 |
 | json | 34 |
 | monofasia | 4 |
-| nfse | 38 |
+| nfse | 54 |
 | nomenclatura | 34 |
 | quantidade | 20 |
 | reducao | 7 |
@@ -663,3 +664,19 @@ Total: **572** casos.
 | c548__nfse__descontoIncondicional-nulo--nfse-base-calculo | `/api/calculadora/nfse/base-calculo` | 500 |  | 1 | nfse | NPE com campo nulo explícito (500) ou aceito |
 | c549__nfse__vCalcReeRepRes-nulo--nfse-base-calculo | `/api/calculadora/nfse/base-calculo` | 500 |  | 1 | nfse | NPE com campo nulo explícito (500) ou aceito |
 | c550__nfse__vCalcReeRepRes-negativo--nfse-base-calculo | `/api/calculadora/nfse/base-calculo` | 400 |  | 1 | nfse | @PositiveOrZero |
+| c551__nfse__vCalcDedRedIBSCBS-negativo--nfse-base-calculo | `/api/calculadora/nfse/base-calculo` | 400 |  | 1 | nfse | @PositiveOrZero |
+| c552__nfse__iss-nulo--nfse-base-calculo | `/api/calculadora/nfse/base-calculo` | 500 |  | 1 | nfse | NPE com campo nulo explícito (500) ou aceito |
+| c553__nfse__pis-nulo--nfse-base-calculo | `/api/calculadora/nfse/base-calculo` | 500 |  | 1 | nfse | NPE com campo nulo explícito (500) ou aceito |
+| c554__nfse__pis-negativo--nfse-base-calculo | `/api/calculadora/nfse/base-calculo` | 400 |  | 1 | nfse | @PositiveOrZero |
+| c555__nfse__cofins-negativo--nfse-base-calculo | `/api/calculadora/nfse/base-calculo` | 400 |  | 1 | nfse | @PositiveOrZero |
+| c556__nfse__desconto-igual-valor--nfse-base-calculo | `/api/calculadora/nfse/base-calculo` | 200 | 1 | 0 | nfse | base exatamente zero |
+| c557__nfse__escala-1500-menos-15--nfse-base-calculo | `/api/calculadora/nfse/base-calculo` | 200 | 1 | 0 | nfse | escala da subtração: 1.500 - 1.5 |
+| c558__nfse__escala-1-50--nfse-base-calculo | `/api/calculadora/nfse/base-calculo` | 200 | 1 | 0 | nfse | escala 1.50 - 1.50 |
+| c559__nfse__campo-desconhecido--nfse-base-calculo | `/api/calculadora/nfse/base-calculo` | 200 | 1 | 0 | nfse | campo desconhecido ignorado |
+| c560__nfse__json-invalido--nfse-base-calculo | `/api/calculadora/nfse/base-calculo` | 400 |  | 1 | nfse | JSON inválido |
+| c561__nfse__corpo-lista--nfse-base-calculo | `/api/calculadora/nfse/base-calculo` | 400 |  | 1 | nfse | corpo lista |
+| c562__nfse__corpo-nulo--nfse-base-calculo | `/api/calculadora/nfse/base-calculo` | 400 |  | 1 | nfse | corpo null |
+| c563__nfse__sem-content-type--nfse-base-calculo | `/api/calculadora/nfse/base-calculo` | 415 |  | 1 | nfse | sem Content-Type |
+| c564__nfse__string-gigante-em-campo-desconhecido--nfse-base-calculo | `/api/calculadora/nfse/base-calculo` | 200 | 1 | 0 | nfse | 200 mil caracteres em campo extra |
+| c565__nfse__expoente-enorme--nfse-base-calculo | `/api/calculadora/nfse/base-calculo` | 200 | 1 | 0 | nfse | expoente enorme |
+| c566__nfse__2027-pis-zero-decimal--nfse-base-calculo | `/api/calculadora/nfse/base-calculo` | 200 | 1 | 0 | nfse | PIS 0 como 0.0 |
