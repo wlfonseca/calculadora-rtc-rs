@@ -5,7 +5,7 @@ set -euo pipefail
 
 VM="${RTC_BUILD_VM:-root@49.13.80.57}"
 KEY="${RTC_BUILD_KEY:-$HOME/.ssh/whaticket_deploy_tmp}"
-DEST=/root/rtc
+DEST="${RTC_REMOTE_DIR:-/root/rtc}"
 TARGET=x86_64-unknown-linux-musl
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 SSH=(ssh -i "$KEY" -o BatchMode=yes -o StrictHostKeyChecking=accept-new)
