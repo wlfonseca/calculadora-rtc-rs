@@ -1,0 +1,1 @@
+{"type":"http://rtc-regular/errors/campo-invalido","title":"Campo inválido","status":400,"detail":"O ano do fato gerador deve ser 2026 ou superior","instance":"/api/calculadora/nfse/base-calculo","timestamp":"2026-12-18T22:27:29.652194432Z"}

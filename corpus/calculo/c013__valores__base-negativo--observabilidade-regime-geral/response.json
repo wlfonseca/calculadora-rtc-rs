@@ -1,0 +1,1 @@
+{"objetos":[{"nObj":1,"estadoItem":"INCONSISTENCIA_ENTRADA","erros":[{"type":"http://rtc-regular/api/calculadora/observabilidade/erros?codigo=VAL-013","title":"Valor deve ser positivo ou zero","code":"VAL-013","pointer":"#/itens/0/baseCalculo","detail":"Campo 'baseCalculo' must be greater than or equal to 0, recebido: '-200'"}]}]}

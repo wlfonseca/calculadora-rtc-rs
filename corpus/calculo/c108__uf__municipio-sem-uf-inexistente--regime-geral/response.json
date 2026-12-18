@@ -1,0 +1,1 @@
+{"type":"http://rtc-regular/errors/municipio-nao-encontrado","title":"Município não encontrado","status":404,"detail":"Município de código 1234567 não encontrado","instance":"/api/calculadora/regime-geral","timestamp":"2026-12-18T22:25:23.715479638Z"}

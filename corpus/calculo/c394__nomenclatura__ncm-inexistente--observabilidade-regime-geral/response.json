@@ -1,0 +1,1 @@
+{"objetos":[{"nObj":1,"estadoItem":"INCONSISTENCIA_ENTRADA","erros":[{"type":"http://rtc-regular/api/calculadora/observabilidade/erros?codigo=REG-002","title":"NCM não encontrada","code":"REG-002","pointer":"#/itens/0/ncm","detail":"NCM de código 99999999 não encontrada para a data 2026-03-01"}]}]}

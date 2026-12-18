@@ -1,0 +1,1809 @@
+{
+  "id": "6194602ea71cbf9431c236de4409d920",
+  "versao": "0.0.1",
+  "dhFatoGerador": "2026-03-01T10:00:00-03:00",
+  "municipio": 4314902,
+  "uf": "RS",
+  "itens": [
+    {
+      "numero": 1,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 10,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 2,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 11,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 3,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 12,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 4,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 13,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 5,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 14,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 6,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 15,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 7,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 16,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 8,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 17,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 9,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 18,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 10,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 19,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 11,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 20,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 12,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 21,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 13,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 22,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 14,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 23,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 15,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 24,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 16,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 25,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 17,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 26,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 18,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 27,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 19,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 28,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 20,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 29,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 21,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 30,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 22,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 31,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 23,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 32,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 24,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 33,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 25,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 34,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 26,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 35,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 27,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 36,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 28,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 37,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 29,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 38,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 30,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 39,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 31,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 40,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 32,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 41,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 33,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 42,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 34,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 43,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 35,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 44,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 36,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 45,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 37,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 46,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 38,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 47,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 39,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 48,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 40,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 49,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 41,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 50,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 42,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 51,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 43,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 52,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 44,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 53,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 45,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 54,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 46,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 55,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 47,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 56,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 48,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 57,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 49,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 58,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 50,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 59,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 51,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 60,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 52,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 61,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 53,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 62,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 54,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 63,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 55,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 64,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 56,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 65,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 57,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 66,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 58,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 67,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 59,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 68,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 60,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 69,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 61,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 70,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 62,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 71,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 63,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 72,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 64,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 73,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 65,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 74,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 66,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 75,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 67,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 76,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 68,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 77,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 69,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 78,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 70,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 79,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 71,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 80,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 72,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 81,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 73,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 82,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 74,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 83,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 75,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 84,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 76,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 85,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 77,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 86,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 78,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 87,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 79,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 88,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 80,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 89,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 81,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 90,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 82,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 91,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 83,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 92,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 84,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 93,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 85,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 94,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 86,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 95,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 87,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 96,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 88,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 97,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 89,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 98,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 90,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 99,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 91,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 100,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 92,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 101,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 93,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 102,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 94,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 103,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 95,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 104,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 96,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 105,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 97,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 106,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 98,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 107,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 99,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 108,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 100,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 109,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 101,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 110,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 102,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 111,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 103,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 112,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 104,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 113,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 105,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 114,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 106,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 115,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 107,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 116,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 108,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 117,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 109,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 118,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 110,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 119,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 111,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 120,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 112,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 121,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 113,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 122,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 114,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 123,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 115,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 124,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 116,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 125,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 117,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 126,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 118,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 127,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 119,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 128,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 120,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 129,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 121,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 130,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 122,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 131,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 123,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 132,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 124,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 133,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 125,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 134,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 126,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 135,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 127,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 136,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 128,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 137,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 129,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 138,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 130,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 139,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 131,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 140,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 132,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 141,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 133,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 142,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 134,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 143,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 135,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 144,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 136,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 145,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 137,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 146,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 138,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 147,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 139,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 148,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 140,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 149,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 141,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 150,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 142,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 151,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 143,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 152,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 144,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 153,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 145,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 154,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 146,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 155,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 147,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 156,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 148,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 157,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 149,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 158,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 150,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 159,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 151,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 160,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 152,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 161,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 153,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 162,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 154,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 163,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 155,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 164,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 156,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 165,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 157,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 166,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 158,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 167,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 159,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 168,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 160,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 169,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 161,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 170,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 162,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 171,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 163,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 172,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 164,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 173,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 165,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 174,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 166,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 175,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 167,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 176,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 168,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 177,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 169,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 178,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 170,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 179,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 171,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 180,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 172,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 181,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 173,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 182,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 174,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 183,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 175,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 184,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 176,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 185,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 177,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 186,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 178,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 187,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 179,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 188,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 180,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 189,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 181,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 190,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 182,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 191,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 183,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 192,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 184,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 193,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 185,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 194,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 186,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 195,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 187,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 196,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 188,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 197,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 189,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 198,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 190,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 199,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 191,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 200,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 192,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 201,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 193,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 202,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 194,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 203,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 195,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 204,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 196,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 205,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 197,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 206,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 198,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 207,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 199,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 208,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 200,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 209,
+      "quantidade": 1,
+      "unidade": "UN"
+    }
+  ]
+}

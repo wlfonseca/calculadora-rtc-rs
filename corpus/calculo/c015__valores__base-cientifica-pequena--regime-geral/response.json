@@ -1,0 +1,1 @@
+{"type":"http://rtc-regular/errors/erro-de-sistema-nao-previsto","title":"Campos inválidos.","status":400,"detail":"Um ou mais campos são inválidos - [itens[0].baseCalculo: numeric value out of bounds (<13 digits>.<2 digits> expected)] ","instance":"/api/calculadora/regime-geral","timestamp":"2026-12-18T22:24:27.055648809Z"}

@@ -1,0 +1,17 @@
+{
+  "status": 200,
+  "headers": {
+    "content-type": "application/json",
+    "x-calc-db-version": "V0059",
+    "x-calc-app-version": "1.6.1",
+    "x-warning-dados-simulados": "6",
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+  },
+  "grupo": "compragov",
+  "ramo": "compra governamental ente 2: pTransferenciaCBS em 2029, efetiva x bruta",
+  "lote": 4,
+  "repete_de": "c280__compragov__ente2-2029--observabilidade-regime-geral",
+  "repetido": true,
+  "nao_deterministico": false,
+  "variacao_entre_repeticoes": []
+}

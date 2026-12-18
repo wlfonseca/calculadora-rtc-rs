@@ -1,0 +1,1 @@
+{"objetos":[{"nObj":1,"estadoItem":"INCONSISTENCIA_ENTRADA","erros":[{"type":"http://rtc-regular/api/calculadora/observabilidade/erros?codigo=VAL-001","title":"Campo obrigatório não informado","code":"VAL-001","pointer":"#/itens/0/cClassTrib","detail":"Campo 'cClassTrib' must not be null"}]}]}

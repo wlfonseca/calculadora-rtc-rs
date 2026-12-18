@@ -1,0 +1,1 @@
+{"type":"http://rtc-regular/errors/erro-de-sistema-nao-previsto","title":"Campos inválidos.","status":400,"detail":"Um ou mais campos são inválidos - [gCompraGov.tpEnteGov: must not be null] ","instance":"/api/calculadora/regime-geral","timestamp":"2026-12-18T22:26:27.479513751Z"}

@@ -1,0 +1,1 @@
+{"type":"http://rtc-regular/errors/erro-de-sistema-nao-previsto","title":"Erro de sistema não previsto","status":500,"detail":"java.lang.IllegalArgumentException: HV000116: The object to be validated must not be null.","instance":"/api/calculadora/observabilidade/regime-geral","timestamp":"2026-12-18T22:24:34.125762398Z"}

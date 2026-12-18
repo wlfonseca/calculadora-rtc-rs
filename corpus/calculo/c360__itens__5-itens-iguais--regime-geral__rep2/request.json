@@ -1,0 +1,54 @@
+{
+  "id": "6194602ea71cbf9431c236de4409d920",
+  "versao": "0.0.1",
+  "dhFatoGerador": "2026-03-01T10:00:00-03:00",
+  "municipio": 4314902,
+  "uf": "RS",
+  "itens": [
+    {
+      "numero": 1,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 10,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 2,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 11,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 3,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 12,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 4,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 13,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 5,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 14,
+      "quantidade": 1,
+      "unidade": "UN"
+    }
+  ]
+}

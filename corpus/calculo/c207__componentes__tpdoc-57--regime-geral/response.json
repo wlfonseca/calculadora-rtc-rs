@@ -1,0 +1,1 @@
+{"type":"http://rtc-regular/errors/campo-invalido","title":"Campo inválido","status":400,"detail":"Tipo de documento deve ser 55 (NF-e) ou 65 (NFC-e)","instance":"/api/calculadora/regime-geral","timestamp":"2026-12-18T22:25:53.619493589Z"}

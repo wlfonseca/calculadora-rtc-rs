@@ -1,0 +1,23 @@
+{
+  "id": "6194602ea71cbf9431c236de4409d920",
+  "versao": "0.0.1",
+  "dhFatoGerador": "2027-03-01T10:00:00-03:00",
+  "municipio": 4314902,
+  "uf": "RS",
+  "itens": [
+    {
+      "aliquotasNominais": {
+        "cbs": 8.4,
+        "ibsEstadual": 0.05,
+        "ibsMunicipal": 0.05
+      },
+      "numero": 1,
+      "nbs": "115012000",
+      "cst": "011",
+      "cClassTrib": "011001",
+      "baseCalculo": 1000,
+      "quantidade": 1,
+      "unidade": "UN"
+    }
+  ]
+}

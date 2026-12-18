@@ -1,0 +1,234 @@
+{
+  "id": "6194602ea71cbf9431c236de4409d920",
+  "versao": "0.0.1",
+  "dhFatoGerador": "2026-03-01T10:00:00-03:00",
+  "municipio": 4314902,
+  "uf": "RS",
+  "itens": [
+    {
+      "numero": 1,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 10,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 2,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 11,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 3,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 12,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 4,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 13,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 5,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 14,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 6,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 15,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 7,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 16,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 8,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 17,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 9,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 18,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 10,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 19,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 11,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 20,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 12,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 21,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 13,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 22,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 14,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 23,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 15,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 24,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 16,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 25,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 17,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 26,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 18,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 27,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 19,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 28,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 20,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 29,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 21,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 30,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 22,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 31,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 23,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 32,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 24,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 33,
+      "quantidade": 1,
+      "unidade": "UN"
+    },
+    {
+      "numero": 25,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 34,
+      "quantidade": 1,
+      "unidade": "UN"
+    }
+  ]
+}

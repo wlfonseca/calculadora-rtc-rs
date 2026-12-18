@@ -1,0 +1,1 @@
+{"type":"http://rtc-regular/errors/ncm-nao-vinculada","title":"NCM não vinculada","status":422,"detail":"NCM de código 24021000 não vinculada à Classificação Tributária de código 200044 (CBS e IBS)","instance":"/api/calculadora/regime-geral","timestamp":"2026-12-18T22:26:30.684711538Z"}

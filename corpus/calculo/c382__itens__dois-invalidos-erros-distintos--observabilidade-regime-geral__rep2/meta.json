@@ -1,0 +1,17 @@
+{
+  "status": 200,
+  "headers": {
+    "content-type": "application/json",
+    "x-calc-db-version": "V0059",
+    "x-calc-app-version": "1.6.1",
+    "x-warning-dados-simulados": null,
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+  },
+  "grupo": "itens",
+  "ramo": "qual exceção sobe com dois itens inválidos (404 x 422)",
+  "lote": 5,
+  "repete_de": "c382__itens__dois-invalidos-erros-distintos--observabilidade-regime-geral",
+  "repetido": true,
+  "nao_deterministico": false,
+  "variacao_entre_repeticoes": []
+}

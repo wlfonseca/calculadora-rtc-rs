@@ -1,0 +1,1 @@
+{"type":"http://rtc-regular/errors/grupo-tributacao-regular-nao-informado","title":"Grupo de tributação regular não informado","status":422,"detail":"Dados da tributação regular devem ser informados para cClassTrib 550001 e CST 550","instance":"/api/calculadora/regime-geral","timestamp":"2026-12-18T22:24:30.926795500Z"}

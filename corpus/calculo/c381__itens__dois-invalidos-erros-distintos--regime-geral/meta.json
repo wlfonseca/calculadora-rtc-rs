@@ -1,0 +1,22 @@
+{
+  "status": 404,
+  "headers": {
+    "content-type": "application/problem+json",
+    "x-calc-db-version": null,
+    "x-calc-app-version": null,
+    "x-warning-dados-simulados": null,
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+  },
+  "grupo": "itens",
+  "ramo": "qual exceção sobe com dois itens inválidos (404 x 422)",
+  "lote": 5,
+  "variavel": [
+    "timestamp"
+  ],
+  "repetido": true,
+  "nao_deterministico": true,
+  "variacao_entre_repeticoes": [
+    "timestamp",
+    "conteúdo do corpo"
+  ]
+}

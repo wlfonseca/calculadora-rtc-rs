@@ -1,0 +1,23 @@
+{
+  "id": "6194602ea71cbf9431c236de4409d920",
+  "versao": "0.0.1",
+  "dhFatoGerador": "2026-03-01T10:00:00-03:00",
+  "municipio": 4314902,
+  "uf": "RS",
+  "tpDoc": 55,
+  "itens": [
+    {
+      "numero": 1,
+      "cst": "200",
+      "cClassTrib": "200044",
+      "quantidade": 1,
+      "unidade": "UN",
+      "gComponentesBC": {
+        "vProd": 1000,
+        "vISSQN": 50,
+        "vICMS": 70
+      },
+      "nbs": "115012000"
+    }
+  ]
+}

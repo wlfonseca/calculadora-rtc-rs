@@ -1,0 +1,1 @@
+{"type":"http://rtc-regular/errors/erro-de-sistema-nao-previsto","title":"Erro de sistema não previsto","status":400,"detail":"JSON parse error: Numeric value (99999999999) out of range of int (-2147483648 - 2147483647)","instance":"/api/calculadora/nfse/base-calculo","timestamp":"2026-12-18T22:27:30.734286586Z"}

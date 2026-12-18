@@ -1,0 +1,1 @@
+{"type":"http://rtc-regular/errors/erro-de-sistema-nao-previsto","title":"Campos inválidos.","status":400,"detail":"Um ou mais campos são inválidos - [anoFatoGerador: must not be null] [valorServico: must not be null] ","instance":"/api/calculadora/nfse/base-calculo","timestamp":"2026-12-18T22:27:35.864990656Z"}

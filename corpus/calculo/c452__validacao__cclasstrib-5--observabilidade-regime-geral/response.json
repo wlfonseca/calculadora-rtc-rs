@@ -1,0 +1,1 @@
+{"objetos":[{"nObj":1,"estadoItem":"INCONSISTENCIA_ENTRADA","erros":[{"type":"http://rtc-regular/api/calculadora/observabilidade/erros?codigo=VAL-004","title":"Tamanho fora do intervalo permitido","code":"VAL-004","pointer":"#/itens/0/cClassTrib","detail":"Campo 'cClassTrib' size must be between 6 and 6, recebido: '00001'"}]}]}

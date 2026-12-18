@@ -1,0 +1,1 @@
+{"type":"http://rtc-regular/errors/erro-generico-validacao","title":"Erro genérico de validação","status":422,"detail":"A base de cálculo calculada a partir dos componentes é negativa","instance":"/api/calculadora/regime-geral","timestamp":"2026-12-18T22:25:52.825708930Z"}
