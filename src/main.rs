@@ -1,3 +1,67 @@
+//! Servidor das calculadoras RTC (port em Rust).
+//!
+//! Configuração (variável de ambiente, ou argumento equivalente):
+//! * `RTC_DB` / `--db <arquivo>`: banco SQLite `calculadora-pro-V0059.db` (obrigatório), aberto só para leitura;
+//! * `RTC_PORT` / `--port <n>`: porta (padrão 8080);
+//! * `RTC_BIND` / `--bind <ip>`: endereço (padrão `0.0.0.0`);
+//! * `RTC_IMMUTABLE=1` / `--immutable`: abre o banco com `immutable=1` (arquivo em mídia só de leitura);
+//! * `RTC_WORKERS` / `--workers <n>`: threads de atendimento (padrão 4, uma conexão de banco por thread);
+//! * `--version`: imprime a versão e sai.
+
+use calculadora_rtc_rs::dados::{self, Dados, Db};
+use calculadora_rtc_rs::http::{Config, Server};
+use std::sync::atomic::AtomicBool;
+use std::sync::Arc;
+
+fn valor(args: &[String], flag: &str, env: &str) -> Option<String> {
+    for i in 0..args.len() {
+        if args[i] == flag {
+            return args.get(i + 1).cloned();
+        }
+    }
+    std::env::var(env).ok().filter(|v| !v.is_empty())
+}
+
+fn ligado(args: &[String], flag: &str, env: &str) -> bool {
+    args.iter().any(|a| a == flag) || std::env::var(env).map(|v| v == "1").unwrap_or(false)
+}
+
 fn main() {
-    println!("calculadora-rtc {}", calculadora_rtc_rs::VERSION);
+    let args: Vec<String> = std::env::args().skip(1).collect();
+    if args.iter().any(|a| a == "--version") {
+        println!("calculadora-rtc {}", calculadora_rtc_rs::VERSION);
+        return;
+    }
+    let caminho = match valor(&args, "--db", "RTC_DB") {
+        Some(c) => c,
+        None => {
+            eprintln!("faltou o banco: use RTC_DB=<arquivo> ou --db <arquivo>");
+            std::process::exit(2);
+        }
+    };
+    let porta = valor(&args, "--port", "RTC_PORT").unwrap_or_else(|| "8080".to_string());
+    let bind = valor(&args, "--bind", "RTC_BIND").unwrap_or_else(|| "0.0.0.0".to_string());
+    let db = Db::novo(&caminho, ligado(&args, "--immutable", "RTC_IMMUTABLE"));
+    if let Err(e) = db.verificar() {
+        eprintln!("{}: {}", caminho, e);
+        std::process::exit(1);
+    }
+    let mut config = Config::default();
+    if let Some(n) = valor(&args, "--workers", "RTC_WORKERS").and_then(|v| v.parse::<usize>().ok()) {
+        if n > 0 {
+            config.workers = n;
+        }
+    }
+    let mut addr = bind;
+    addr.push(':');
+    addr.push_str(&porta);
+    let server = match Server::bind(&addr, config, Arc::new(Dados::novo(db)), dados::router()) {
+        Ok(s) => s,
+        Err(e) => {
+            eprintln!("não foi possível abrir {}: {}", addr, e);
+            std::process::exit(1);
+        }
+    };
+    eprintln!("calculadora-rtc {} em {}", calculadora_rtc_rs::VERSION, addr);
+    server.run(&AtomicBool::new(false));
 }
