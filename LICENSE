@@ -1,7 +1,7 @@
 MIT License
 
 Copyright (c) 2026 Receita Federal do Brasil (código original em Java)
-Copyright (c) 2026 CW2 Tecnologia (port para Rust)
+Copyright (c) 2026 CW2 Tecnologia (port para Go)
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
