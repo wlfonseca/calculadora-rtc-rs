@@ -1,0 +1,16 @@
+{
+  "metodo": "POST",
+  "status": 200,
+  "bytes": 419,
+  "sha256": "6174e1bcfc16887dd7c8d0a01519163b138e184ab11cb210a99aa757e0156ae0",
+  "headers": {
+    "content-type": "application/json",
+    "x-calc-db-version": "V0073",
+    "x-calc-app-version": "1.0.2",
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "classico-atividade",
+  "ramo": "cAtivSN: normalização (clássico só trim), desconhecido, ausente",
+  "lote": 3
+}

@@ -1,0 +1,16 @@
+{
+  "metodo": "POST",
+  "status": 200,
+  "bytes": 690,
+  "sha256": "647bc75007db1ce28431885becea1f5304617ca6f3e585a9be4e14cb94195033",
+  "headers": {
+    "content-type": "application/json",
+    "x-calc-db-version": "V0073",
+    "x-calc-app-version": "1.0.2",
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "classico-compragov",
+  "ramo": "CRT 2 com ente 2 e f=1.00: pCBS 0.00",
+  "lote": 3
+}

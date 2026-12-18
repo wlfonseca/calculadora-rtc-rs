@@ -1,0 +1,19 @@
+{
+  "metodo": "POST",
+  "status": 422,
+  "bytes": 492,
+  "sha256": "27348dd476c501396fccf2f4433ba1a5c6126333ba255c9951f800376fadccf4",
+  "headers": {
+    "content-type": "application/problem+json",
+    "x-calc-db-version": null,
+    "x-calc-app-version": null,
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "classico-data",
+  "ramo": "data ausente: VSN-012",
+  "lote": 2,
+  "variavel": [
+    "timestamp"
+  ]
+}

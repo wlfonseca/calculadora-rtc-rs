@@ -1,0 +1,16 @@
+{
+  "metodo": "POST",
+  "status": 200,
+  "bytes": 980,
+  "sha256": "f7ecd4d8a218023bbcdde4d40eaf6a1e8afd55f17b8d6916a516bde48c2feeae",
+  "headers": {
+    "content-type": "application/json",
+    "x-calc-db-version": "V0073",
+    "x-calc-app-version": "1.0.2",
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "classico-compragov",
+  "ramo": "ente 2 com só pCBSSN (pIBS ausente tpRBSN 0)",
+  "lote": 3
+}

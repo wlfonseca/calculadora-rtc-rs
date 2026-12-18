@@ -1,0 +1,20 @@
+{
+  "metodo": "POST",
+  "status": 200,
+  "bytes": 1002,
+  "sha256": "4c6e1685952ab61ec04cf70b479f911933dff1f4b7109d6293462d2381c1797a",
+  "headers": {
+    "content-type": "application/json",
+    "x-calc-db-version": "V0073",
+    "x-calc-app-version": "1.0.2",
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "classico-atividade",
+  "ramo": "cAtivSN 09 no documento admissível (anexo da tabela 8.6)",
+  "lote": 9,
+  "repete_de": "s257__classico-atividade__ativ-09--classico",
+  "repetido": true,
+  "nao_deterministico": false,
+  "variacao_entre_repeticoes": []
+}

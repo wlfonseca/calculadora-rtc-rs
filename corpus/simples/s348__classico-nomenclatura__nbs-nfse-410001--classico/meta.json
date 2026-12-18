@@ -1,0 +1,16 @@
+{
+  "metodo": "POST",
+  "status": 200,
+  "bytes": 960,
+  "sha256": "5c3d0f640fe68f6f12acf17ee2aa239d717bab845f8eef17b9a8fbbac4d647a5",
+  "headers": {
+    "content-type": "application/json",
+    "x-calc-db-version": "V0073",
+    "x-calc-app-version": "1.0.2",
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "classico-nomenclatura",
+  "ramo": "cClassTrib 410001 (NBS ou NCM) com NBS na NFS-e",
+  "lote": 3
+}

@@ -1,0 +1,16 @@
+{
+  "metodo": "POST",
+  "status": 200,
+  "bytes": 1015,
+  "sha256": "f5edc09813c0c39beea9457c110f7711ee18836d0f8536921f12d607fe5013f1",
+  "headers": {
+    "content-type": "application/json",
+    "x-calc-db-version": "V0073",
+    "x-calc-app-version": "1.0.2",
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "classico-compragov",
+  "ramo": "fator de transição por ano (0.00, 0.10, ..., 1.00) com ente 2",
+  "lote": 3
+}

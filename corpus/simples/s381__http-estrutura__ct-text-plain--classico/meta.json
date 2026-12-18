@@ -1,0 +1,17 @@
+{
+  "metodo": "POST",
+  "status": 415,
+  "bytes": 186,
+  "sha256": "4244573afebb0c97f66fc00b7a035bba0c78ae4479a0891c19323d669f3d99ef",
+  "headers": {
+    "content-type": "application/problem+json",
+    "x-calc-db-version": null,
+    "x-calc-app-version": null,
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "http-estrutura",
+  "ramo": "Content-Type text/plain: 415",
+  "lote": 3,
+  "content_type_requisicao": "text/plain"
+}

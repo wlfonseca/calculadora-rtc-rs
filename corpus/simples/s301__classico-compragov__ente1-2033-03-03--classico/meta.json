@@ -1,0 +1,16 @@
+{
+  "metodo": "POST",
+  "status": 200,
+  "bytes": 1015,
+  "sha256": "9459bfac65d906c25ec600a7d29134fd656f6a26ab410e0fb87e09da34a55e0e",
+  "headers": {
+    "content-type": "application/json",
+    "x-calc-db-version": "V0073",
+    "x-calc-app-version": "1.0.2",
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "classico-compragov",
+  "ramo": "União: pCBS = pCBS + pIBS, pIBS = 0 (não usa tabela)",
+  "lote": 3
+}

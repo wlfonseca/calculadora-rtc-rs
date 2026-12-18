@@ -1,0 +1,16 @@
+{
+  "metodo": "POST",
+  "status": 200,
+  "bytes": 1051,
+  "sha256": "0749a8f00db1dd43f84396d1936ef7ad08054c092b99a77f0d116b5aa3d4c2e6",
+  "headers": {
+    "content-type": "application/json",
+    "x-calc-db-version": "V0073",
+    "x-calc-app-version": "1.0.2",
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "classico-compragov",
+  "ramo": "ente 1 em 2029-06-01 com alíquotas de 25 casas",
+  "lote": 3
+}
