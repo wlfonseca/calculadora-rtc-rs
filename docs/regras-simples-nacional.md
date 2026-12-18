@@ -833,6 +833,8 @@ Mesmos parâmetros (`data` obrigatório; `anexos`, `tpDoc`, `cClassTrib` opciona
 12. Testes de integração e de unidade não lidos integralmente (`SimplesNacionalControllerTest` clássico, 983 linhas, só os trechos de erro e precisão; `MotivoEstadoSimplesControllerTest` não lido): conferir contra eles antes de homologar o porte.
 13. [revisado] Corpo do 500 e `detail` das mensagens internas do Spring/Jackson em 400 (JSON malformado, corpo ausente) são texto de biblioteca: o porte deve garantir `type`, `title`, `status`, mas o `detail` literal não é reproduzível em Rust e não deve entrar em teste de paridade.
 
+14. [PORTE RUST] Pendências marcadas `// A CONFIRMAR` no código (nenhuma afeta o corpus de 498 casos): (a) `Location` do 302 de `/api/` (usado `/api/swagger-ui/index.html`, não aparece no corpus); (b) `GET /api/versao/status` sem chamada de rede (campos remotos ausentes, indicadores falsos), como no corpus offline; (c) texto do erro de coerção de Boolean do Jackson; (d) sigla de DF-e desconhecida (`SiglasDFeEnum`); (e) ordem das mensagens de erro do Jackson com mais de um campo inválido; (f) dígitos Unicode em `Integer.valueOf`; (g) casos de firewall do Tomcat além de `..`, `.` e `%2F`.
+
 ## 14. Riscos para o porte
 
 - Precisão: alíquotas de até 34 casas multiplicadas por base de 13 inteiros e 2 decimais, e por fator, produzem dezenas de casas; usar decimal exato (nunca `f64`) e arredondar APENAS onde o Java arredonda (2 casas por tributo; `vRBSNitem` e `vBC` arredondados antes de multiplicar a alíquota; alíquota de saída com 4 casas e `stripTrailingZeros`).

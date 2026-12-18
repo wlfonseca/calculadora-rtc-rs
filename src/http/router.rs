@@ -98,7 +98,12 @@ impl<S> Router<S> {
                     Some(h) => h(state, req),
                     None => Response::new(405),
                 };
-                r.header("Allow", &allow)
+                // Um handler que já escreveu o `Allow` (o Simples usa o texto exato do Spring) não é sobrescrito.
+                if r.headers.iter().any(|(k, _)| k.eq_ignore_ascii_case("allow")) {
+                    r
+                } else {
+                    r.header("Allow", &allow)
+                }
             }
         }
     }

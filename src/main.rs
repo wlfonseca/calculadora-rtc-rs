@@ -1,7 +1,10 @@
 //! Servidor das calculadoras RTC (port em Rust).
 //!
 //! Configuração (variável de ambiente, ou argumento equivalente):
-//! * `RTC_DB` / `--db <arquivo>`: banco SQLite `calculadora-pro-V0059.db` (obrigatório), aberto só para leitura;
+//! * `RTC_MODO` / `--modo <regular|simples>`: qual conjunto de rotas atende (padrão `regular`); o mesmo binário serve os dois,
+//!   cada um num processo com o banco do seu modo;
+//! * `RTC_DB` / `--db <arquivo>`: banco SQLite do modo (`calculadora-pro-V0059.db` no regular, V0073 no simples), obrigatório,
+//!   aberto só para leitura;
 //! * `RTC_PORT` / `--port <n>`: porta (padrão 8080);
 //! * `RTC_BIND` / `--bind <ip>`: endereço (padrão `0.0.0.0`);
 //! * `RTC_IMMUTABLE=1` / `--immutable`: abre o banco com `immutable=1` (arquivo em mídia só de leitura);
@@ -55,13 +58,22 @@ fn main() {
     let mut addr = bind;
     addr.push(':');
     addr.push_str(&porta);
-    let server = match Server::bind(&addr, config, Arc::new(Dados::novo(db)), dados::router()) {
+    let modo = valor(&args, "--modo", "RTC_MODO").unwrap_or_else(|| "regular".to_string());
+    let (estado, rotas) = match modo.as_str() {
+        "regular" => (Dados::novo(db), dados::router()),
+        "simples" => (Dados::simples(db), dados::router_simples()),
+        outro => {
+            eprintln!("modo desconhecido: {} (use regular ou simples)", outro);
+            std::process::exit(2);
+        }
+    };
+    let server = match Server::bind(&addr, config, Arc::new(estado), rotas) {
         Ok(s) => s,
         Err(e) => {
             eprintln!("não foi possível abrir {}: {}", addr, e);
             std::process::exit(1);
         }
     };
-    eprintln!("calculadora-rtc {} em {}", calculadora_rtc_rs::VERSION, addr);
+    eprintln!("calculadora-rtc {} ({}) em {}", calculadora_rtc_rs::VERSION, modo, addr);
     server.run(&AtomicBool::new(false));
 }
