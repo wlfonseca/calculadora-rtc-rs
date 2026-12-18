@@ -1,0 +1,8 @@
+{
+  "method": "GET",
+  "path": "/api/calculadora/dados-abertos/dfe/grupos",
+  "query": {
+    "data": "2026-01-01"
+  },
+  "url": "/api/calculadora/dados-abertos/dfe/grupos?data=2026-01-01"
+}

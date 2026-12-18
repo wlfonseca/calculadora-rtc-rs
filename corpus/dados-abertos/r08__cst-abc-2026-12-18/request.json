@@ -1,0 +1,8 @@
+{
+  "method": "GET",
+  "path": "/api/calculadora/dados-abertos/classificacoes-tributarias/cbs-ibs/abc",
+  "query": {
+    "data": "2026-12-18"
+  },
+  "url": "/api/calculadora/dados-abertos/classificacoes-tributarias/cbs-ibs/abc?data=2026-12-18"
+}

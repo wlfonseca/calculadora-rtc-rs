@@ -1,0 +1,8 @@
+{
+  "method": "GET",
+  "path": "/api/calculadora/dados-abertos/versao",
+  "query": {
+    "data": "2027-01-01"
+  },
+  "url": "/api/calculadora/dados-abertos/versao?data=2027-01-01"
+}

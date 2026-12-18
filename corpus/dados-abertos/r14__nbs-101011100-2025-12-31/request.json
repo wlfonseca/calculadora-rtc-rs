@@ -1,0 +1,9 @@
+{
+  "method": "GET",
+  "path": "/api/calculadora/dados-abertos/classificacoes-tributarias/nbs",
+  "query": {
+    "nbs": "101011100",
+    "data": "2025-12-31"
+  },
+  "url": "/api/calculadora/dados-abertos/classificacoes-tributarias/nbs?nbs=101011100&data=2025-12-31"
+}

@@ -1,0 +1,8 @@
+{
+  "method": "GET",
+  "path": "/api/calculadora/dados-abertos/ncm/vigentes",
+  "query": {
+    "data": "2025-12-31"
+  },
+  "url": "/api/calculadora/dados-abertos/ncm/vigentes?data=2025-12-31"
+}

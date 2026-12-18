@@ -1,0 +1,10 @@
+{
+  "method": "GET",
+  "path": "/api/calculadora/dados-abertos/classificacoes-tributarias/cbs-ibs/por-atores",
+  "query": {
+    "siglaDfe": "NFSE",
+    "fornecedor": "14",
+    "data": "2026-12-18"
+  },
+  "url": "/api/calculadora/dados-abertos/classificacoes-tributarias/cbs-ibs/por-atores?siglaDfe=NFSE&fornecedor=14&data=2026-12-18"
+}

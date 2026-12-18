@@ -1,0 +1,9 @@
+{
+  "method": "GET",
+  "path": "/api/calculadora/dados-abertos/situacoes-tributarias/cbs-ibs",
+  "query": {
+    "siglaDfe": "NFE",
+    "data": "2026-12-18"
+  },
+  "url": "/api/calculadora/dados-abertos/situacoes-tributarias/cbs-ibs?siglaDfe=NFE&data=2026-12-18"
+}

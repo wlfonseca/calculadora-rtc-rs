@@ -1,0 +1,1 @@
+{"type":"http://rtc-regular/errors/ncm-nao-encontrada","title":"NCM não encontrada","status":404,"detail":"NCM de código 99999999 não encontrada para a data 2026-12-18","instance":"/api/calculadora/dados-abertos/ncm","timestamp":"2026-12-18T19:26:55.503557261Z"}

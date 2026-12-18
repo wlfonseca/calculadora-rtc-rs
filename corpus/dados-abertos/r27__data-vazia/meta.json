@@ -1,0 +1,60 @@
+{
+  "status": 200,
+  "bytes": 2083,
+  "sha256": "aeb14487ee369a242f4ada0a87c2d5a701eca833672d882d702894ece128cc22",
+  "headers": {
+    "content-type": "application/json",
+    "cache-control": "max-age=3600, public"
+  },
+  "headers_todos": [
+    [
+      "cache-control",
+      "max-age=3600, public"
+    ],
+    [
+      "connection",
+      "keep-alive"
+    ],
+    [
+      "content-encoding",
+      "gzip"
+    ],
+    [
+      "content-type",
+      "application/json"
+    ],
+    [
+      "date",
+      "Fri, 18 Dec 2026 19:27:24 GMT"
+    ],
+    [
+      "keep-alive",
+      "timeout=60"
+    ],
+    [
+      "transfer-encoding",
+      "chunked"
+    ],
+    [
+      "vary",
+      "origin,access-control-request-method,access-control-request-headers,accept-encoding"
+    ],
+    [
+      "x-content-type-options",
+      "nosniff"
+    ],
+    [
+      "x-frame-options",
+      "SAMEORIGIN"
+    ],
+    [
+      "x-xss-protection",
+      "0"
+    ]
+  ],
+  "deterministico": false,
+  "motivo_nao_deterministico": [
+    "`data=` vazia é tratada como ausente: usa LocalDate.now() e responde 200 (diferente das outras rotas, onde é 400)"
+  ],
+  "nota": "cabeçalho `date` varia sempre; ignorar na comparação. Corpo gravado já descomprimido (o serviço responde gzip)."
+}

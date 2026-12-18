@@ -1,0 +1,9 @@
+{
+  "method": "GET",
+  "path": "/api/calculadora/dados-abertos/aliquota-municipio",
+  "query": {
+    "codigoMunicipio": "4314902",
+    "data": ""
+  },
+  "url": "/api/calculadora/dados-abertos/aliquota-municipio?codigoMunicipio=4314902&data="
+}

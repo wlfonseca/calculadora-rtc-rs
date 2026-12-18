@@ -1,0 +1,1 @@
+{"type":"http://rtc-regular/errors/tipo-argumento-invalido","title":"Tipo de argumento inválido","status":400,"detail":"Parâmetro inválido [adquirente: x] ","instance":"/api/calculadora/dados-abertos/classificacoes-tributarias/cbs-ibs/por-atores","timestamp":"2026-12-18T19:26:37.297515336Z"}

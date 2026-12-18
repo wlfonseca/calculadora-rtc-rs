@@ -1,0 +1,8 @@
+{
+  "method": "GET",
+  "path": "/api/calculadora/dados-abertos/classificacoes-tributarias/cbs-ibs/NFE/000001",
+  "query": {
+    "data": ""
+  },
+  "url": "/api/calculadora/dados-abertos/classificacoes-tributarias/cbs-ibs/NFE/000001?data="
+}

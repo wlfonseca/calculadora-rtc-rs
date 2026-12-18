@@ -1,0 +1,8 @@
+{
+  "method": "GET",
+  "path": "/api/calculadora/observabilidade/erros",
+  "query": {
+    "codigo": "REG-023"
+  },
+  "url": "/api/calculadora/observabilidade/erros?codigo=REG-023"
+}

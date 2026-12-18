@@ -1,0 +1,64 @@
+{
+  "status": 404,
+  "bytes": 266,
+  "sha256": "f31a12f77cbdb06850c4c6b4d6602e49bcb4a28dc6adf923656f2f9d1d114e30",
+  "headers": {
+    "content-type": "application/problem+json",
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+  },
+  "headers_todos": [
+    [
+      "cache-control",
+      "no-cache, no-store, max-age=0, must-revalidate"
+    ],
+    [
+      "connection",
+      "keep-alive"
+    ],
+    [
+      "content-type",
+      "application/problem+json"
+    ],
+    [
+      "date",
+      "Fri, 18 Dec 2026 19:27:02 GMT"
+    ],
+    [
+      "expires",
+      "0"
+    ],
+    [
+      "keep-alive",
+      "timeout=60"
+    ],
+    [
+      "pragma",
+      "no-cache"
+    ],
+    [
+      "transfer-encoding",
+      "chunked"
+    ],
+    [
+      "vary",
+      "Origin, Access-Control-Request-Method, Access-Control-Request-Headers"
+    ],
+    [
+      "x-content-type-options",
+      "nosniff"
+    ],
+    [
+      "x-frame-options",
+      "SAMEORIGIN"
+    ],
+    [
+      "x-xss-protection",
+      "0"
+    ]
+  ],
+  "deterministico": false,
+  "motivo_nao_deterministico": [
+    "campo \"timestamp\" no corpo de erro (ProblemDetail) muda a cada chamada"
+  ],
+  "nota": "cabeçalho `date` varia sempre; ignorar na comparação. Corpo gravado já descomprimido (o serviço responde gzip)."
+}

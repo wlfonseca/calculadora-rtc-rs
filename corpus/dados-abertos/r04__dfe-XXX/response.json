@@ -1,0 +1,1 @@
+{"type":"http://rtc-regular/errors/sigla-dfe-nao-reconhecida","title":"Sigla DFe não reconhecida","status":422,"detail":"Sigla DFe inválida: XXX","instance":"/api/calculadora/dados-abertos/situacoes-tributarias/is","timestamp":"2026-12-18T19:26:15.672788517Z"}

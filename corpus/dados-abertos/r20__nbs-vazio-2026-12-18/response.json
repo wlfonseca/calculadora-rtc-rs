@@ -1,0 +1,1 @@
+{"type":"http://rtc-regular/errors/erro-de-sistema-nao-previsto","title":"Erro de sistema não previsto","status":500,"detail":"O campo NBS deve conter somente dígitos.","instance":"/api/calculadora/dados-abertos/nbs","timestamp":"2026-12-18T19:27:03.826026946Z"}

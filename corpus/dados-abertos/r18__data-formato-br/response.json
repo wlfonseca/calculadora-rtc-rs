@@ -1,0 +1,1 @@
+{"type":"http://rtc-regular/errors/tipo-argumento-invalido","title":"Tipo de argumento inválido","status":400,"detail":"Parâmetro inválido [data: 01/01/2027] ","instance":"/api/calculadora/dados-abertos/ncm","timestamp":"2026-12-18T19:26:56.743586394Z"}

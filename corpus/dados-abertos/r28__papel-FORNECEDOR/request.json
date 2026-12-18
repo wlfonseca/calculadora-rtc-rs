@@ -1,0 +1,9 @@
+{
+  "method": "GET",
+  "path": "/api/calculadora/dados-abertos/ator/grupos",
+  "query": {
+    "data": "2026-12-18",
+    "papel": "FORNECEDOR"
+  },
+  "url": "/api/calculadora/dados-abertos/ator/grupos?data=2026-12-18&papel=FORNECEDOR"
+}
