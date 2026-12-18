@@ -1,0 +1,17 @@
+{
+  "metodo": "GET",
+  "status": 200,
+  "bytes": 5826,
+  "sha256": "0a69c811a8abc41376a57b3558009ecc99b797ae3f2ec19829baf35da288be07",
+  "headers": {
+    "content-type": "application/json",
+    "x-calc-db-version": "V0073",
+    "x-calc-app-version": "1.0.2",
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "get-atividades",
+  "ramo": "tpDoc: admissivelNoDocumento, 400 não numérico/desconhecido",
+  "lote": 8,
+  "query": "data=2027-03-15&tpDoc=62"
+}

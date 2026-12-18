@@ -1,0 +1,21 @@
+{
+  "metodo": "GET",
+  "status": 200,
+  "bytes": 259,
+  "sha256": "66a05798cd45476c82e4e7a8c2e1546f018e516279918b1db8058e30004ad3c2",
+  "headers": {
+    "content-type": "application/json",
+    "x-calc-db-version": null,
+    "x-calc-app-version": null,
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "get-erros",
+  "ramo": "catálogo VSN: código existente",
+  "lote": 9,
+  "query": "codigo=VSN-040",
+  "repete_de": "s843__get-erros__vsn-040--erros",
+  "repetido": true,
+  "nao_deterministico": false,
+  "variacao_entre_repeticoes": []
+}

@@ -1,0 +1,16 @@
+{
+  "metodo": "POST",
+  "status": 200,
+  "bytes": 697,
+  "sha256": "315fca5f5b935b6e24f178a81d2dc31b917effddeb59b073aaa13552fc006e43",
+  "headers": {
+    "content-type": "application/json",
+    "x-calc-db-version": "V0073",
+    "x-calc-app-version": "1.0.2",
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "na-nfse-item",
+  "ramo": "NCM/NBS na NFS-e",
+  "lote": 6
+}

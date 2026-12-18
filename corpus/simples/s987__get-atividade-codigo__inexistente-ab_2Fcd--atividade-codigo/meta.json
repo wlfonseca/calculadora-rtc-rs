@@ -1,0 +1,17 @@
+{
+  "metodo": "GET",
+  "status": 400,
+  "bytes": 435,
+  "sha256": "141d0eee920f04eae74509434b49e8c473014166b90ec31e6f03596a782bf89f",
+  "headers": {
+    "content-type": "text/html;charset=utf-8",
+    "x-calc-db-version": null,
+    "x-calc-app-version": null,
+    "cache-control": null,
+    "allow": null
+  },
+  "grupo": "get-atividade-codigo",
+  "ramo": "código inexistente/inválido: 404 de corpo vazio",
+  "lote": 8,
+  "query": "data=2027-03-15"
+}

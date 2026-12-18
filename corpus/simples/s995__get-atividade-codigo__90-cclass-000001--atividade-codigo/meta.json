@@ -1,0 +1,17 @@
+{
+  "metodo": "GET",
+  "status": 200,
+  "bytes": 369,
+  "sha256": "ff6c5124c1930c33afcf747708cb73f3b8464e927e32eae175b91503b88a2266",
+  "headers": {
+    "content-type": "application/json",
+    "x-calc-db-version": "V0073",
+    "x-calc-app-version": "1.0.2",
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "get-atividade-codigo",
+  "ramo": "atividade 90 com cClassTrib tpRBSN 1: incompatível",
+  "lote": 8,
+  "query": "data=2027-03-15&cClassTrib=000001"
+}

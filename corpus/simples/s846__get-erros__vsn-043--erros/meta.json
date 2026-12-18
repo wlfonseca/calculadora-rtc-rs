@@ -1,0 +1,17 @@
+{
+  "metodo": "GET",
+  "status": 200,
+  "bytes": 130,
+  "sha256": "cce5599de730d0ffb2022b432ebe2416041a9eb42da2da5522f284be5c055d11",
+  "headers": {
+    "content-type": "application/json",
+    "x-calc-db-version": null,
+    "x-calc-app-version": null,
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "get-erros",
+  "ramo": "catálogo VSN: código existente",
+  "lote": 7,
+  "query": "codigo=VSN-043"
+}

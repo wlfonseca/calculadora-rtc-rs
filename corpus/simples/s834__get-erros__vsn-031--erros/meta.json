@@ -1,0 +1,17 @@
+{
+  "metodo": "GET",
+  "status": 200,
+  "bytes": 395,
+  "sha256": "97947fd8e81584fe2880411740c555557eaae4ce57c108e73087f8e510411526",
+  "headers": {
+    "content-type": "application/json",
+    "x-calc-db-version": null,
+    "x-calc-app-version": null,
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "get-erros",
+  "ramo": "catálogo VSN: código existente",
+  "lote": 7,
+  "query": "codigo=VSN-031"
+}

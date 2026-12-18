@@ -1,0 +1,17 @@
+{
+  "metodo": "GET",
+  "status": 200,
+  "bytes": 5444,
+  "sha256": "bb038958af4d1db1c1abcf75e93cad218cbd5bff4721bef564f2f0d4470cdb76",
+  "headers": {
+    "content-type": "application/json",
+    "x-calc-db-version": "V0073",
+    "x-calc-app-version": "1.0.2",
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "get-atividades",
+  "ramo": "anexos: filtro, derivação de disponível/anexosFaltantes/modoFatorR, 400 fora do domínio",
+  "lote": 7,
+  "query": "data=2027-03-15&anexos=V"
+}

@@ -1,0 +1,17 @@
+{
+  "metodo": "GET",
+  "status": 200,
+  "bytes": 158,
+  "sha256": "8311e05266542aac62df511e6a9803e3eebd905d6eed880e7a954c3f59f61a58",
+  "headers": {
+    "content-type": "application/json",
+    "x-calc-db-version": null,
+    "x-calc-app-version": null,
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "get-erros",
+  "ramo": "codigo: formato, caixa, espaços, outros prefixos e codificação",
+  "lote": 7,
+  "query": "codigo=VSN%2D001"
+}

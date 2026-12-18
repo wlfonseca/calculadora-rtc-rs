@@ -1,0 +1,17 @@
+{
+  "metodo": "GET",
+  "status": 400,
+  "bytes": 280,
+  "sha256": "71efc2f2959c4a12030f24a0fc901b986de529491c49766a046bd0b638fe50c2",
+  "headers": {
+    "content-type": "application/problem+json",
+    "x-calc-db-version": null,
+    "x-calc-app-version": null,
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "get-atividades",
+  "ramo": "cClassTrib: compativelComClassTrib (vedado em não tributável), 400 desconhecido",
+  "lote": 8,
+  "query": "data=2027-03-15&cClassTrib=999999"
+}

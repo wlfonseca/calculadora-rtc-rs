@@ -1,0 +1,6 @@
+{
+  "metodo": "GET",
+  "rota": "/api/calculadora/simples-nacional/atividades",
+  "query": "data=abc",
+  "url": "/api/calculadora/simples-nacional/atividades?data=abc"
+}

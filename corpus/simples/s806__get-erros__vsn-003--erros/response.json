@@ -1,0 +1,1 @@
+{"codigo":"VSN-003","titulo":"Valor do Imposto Seletivo inválido (negativo/fora do formato)","descricao":"O valor do Imposto Seletivo (vIS) informado é negativo ou não está no formato 13v2 (até 13 dígitos inteiros e até 2 casas decimais, sem notação científica)."}

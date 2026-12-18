@@ -1,0 +1,17 @@
+{
+  "metodo": "GET",
+  "status": 400,
+  "bytes": 246,
+  "sha256": "7e45c59822114ec951997f7d02c5b2959256e03f6ac45a7178f3ece8d1de111e",
+  "headers": {
+    "content-type": "application/problem+json",
+    "x-calc-db-version": null,
+    "x-calc-app-version": null,
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "get-atividades",
+  "ramo": "data pré-vigência com tpDoc inválido",
+  "lote": 8,
+  "query": "data=2026-12-31&tpDoc=abc"
+}

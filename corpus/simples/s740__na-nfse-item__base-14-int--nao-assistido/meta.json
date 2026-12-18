@@ -1,0 +1,16 @@
+{
+  "metodo": "POST",
+  "status": 200,
+  "bytes": 865,
+  "sha256": "a48f076b625fc32ebfd83a02373501604fd721d9b7bf123c021ff01c751e0f67",
+  "headers": {
+    "content-type": "application/json",
+    "x-calc-db-version": "V0073",
+    "x-calc-app-version": "1.0.2",
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "na-nfse-item",
+  "ramo": "baseCalculo na NFS-e (alíquota arredondada a 2 casas)",
+  "lote": 6
+}

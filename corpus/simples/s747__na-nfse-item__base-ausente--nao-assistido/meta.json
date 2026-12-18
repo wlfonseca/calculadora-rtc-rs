@@ -1,0 +1,16 @@
+{
+  "metodo": "POST",
+  "status": 200,
+  "bytes": 706,
+  "sha256": "4c1276f5aa303e4eeb98f649ea40480afe2ff6c81ae652e3ac5880a597af2e9b",
+  "headers": {
+    "content-type": "application/json",
+    "x-calc-db-version": "V0073",
+    "x-calc-app-version": "1.0.2",
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "na-nfse-item",
+  "ramo": "baseCalculo ausente na NFS-e",
+  "lote": 6
+}

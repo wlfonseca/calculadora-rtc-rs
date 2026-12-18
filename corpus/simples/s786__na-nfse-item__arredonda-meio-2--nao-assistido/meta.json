@@ -1,0 +1,16 @@
+{
+  "metodo": "POST",
+  "status": 200,
+  "bytes": 1365,
+  "sha256": "308f33bc5fdbd20b9a05be96fa0c09e35dbaa52c4f084e6eeef73bda22a563c3",
+  "headers": {
+    "content-type": "application/json",
+    "x-calc-db-version": "V0073",
+    "x-calc-app-version": "1.0.2",
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "na-nfse-item",
+  "ramo": "alíquota x.xx5 com 34 casas",
+  "lote": 7
+}

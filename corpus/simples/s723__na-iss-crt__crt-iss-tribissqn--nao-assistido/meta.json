@@ -1,0 +1,16 @@
+{
+  "metodo": "POST",
+  "status": 200,
+  "bytes": 1358,
+  "sha256": "fdc3f0a802362d1bf28949bb540084f8714862ba8706c39df676be930b43b86c",
+  "headers": {
+    "content-type": "application/json",
+    "x-calc-db-version": "V0073",
+    "x-calc-app-version": "1.0.2",
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "na-iss-crt",
+  "ramo": "campos de ISS na família CRT: desconsiderados com aviso",
+  "lote": 6
+}

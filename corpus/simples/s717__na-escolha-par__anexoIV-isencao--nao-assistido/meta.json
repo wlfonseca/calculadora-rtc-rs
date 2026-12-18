@@ -1,0 +1,16 @@
+{
+  "metodo": "POST",
+  "status": 200,
+  "bytes": 1313,
+  "sha256": "369e188f09647bd2e53f9c73d0bb45c234d65611a515f0e0e62b57fc68f0f793",
+  "headers": {
+    "content-type": "application/json",
+    "x-calc-db-version": "V0073",
+    "x-calc-app-version": "1.0.2",
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "na-escolha-par",
+  "ramo": "anexo IV com isenção (tpBM 1 na 13)",
+  "lote": 6
+}

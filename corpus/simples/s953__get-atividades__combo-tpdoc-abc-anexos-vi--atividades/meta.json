@@ -1,0 +1,17 @@
+{
+  "metodo": "GET",
+  "status": 400,
+  "bytes": 185,
+  "sha256": "4085b0d17c7faa7daed62a81f8bc2acd1d507f10bf7b9bc8d3cb5daeb15dfce0",
+  "headers": {
+    "content-type": "application/problem+json",
+    "x-calc-db-version": null,
+    "x-calc-app-version": null,
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "get-atividades",
+  "ramo": "combinação de filtros e ordem de validação (anexos, tpDoc, cClassTrib)",
+  "lote": 8,
+  "query": "data=2027-03-15&tpDoc=abc&anexos=VI"
+}

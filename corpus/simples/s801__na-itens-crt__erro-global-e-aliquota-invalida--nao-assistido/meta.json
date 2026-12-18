@@ -1,0 +1,19 @@
+{
+  "metodo": "POST",
+  "status": 422,
+  "bytes": 519,
+  "sha256": "d258cab018814723951617570c5beb4cc51767dd1b038312a63a8c65778b9cde",
+  "headers": {
+    "content-type": "application/problem+json",
+    "x-calc-db-version": null,
+    "x-calc-app-version": null,
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "na-itens-crt",
+  "ramo": "erro global VSN-012 e alíquota inválida: só o global",
+  "lote": 7,
+  "variavel": [
+    "timestamp"
+  ]
+}

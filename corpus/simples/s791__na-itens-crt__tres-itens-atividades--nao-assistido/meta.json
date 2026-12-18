@@ -1,0 +1,16 @@
+{
+  "metodo": "POST",
+  "status": 200,
+  "bytes": 4052,
+  "sha256": "ebf7073593d8c0b566f616a16fac14630a36a3200bfc5261de6a7f6e17f2ae08",
+  "headers": {
+    "content-type": "application/json",
+    "x-calc-db-version": "V0073",
+    "x-calc-app-version": "1.0.2",
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "na-itens-crt",
+  "ramo": "itens múltiplos CRT com atividades 01..04 e totais",
+  "lote": 7
+}
