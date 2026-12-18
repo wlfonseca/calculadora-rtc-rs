@@ -1,0 +1,7 @@
+//! Rust port of the RTC (tax reform) calculators published by Receita Federal.
+//! Parity with the Java original is the only goal.
+
+pub mod decimal;
+
+/// Crate version, printed by the binary.
+pub const VERSION: &str = env!("CARGO_PKG_VERSION");
