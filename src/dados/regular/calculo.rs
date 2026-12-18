@@ -20,6 +20,7 @@ pub struct Ctx<'a> {
     pub uf: &'a str,
     pub tipo: Option<&'a TipoDfe>,
     pub tp_ente: Option<i64>,
+    pub tp_doc: Option<i64>,
 }
 
 fn ano(data: &str) -> i32 {
@@ -461,6 +462,89 @@ fn base_legado(item: &mut Item) -> R<()> {
     Ok(())
 }
 
+/// `ElementoBaseCalculo`: (índice do componente, soma?, bases RG/IS/SN, natureza, ano inicial, ano final, DF-e válidos).
+type Elem = (usize, bool, [bool; 3], Option<char>, i32, i32, &'static [i64]);
+const ELEMENTOS: [Elem; 15] = [
+    (0, true, [true, true, true], None, 2026, 2033, &[55, 65]),
+    (1, true, [true, true, true], None, 2026, 2033, &[55, 65]),
+    (2, true, [true, true, true], None, 2026, 2033, &[55, 65]),
+    (3, true, [true, true, true], None, 2026, 2033, &[55, 65]),
+    (4, true, [true, true, false], Some('B'), 2026, 2033, &[55]),
+    (5, true, [true, false, true], None, 2027, 2033, &[55, 65]),
+    (6, false, [true, true, true], None, 2026, 2033, &[55, 65]),
+    (7, false, [true, true, false], None, 2026, 2026, &[55, 65]),
+    (8, false, [true, true, false], None, 2026, 2026, &[55, 65]),
+    (9, false, [true, true, false], Some('B'), 2026, 2032, &[55, 65]),
+    (10, false, [true, true, false], Some('B'), 2026, 2032, &[55]),
+    (11, false, [true, true, false], Some('B'), 2026, 2032, &[55, 65]),
+    (12, false, [true, true, false], Some('B'), 2026, 2032, &[55]),
+    (13, false, [true, true, false], Some('B'), 2026, 2032, &[55, 65]),
+    (14, false, [true, true, false], Some('S'), 2026, 2032, &[55, 65]),
+];
+
+/// Base de cálculo a partir de `gComponentesBC`.
+// Java: ProcessamentoItemService.java:validarBaseCalculoComComponentes + BaseCalculoUnificadaService.java:calcular
+fn base_componentes(c: &Ctx, item: &mut Item) -> R<()> {
+    let tp = match c.tp_doc {
+        Some(t) if t == 55 || t == 65 => t,
+        _ => return Err(Erro::novo(&REG024, "Tipo de documento deve ser 55 (NF-e) ou 65 (NFC-e)".to_string())),
+    };
+    let natureza = match (!branco(&item.ncm), !branco(&item.nbs)) {
+        (true, false) => Some('B'),
+        (false, true) => Some('S'),
+        _ => None,
+    };
+    let ano = ano(c.data);
+    let comp = match &item.componentes {
+        Some(x) => x,
+        None => return Err(Erro::npe()),
+    };
+    // somas [soma, subtrai] por base RG, IS, SN
+    let mut acum = [[Decimal::zero(), Decimal::zero()], [Decimal::zero(), Decimal::zero()], [Decimal::zero(), Decimal::zero()]];
+    for (i, soma, bases, nat, ini, fim, tipos) in ELEMENTOS {
+        let compoe = ano >= ini && ano <= fim && (nat.is_none() || nat == natureza) && tipos.contains(&tp);
+        let valor = match &comp.v[i] {
+            Some(v) if compoe && v.signum() != 0 => v,
+            _ => continue,
+        };
+        for (b, aplica) in bases.iter().enumerate() {
+            if *aplica {
+                let k = if soma { 0 } else { 1 };
+                acum[b][k] = acum[b][k].add(valor);
+            }
+        }
+    }
+    let base = |b: usize| arredondar(&acum[b][0].subtract(&acum[b][1]));
+    if let Some(is) = item.imposto_seletivo.as_mut() {
+        let calc = base(1);
+        if calc.signum() < 0 {
+            return Err(Erro::novo(&REG023, "A base de cálculo do Imposto Seletivo calculada a partir dos componentes é negativa".to_string()));
+        }
+        match &is.base_calculo {
+            Some(decl) if decl.compare_to(&arredondar(&calc)) != std::cmp::Ordering::Equal => return Err(inconsistente(decl, &calc)),
+            Some(_) => {}
+            None => is.base_calculo = Some(calc),
+        }
+        return Ok(());
+    }
+    let calc = base(0);
+    if calc.signum() < 0 {
+        return Err(Erro::novo(&REG023, "A base de cálculo calculada a partir dos componentes é negativa".to_string()));
+    }
+    match &item.base_calculo {
+        Some(decl) if decl.compare_to(&arredondar(&calc)) != std::cmp::Ordering::Equal => Err(inconsistente(decl, &calc)),
+        Some(_) => Ok(()),
+        None => {
+            item.base_calculo = Some(calc);
+            Ok(())
+        }
+    }
+}
+
+fn inconsistente(decl: &Decimal, calc: &Decimal) -> Erro {
+    Erro::novo(&REG034, ["A base de cálculo declarada (", &decl.to_string(), ") diverge da base calculada a partir dos componentes informados (", &calc.to_string(), ")"].concat())
+}
+
 // ---------------------------------------------------------------- entrada de um item
 
 /// `processarItem`: valida, calcula e devolve os tributos do item.
@@ -473,11 +557,11 @@ pub fn processar_item(c: &Ctx, item: &mut Item) -> R<Tributos> {
         item.unidade = Some("UN".to_string());
     }
     if item.componentes.as_ref().map_or(false, |x| x.possui()) {
-        // A CONFIRMAR: base de cálculo unificada (BaseCalculoUnificadaService) ainda não portada; ver pendências em
-        // docs/regras-regime-regular.md.
-        return Err(Erro::novo(&CAL007, "O grupo gComponentesBC ainda não possui tratamento implementado na Calculadora".to_string()));
+        base_componentes(c, item)?;
+    } else {
+        base_legado(item)?;
     }
-    base_legado(item)?;
+
 
     // Java: ProcessamentoItemService.java:validarNcmNbs
     if !branco(&item.ncm) && !branco(&item.nbs) {

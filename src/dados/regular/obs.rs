@@ -5,7 +5,7 @@ use super::calculo;
 use super::cod::*;
 use super::entrada::*;
 use super::saida::{self, Tributos};
-use super::{aviso, contexto, ler_corpo, oper_json, ok_calculo, resolver_operacao};
+use super::{aviso, contexto, ASSINATURA_OBS, ler_corpo, oper_json, ok_calculo, resolver_operacao};
 use super::super::erro::{agora_iso, base_url};
 use super::super::saida as base_saida;
 use super::super::Dados;
@@ -128,7 +128,7 @@ struct Res {
 }
 
 pub fn tratar(d: &Dados, r: &Request) -> R<Response> {
-    let j = ler_corpo(r)?;
+    let j = ler_corpo(r, ASSINATURA_OBS)?;
     let op = Op::de_json(&j)?;
     // Bean Validation global, sem as propriedades `itens[...]`
     let globais: Vec<Det> = op
@@ -154,6 +154,9 @@ pub fn tratar(d: &Dados, r: &Request) -> R<Response> {
     let mut feitos: Vec<Res> = Vec::new();
     let itens = op.itens.clone().unwrap_or_default();
     for (i, mut it) in itens.into_iter().enumerate() {
+        if it.nulo {
+            return Err(Erro::sistema("java.lang.IllegalArgumentException: HV000116: The object to be validated must not be null."));
+        }
         let nobj = it.nobj(i);
         let sim = it.aliquotas.is_some();
         let viol = it.validar("");

@@ -40,6 +40,8 @@ pub struct CompraGovIn {
 
 #[derive(Clone)]
 pub struct Item {
+    /// Elemento `null` da lista `itens` (o Java só falha ao tocá-lo).
+    pub nulo: bool,
     pub numero: Option<i64>,
     pub ncm: Option<String>,
     pub nbs: Option<String>,
@@ -112,7 +114,7 @@ pub struct AliqIs {
 
 // ---------------------------------------------------------------- leitura (Jackson)
 
-fn parse_err(msg: &str) -> Erro {
+pub(super) fn parse_err(msg: &str) -> Erro {
     Erro::novo(&ILEGIVEL, ["JSON parse error: ", msg].concat())
 }
 
@@ -128,7 +130,21 @@ fn token(j: &Json) -> &'static str {
     }
 }
 
-fn nao_desserializa(tipo: &str, j: &Json) -> Erro {
+/// Corpo cuja raiz não é objeto: mensagem do Jackson para o tipo de destino.
+pub(super) fn raiz_invalida(tipo: &str, j: &Json) -> Erro {
+    let ctor = |arg: &str, valor: &str| {
+        parse_err(&["Cannot construct instance of `", tipo, "` (although at least one Creator exists): no ", arg, "-argument constructor/factory method to deserialize from ", valor].concat())
+    };
+    match j {
+        Json::Num(s) if s.bytes().all(|c| c.is_ascii_digit() || c == b'-') => ctor("int/Int", &["Number value (", s, ")"].concat()),
+        Json::Num(s) => ctor("double/Double", &["Number value (", s, ")"].concat()),
+        Json::Str(s) => ctor("String", &["String value ('", s, "')"].concat()),
+        Json::Bool(b) => ctor("boolean/Boolean", &["boolean value (", if *b { "true" } else { "false" }, ")"].concat()),
+        _ => nao_desserializa(tipo, j),
+    }
+}
+
+pub(super) fn nao_desserializa(tipo: &str, j: &Json) -> Erro {
     let q = match j {
         Json::Obj(_) => "Object value",
         Json::Arr(_) => "Array value",
@@ -150,7 +166,7 @@ fn texto(j: &Json) -> R<Option<String>> {
 }
 
 /// `Long`/`Integer`: número (fração truncada) ou texto de inteiro.
-fn inteiro(j: &Json, tipo: &str) -> R<Option<i64>> {
+pub(super) fn inteiro(j: &Json, tipo: &str) -> R<Option<i64>> {
     let t = match j {
         Json::Null => return Ok(None),
         Json::Num(s) => s.as_str(),
@@ -169,12 +185,15 @@ fn inteiro(j: &Json, tipo: &str) -> R<Option<i64>> {
         Ok(d) => d,
         Err(_) => return Err(nao_desserializa(tipo, j)),
     };
-    d.set_scale(0, RoundingMode::Down).to_plain_string().parse::<i64>().map(Some).map_err(|_| {
-        parse_err(&["Numeric value (", t, ") out of range of ", if tipo == "java.lang.Long" { "long" } else { "int" }].concat())
-    })
+    let (min, max, nome) = if tipo == "java.lang.Long" { (i64::MIN, i64::MAX, "long") } else { (i32::MIN as i64, i32::MAX as i64, "int") };
+    let n = d.set_scale(0, RoundingMode::Down).to_plain_string().parse::<i64>().ok().filter(|n| (min..=max).contains(n));
+    match n {
+        Some(n) => Ok(Some(n)),
+        None => Err(parse_err(&["Numeric value (", t, ") out of range of ", nome, " (", &min.to_string(), " - ", &max.to_string(), ")"].concat())),
+    }
 }
 
-fn decimal(j: &Json) -> R<Option<Decimal>> {
+pub(super) fn decimal(j: &Json) -> R<Option<Decimal>> {
     match j {
         Json::Null => Ok(None),
         Json::Num(s) => match Decimal::parse(s) {
@@ -195,10 +214,10 @@ fn decimal(j: &Json) -> R<Option<Decimal>> {
 fn data_hora(nome: &str, j: &Json) -> R<Option<String>> {
     let s = match j {
         Json::Null => return Ok(None),
-        Json::Str(s) => s.as_str(),
+        Json::Str(s) | Json::Num(s) => s.as_str(),
         _ => return Err(nao_desserializa("java.time.OffsetDateTime", j)),
     };
-    if offset_valido(s) {
+    if matches!(j, Json::Str(_)) && offset_valido(s) {
         return Ok(Some(s[..10].to_string()));
     }
     Err(parse_err(
@@ -273,7 +292,7 @@ fn enum_int(j: &Json, tipo: &str, aceitos: &str, maximo: i64) -> R<Option<i64>> 
 impl Op {
     pub fn de_json(j: &Json) -> R<Op> {
         if !matches!(j, Json::Obj(_)) {
-            return Err(nao_desserializa("br.gov.serpro.rtc.api.model.input.OperacaoInput", j));
+            return Err(raiz_invalida("br.gov.serpro.rtc.api.model.input.OperacaoInput", j));
         }
         let compra_gov = match objeto(campo(j, "gCompraGov"), "br.gov.serpro.rtc.api.model.input.CompraGovernamentalInput")? {
             None => None,
@@ -297,7 +316,7 @@ impl Op {
             Json::Arr(a) => {
                 let mut v = Vec::with_capacity(a.len());
                 for x in a {
-                    v.push(Item::de_json(x)?);
+                    v.push(if matches!(x, Json::Null) { Item::nulo() } else { Item::de_json(x)? });
                 }
                 Some(v)
             }
@@ -327,6 +346,24 @@ impl Op {
 }
 
 impl Item {
+    fn nulo() -> Item {
+        Item {
+            nulo: true,
+            numero: None,
+            ncm: None,
+            nbs: None,
+            cst: None,
+            c_class_trib: None,
+            base_calculo: None,
+            quantidade: None,
+            unidade: None,
+            imposto_seletivo: None,
+            trib_regular: None,
+            componentes: None,
+            aliquotas: None,
+        }
+    }
+
     fn de_json(j: &Json) -> R<Item> {
         if !matches!(j, Json::Obj(_)) {
             return Err(nao_desserializa("br.gov.serpro.rtc.api.model.input.ItemOperacaoInput", j));
@@ -372,6 +409,7 @@ impl Item {
             }
         };
         Ok(Item {
+            nulo: false,
             numero: inteiro(campo(j, "numero"), "java.lang.Integer")?,
             ncm: texto(campo(j, "ncm"))?,
             nbs: texto(campo(j, "nbs"))?,
@@ -497,6 +535,9 @@ impl Op {
 impl Item {
     /// Violações do item; `pre` é o prefixo do caminho (`itens[0].` ou vazio).
     pub fn validar(&self, pre: &str) -> Vec<Viol> {
+        if self.nulo {
+            return Vec::new();
+        }
         let mut a = Acum { pre, v: Vec::new() };
         if a.nao_nulo("numero", self.numero.is_some()) {
             a.faixa("numero", self.numero, 1, 9_999_999);

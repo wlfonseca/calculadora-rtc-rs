@@ -1,9 +1,9 @@
 //! `POST /nfse/base-calculo` (`NfseService.calcularBaseCalculo`, doc seção 16).
 
 use super::cod::*;
-use super::entrada::{Viol, R};
+use super::entrada::{decimal, inteiro, raiz_invalida, Viol, R};
 use super::{campos_invalidos, ler_corpo};
-use crate::decimal::{Decimal, RoundingMode};
+use crate::decimal::Decimal;
 use crate::http::{Request, Response};
 use crate::json::Json;
 
@@ -19,18 +19,10 @@ fn campo(j: &Json, nome: &str) -> R<Campo> {
         None => return Ok(Campo::Ausente),
         Some(v) => v,
     };
-    let d = match v {
-        Json::Null => return Ok(Campo::Nulo),
-        Json::Num(s) | Json::Str(s) => Decimal::parse(s),
-        _ => return Err(Erro::novo(&ILEGIVEL, ["JSON parse error: Cannot deserialize value of type `java.math.BigDecimal` from ", nome].concat())),
-    };
-    match d {
-        Ok(d) => Ok(Campo::Valor(d)),
-        Err(_) => Err(Erro::novo(
-            &ILEGIVEL,
-            ["JSON parse error: Cannot deserialize value of type `java.math.BigDecimal` from String \"", v.as_str().unwrap_or(""), "\": not a valid representation"].concat(),
-        )),
-    }
+    Ok(match decimal(v)? {
+        None => Campo::Nulo,
+        Some(d) => Campo::Valor(d),
+    })
 }
 
 fn viol(campo: &str, msg: &str, val: &'static str) -> Viol {
@@ -38,14 +30,14 @@ fn viol(campo: &str, msg: &str, val: &'static str) -> Viol {
 }
 
 pub fn tratar(r: &Request) -> R<Response> {
-    let j = ler_corpo(r)?;
+    let j = ler_corpo(r, super::ASSINATURA_NFSE)?;
     if !matches!(j, Json::Obj(_)) {
-        return Err(Erro::novo(&ILEGIVEL, "JSON parse error: Cannot deserialize value of type `br.gov.serpro.rtc.api.model.input.nfse.NfseBaseCalculoInput`".to_string()));
+        return Err(raiz_invalida("br.gov.serpro.rtc.api.model.input.nfse.NfseBaseCalculoInput", &j));
     }
     // `anoFatoGerador` é Integer: número ou texto, fração truncada.
-    let ano = match campo(&j, "anoFatoGerador")? {
-        Campo::Valor(d) => d.set_scale(0, RoundingMode::Down).to_plain_string().parse::<i64>().ok(),
-        _ => None,
+    let ano = match j.get("anoFatoGerador") {
+        Some(v) => inteiro(v, "java.lang.Integer")?,
+        None => None,
     };
     let valor = campo(&j, "valorServico")?;
     let nomes = ["descontoIncondicional", "vCalcReeRepRes", "vCalcDedRedIBSCBS", "iss", "pis", "cofins"];
@@ -113,12 +105,22 @@ pub fn tratar(r: &Request) -> R<Response> {
     if ano >= 2033 && diferente(iss) {
         return Err(campo_invalido("Os seguintes campos não podem ser informados a partir de 2033: ISS".to_string()));
     }
-    let mut soma = Decimal::zero();
-    for x in &vals {
+    // `desc.add(reeRepRes).add(dedRed).add(pis).add(cofins).add(iss)`: o primeiro `null` define a mensagem do NPE
+    let mut soma = match &vals[0] {
+        Some(d) => d.clone(),
+        None => return Err(Erro::sistema("Cannot invoke \"java.math.BigDecimal.add(java.math.BigDecimal)\" because the return value of \"br.gov.serpro.rtc.api.model.input.nfse.NfseBaseCalculoInput.getDescontoIncondicional()\" is null")),
+    };
+    for x in &vals[1..] {
         match x {
             Some(d) => soma = soma.add(d),
-            None => return Err(Erro::npe()),
+            None => return Err(Erro::sistema("Cannot read field \"intCompact\" because \"<parameter1>\" is null")),
         }
+    }
+    // Atalho: `1E+999999` menos zero vira um inteiro de um milhão de dígitos no Java (escala 0). O caminho geral
+    // reescalaria um inteiro desse tamanho; sem nada a subtrair, o texto sai direto do valor.
+    if soma.signum() == 0 && valor.scale() < 0 {
+        let corpo = Json::obj().put("baseCalculo", Json::Num(valor.to_plain_string())).build();
+        return Ok(super::Saida::novo(corpo, super::super::saida::Cache::Padrao).render());
     }
     let base = valor.subtract(&soma);
     if base.signum() < 0 {

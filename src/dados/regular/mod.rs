@@ -5,6 +5,7 @@ mod calculo;
 mod cod;
 mod entrada;
 mod expr;
+mod leitura;
 mod nfse;
 mod obs;
 mod repo;
@@ -29,6 +30,9 @@ pub(super) fn rotas(r: Router<Dados>) -> Router<Dados> {
 }
 
 fn h_regime_geral(d: &Dados, r: &Request) -> Response {
+    if let Some(x) = tipo_nao_suportado(r) {
+        return x;
+    }
     match regime_geral(d, r) {
         Ok(x) => x,
         Err(e) => problema(&e, r),
@@ -36,6 +40,9 @@ fn h_regime_geral(d: &Dados, r: &Request) -> Response {
 }
 
 fn h_observabilidade(d: &Dados, r: &Request) -> Response {
+    if let Some(x) = tipo_nao_suportado(r) {
+        return x;
+    }
     match obs::tratar(d, r) {
         Ok(x) => x,
         Err(e) => problema(&e, r),
@@ -43,6 +50,9 @@ fn h_observabilidade(d: &Dados, r: &Request) -> Response {
 }
 
 fn h_nfse(_: &Dados, r: &Request) -> Response {
+    if let Some(x) = tipo_nao_suportado(r) {
+        return x;
+    }
     match nfse::tratar(r) {
         Ok(x) => x,
         Err(e) => problema(&e, r),
@@ -64,17 +74,24 @@ pub(super) fn problema(e: &Erro, r: &Request) -> Response {
     base_saida::erro(c.status, corpo.to_string_compact())
 }
 
-/// Corpo da requisição como JSON.
-// A CONFIRMAR: a mensagem do Spring para corpo vazio ou JSON malformado cita a assinatura do método do controlador.
-pub(super) fn ler_corpo(r: &Request) -> R<Json> {
-    let txt = match std::str::from_utf8(&r.body) {
-        Ok(t) => t,
-        Err(_) => return Err(Erro::novo(&ILEGIVEL, "JSON parse error: Invalid UTF-8 middle byte".to_string())),
-    };
-    if txt.trim().is_empty() {
-        return Err(Erro::novo(&ILEGIVEL, "Required request body is missing".to_string()));
+const ASSIN_RG: &str = "public org.springframework.http.ResponseEntity<br.gov.serpro.rtc.api.model.roc.ROCDomain> br.gov.serpro.rtc.api.controller.CalculadoraTributoController.calcularTributos(br.gov.serpro.rtc.api.model.input.OperacaoInput)";
+const ASSIN_OBS: &str = "public org.springframework.http.ResponseEntity<br.gov.serpro.rtc.api.model.roc.ObservabilidadeROCDomain> br.gov.serpro.rtc.api.controller.ObservabilidadeController.calcularTributosObservabilidade(br.gov.serpro.rtc.api.model.input.OperacaoInput)";
+const ASSIN_NFSE: &str = "public org.springframework.http.ResponseEntity<br.gov.serpro.rtc.api.model.output.nfse.NfseBaseCalculoOutput> br.gov.serpro.rtc.api.controller.NfseController.calcularBaseCalculo(br.gov.serpro.rtc.api.model.input.nfse.NfseBaseCalculoInput)";
+
+/// Corpo da requisição como JSON (`assinatura`: método do controlador, para a mensagem de corpo ausente).
+pub(super) fn ler_corpo(r: &Request, assinatura: &str) -> R<Json> {
+    leitura::ler(&r.body, assinatura)
+}
+
+/// Spring: só `application/json` (com ou sem parâmetros) é aceito; o resto é 415 `about:blank`.
+fn tipo_nao_suportado(r: &Request) -> Option<Response> {
+    let ct = r.header("content-type");
+    let ok = ct.map_or(false, |c| c.split(';').next().map_or(false, |m| m.trim().eq_ignore_ascii_case("application/json")));
+    if ok {
+        return None;
     }
-    crate::json::parse(txt).map_err(|e| Erro::novo(&ILEGIVEL, ["JSON parse error: ", &e.to_string()].concat()))
+    let detalhe = ["Content-Type '", ct.unwrap_or("null"), "' is not supported."].concat();
+    Some(super::erro::Falha::Spring { status: 415, title: "Unsupported Media Type", detail: detalhe }.render(r))
 }
 
 /// `MethodArgumentNotValidException`: 400 `Campos inválidos.` com `[campo: mensagem] ` por violação.
@@ -114,8 +131,11 @@ pub(super) fn resolver_operacao(d: &Dados, op: &Op) -> R<Resolvida> {
     Ok(Resolvida { uf, data, tipo })
 }
 
+pub(super) const ASSINATURA_OBS: &str = ASSIN_OBS;
+pub(super) const ASSINATURA_NFSE: &str = ASSIN_NFSE;
+
 pub(super) fn contexto<'a>(d: &'a Dados, op: &Op, r: &'a Resolvida) -> calculo::Ctx<'a> {
-    calculo::Ctx { d, data: &r.data, municipio: op.municipio.unwrap_or(0), uf: &r.uf, tipo: r.tipo.as_ref(), tp_ente: op.tp_ente() }
+    calculo::Ctx { d, data: &r.data, municipio: op.municipio.unwrap_or(0), uf: &r.uf, tipo: r.tipo.as_ref(), tp_ente: op.tp_ente(), tp_doc: op.tp_doc }
 }
 
 /// `oper`: grupo de compra governamental com o redutor vigente.
@@ -155,7 +175,7 @@ pub(super) fn ok_calculo(d: &Dados, json: Json, aviso: Option<&str>) -> R<Respon
 }
 
 fn regime_geral(d: &Dados, r: &Request) -> R<Response> {
-    let j = ler_corpo(r)?;
+    let j = ler_corpo(r, ASSIN_RG)?;
     let op = Op::de_json(&j)?;
     let mut v = op.validar_globais();
     let itens_in = op.itens.clone().unwrap_or_default();
@@ -169,6 +189,9 @@ fn regime_geral(d: &Dados, r: &Request) -> R<Response> {
     let ctx = contexto(d, &op, &res);
     let mut feitos: Vec<(i64, bool, saida::Tributos)> = Vec::with_capacity(itens_in.len());
     for mut it in itens_in.into_iter() {
+        if it.nulo {
+            return Err(Erro::sistema("Cannot invoke \"br.gov.serpro.rtc.api.model.input.ItemOperacaoInput.getNumero()\" because \"item\" is null"));
+        }
         let t = calculo::processar_item(&ctx, &mut it)?;
         feitos.push((it.numero.unwrap_or(0), it.aliquotas.is_some(), t));
     }
