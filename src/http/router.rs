@@ -81,6 +81,28 @@ impl<S> Router<S> {
         self
     }
 
+    /// Atende a requisição: resolve a rota, grava as variáveis de caminho e chama o handler
+    /// (ou o de 404/405; no 405 acrescenta `Allow`). O servidor e os testes usam o mesmo caminho.
+    pub fn dispatch(&self, state: &S, req: &mut Request) -> Response {
+        match self.resolve(req.method, &req.segments) {
+            Resolved::Found(h, params) => {
+                req.params = params;
+                h(state, req)
+            }
+            Resolved::NotFound => match self.not_found {
+                Some(h) => h(state, req),
+                None => Response::new(404),
+            },
+            Resolved::NotAllowed(allow) => {
+                let r = match self.not_allowed {
+                    Some(h) => h(state, req),
+                    None => Response::new(405),
+                };
+                r.header("Allow", &allow)
+            }
+        }
+    }
+
     /// HEAD usa as rotas de GET.
     pub fn resolve(&self, method: Method, segments: &[String]) -> Resolved<S> {
         let want = if method == Method::Head { Method::Get } else { method };

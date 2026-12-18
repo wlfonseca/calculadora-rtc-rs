@@ -5,7 +5,7 @@
 
 use super::request::{Method, Request};
 use super::response::{reason, Response};
-use super::router::{Resolved, Router};
+use super::router::Router;
 use std::io::{ErrorKind, Read, Write};
 use std::net::{IpAddr, Ipv4Addr, Shutdown, SocketAddr, TcpListener, TcpStream};
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -148,23 +148,7 @@ impl<S: Send + Sync> Server<S> {
             };
             served += 1;
             let keep = keep_alive && served < cfg.max_requests && !stop.load(Ordering::Relaxed);
-            let resp = match self.router.resolve(req.method, &req.segments) {
-                Resolved::Found(h, params) => {
-                    req.params = params;
-                    h(&self.state, &req)
-                }
-                Resolved::NotFound => match self.router.not_found {
-                    Some(h) => h(&self.state, &req),
-                    None => Response::new(404),
-                },
-                Resolved::NotAllowed(allow) => {
-                    let r = match self.router.not_allowed {
-                        Some(h) => h(&self.state, &req),
-                        None => Response::new(405),
-                    };
-                    r.header("Allow", &allow)
-                }
-            };
+            let resp = self.router.dispatch(&self.state, &mut req);
             let head_only = req.method == Method::Head;
             if c.write(&resp, req.version_minor, keep, head_only).is_err() || !keep {
                 if keep {
