@@ -4,7 +4,7 @@
 //! * The compact writer reproduces what Jackson writes for the service responses:
 //!   no whitespace, `"` `\` and control characters escaped, `/` and non-ASCII left alone,
 //!   numbers exactly as stored (`Json::dec` stores `Decimal::to_string()`, Java's `toString()`).
-//! * `to_string_pretty` (2 spaces, `"k": v`) exists only to round-trip the hand-written request fixtures.
+//! * `to_string_indented` (2 or 4 spaces, `"k": v`) exists only to round-trip the hand-written request fixtures.
 
 mod parse;
 mod write;
@@ -170,8 +170,13 @@ impl Json {
 
     /// Indented serialization (2 spaces, `"key": value`), for the request fixtures.
     pub fn to_string_pretty(&self) -> String {
+        self.to_string_indented(2)
+    }
+
+    /// Indented serialization with `width` spaces per level (`"key": value`, empty containers as `[]`/`{}`).
+    pub fn to_string_indented(&self, width: usize) -> String {
         let mut out = String::new();
-        write::pretty(self, &mut out, 0);
+        write::pretty(self, &mut out, 0, width);
         out
     }
 }

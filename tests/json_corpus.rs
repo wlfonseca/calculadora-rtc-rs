@@ -2,7 +2,7 @@
 //!
 //! * `response.json` was written by the Java service (Jackson, compact, no final newline):
 //!   the compact writer must reproduce it byte for byte.
-//! * `request.json` was written by hand, indented with 2 spaces (`"k": v`) and with or
+//! * `request.json` was written by hand, indented with 2 spaces (52 files) or 4 spaces (1 file, validacoes__Teste_validacao_88), `"k": v`, and with or
 //!   without a final line feed (33 of 53 have it): the pretty writer must reproduce it
 //!   byte for byte after dropping that one optional final `\n`.
 
@@ -45,7 +45,8 @@ fn requests_roundtrip_byte_for_byte() {
         let text = fs::read_to_string(&f).unwrap();
         let body = text.strip_suffix('\n').unwrap_or(&text);
         let j = parse(&text).unwrap_or_else(|e| panic!("{}: {}", f.display(), e));
-        assert!(j.to_string_pretty() == body, "not identical (pretty): {}", f.display());
+        let width = body.lines().nth(1).map_or(2, |l| l.len() - l.trim_start().len());
+        assert!(j.to_string_indented(width) == body, "not identical (pretty): {}", f.display());
         // The compact form must reparse to the same tree.
         assert_eq!(parse(&j.to_string_compact()).unwrap(), j);
         n += 1;

@@ -63,14 +63,14 @@ pub(crate) fn compact(v: &Json, out: &mut String) {
     }
 }
 
-fn indent(out: &mut String, level: usize) {
+fn indent(out: &mut String, level: usize, width: usize) {
     out.push('\n');
-    for _ in 0..level {
-        out.push_str("  ");
+    for _ in 0..level * width {
+        out.push(' ');
     }
 }
 
-pub(crate) fn pretty(v: &Json, out: &mut String, level: usize) {
+pub(crate) fn pretty(v: &Json, out: &mut String, level: usize, width: usize) {
     match v {
         Json::Arr(a) if !a.is_empty() => {
             out.push('[');
@@ -78,10 +78,10 @@ pub(crate) fn pretty(v: &Json, out: &mut String, level: usize) {
                 if i > 0 {
                     out.push(',');
                 }
-                indent(out, level + 1);
-                pretty(x, out, level + 1);
+                indent(out, level + 1, width);
+                pretty(x, out, level + 1, width);
             }
-            indent(out, level);
+            indent(out, level, width);
             out.push(']');
         }
         Json::Obj(o) if !o.is_empty() => {
@@ -90,12 +90,12 @@ pub(crate) fn pretty(v: &Json, out: &mut String, level: usize) {
                 if i > 0 {
                     out.push(',');
                 }
-                indent(out, level + 1);
+                indent(out, level + 1, width);
                 string(k, out);
                 out.push_str(": ");
-                pretty(x, out, level + 1);
+                pretty(x, out, level + 1, width);
             }
-            indent(out, level);
+            indent(out, level, width);
             out.push('}');
         }
         _ => compact(v, out),
