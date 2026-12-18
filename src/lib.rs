@@ -2,6 +2,7 @@
 //! Parity with the Java original is the only goal.
 
 pub mod decimal;
+pub mod json;
 
 /// Crate version, printed by the binary.
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");
