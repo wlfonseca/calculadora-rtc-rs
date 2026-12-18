@@ -6,8 +6,6 @@
 
 - **Inteiro grande**: implementação própria (`src/decimal/mag.rs`, cerca de 250 linhas: soma, subtração, multiplicação escolar, divisão de Knuth D, potências de 10 e texto decimal). O motor só precisa dessas operações; `num-bigint` traria `num-traits`, `num-integer` e código de bit a bit, genéricos e de números aleatórios que o linker até removeria, mas com mais superfície e tempo de compilação. A divisão é validada por testes de identidade `q*v + r = u` com números de até 9 limbs e contra `u128`.
 - **JSON**: leitor/escritor próprio em `src/json/` (ver a seção JSON abaixo). Sem `serde_json`.
-- **HTTP**: ainda não decidido. Previsto servidor HTTP/1.1 mínimo sobre `std::net` com pool de threads (sem `tokio`, `axum`, `hyper` nem `reqwest`); `tiny_http` fica como alternativa se o servidor próprio ficar caro de manter.
-- **JSON**: ainda não decidido, será tratado quando o HTTP entrar. A tendência é um leitor/escritor próprio, pequeno, porque o formato das mensagens é fechado e os números precisam ser lidos como texto (sem passar por `f64`) e escritos exatamente como o Java escreve; `serde_json` obrigaria a contornar `f64` com `arbitrary_precision` e traz `serde`, `itoa`, `ryu` e `memchr`.
 - **HTTP**: decidido, servidor próprio sobre `std::net` (seção HTTP abaixo). Sem `tokio`, `axum`, `hyper`, `reqwest` nem `tiny_http`.
 - **Ponto flutuante**: proibido (`f64`/`f32` não aparecem no código).
 
