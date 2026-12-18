@@ -114,7 +114,7 @@ pub struct AliqIs {
 
 // ---------------------------------------------------------------- leitura (Jackson)
 
-pub(super) fn parse_err(msg: &str) -> Erro {
+pub(in crate::dados) fn parse_err(msg: &str) -> Erro {
     Erro::novo(&ILEGIVEL, ["JSON parse error: ", msg].concat())
 }
 
@@ -131,7 +131,7 @@ fn token(j: &Json) -> &'static str {
 }
 
 /// Corpo cuja raiz não é objeto: mensagem do Jackson para o tipo de destino.
-pub(super) fn raiz_invalida(tipo: &str, j: &Json) -> Erro {
+pub(in crate::dados) fn raiz_invalida(tipo: &str, j: &Json) -> Erro {
     let ctor = |arg: &str, valor: &str| {
         parse_err(&["Cannot construct instance of `", tipo, "` (although at least one Creator exists): no ", arg, "-argument constructor/factory method to deserialize from ", valor].concat())
     };
@@ -144,7 +144,7 @@ pub(super) fn raiz_invalida(tipo: &str, j: &Json) -> Erro {
     }
 }
 
-pub(super) fn nao_desserializa(tipo: &str, j: &Json) -> Erro {
+pub(in crate::dados) fn nao_desserializa(tipo: &str, j: &Json) -> Erro {
     let q = match j {
         Json::Obj(_) => "Object value",
         Json::Arr(_) => "Array value",
@@ -155,7 +155,7 @@ pub(super) fn nao_desserializa(tipo: &str, j: &Json) -> Erro {
     parse_err(&["Cannot deserialize value of type `", tipo, "` from ", q, " (token `JsonToken.", token(j), "`)"].concat())
 }
 
-fn texto(j: &Json) -> R<Option<String>> {
+pub(in crate::dados) fn texto(j: &Json) -> R<Option<String>> {
     match j {
         Json::Null => Ok(None),
         Json::Str(s) => Ok(Some(s.clone())),
@@ -166,7 +166,7 @@ fn texto(j: &Json) -> R<Option<String>> {
 }
 
 /// `Long`/`Integer`: número (fração truncada) ou texto de inteiro.
-pub(super) fn inteiro(j: &Json, tipo: &str) -> R<Option<i64>> {
+pub(in crate::dados) fn inteiro(j: &Json, tipo: &str) -> R<Option<i64>> {
     let t = match j {
         Json::Null => return Ok(None),
         Json::Num(s) => s.as_str(),
@@ -258,7 +258,7 @@ fn offset_valido(s: &str) -> bool {
     false
 }
 
-fn objeto<'a>(j: &'a Json, tipo: &str) -> R<Option<&'a Json>> {
+pub(in crate::dados) fn objeto<'a>(j: &'a Json, tipo: &str) -> R<Option<&'a Json>> {
     match j {
         Json::Null => Ok(None),
         Json::Obj(_) => Ok(Some(j)),
@@ -266,7 +266,7 @@ fn objeto<'a>(j: &'a Json, tipo: &str) -> R<Option<&'a Json>> {
     }
 }
 
-fn campo<'a>(o: &'a Json, nome: &str) -> &'a Json {
+pub(in crate::dados) fn campo<'a>(o: &'a Json, nome: &str) -> &'a Json {
     // Jackson: em chave repetida vale a última.
     match o {
         Json::Obj(v) => v.iter().rev().find(|(k, _)| k == nome).map(|(_, x)| x).unwrap_or(&Json::Null),

@@ -135,7 +135,7 @@ fn incompativel(nome: &str, cod: &str, tipo: &TipoDfe) -> Erro {
 }
 
 /// `ValidacaoNomenclaturaService.validar` (modo PERMISSIVO).
-fn validar_nomenclatura_dfe(c: &Ctx, t: &TipoDfe, cl: &Clas, ncm: &Option<String>, nbs: &Option<String>) -> R<()> {
+pub(super) fn validar_nomenclatura_dfe(c: &Ctx, t: &TipoDfe, cl: &Clas, ncm: &Option<String>, nbs: &Option<String>) -> R<()> {
     let tipos = repo::tipos_da_classificacao(c.d, cl.id, c.data)?;
     let resultado = if !tipos.contains(&t.nome) {
         "SEM"
