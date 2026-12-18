@@ -1,0 +1,16 @@
+{
+  "status": 422,
+  "headers": {
+    "content-type": "application/problem+json",
+    "x-calc-db-version": null,
+    "x-calc-app-version": null,
+    "x-warning-dados-simulados": null,
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+  },
+  "grupo": "nomenclatura",
+  "ramo": "tipo de DFe: REG-028/029/030/031/033 e CAL-007 (NF-e ABI, DERE)",
+  "lote": 5,
+  "variavel": [
+    "timestamp"
+  ]
+}

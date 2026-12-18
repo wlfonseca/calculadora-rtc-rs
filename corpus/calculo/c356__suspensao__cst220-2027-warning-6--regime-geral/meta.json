@@ -1,0 +1,16 @@
+{
+  "status": 404,
+  "headers": {
+    "content-type": "application/problem+json",
+    "x-calc-db-version": null,
+    "x-calc-app-version": null,
+    "x-warning-dados-simulados": null,
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+  },
+  "grupo": "suspensao",
+  "ramo": "warning 6 prevalece sobre 5 em 2027",
+  "lote": 5,
+  "variavel": [
+    "timestamp"
+  ]
+}

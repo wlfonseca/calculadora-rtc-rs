@@ -1,0 +1,1 @@
+{"type":"http://rtc-regular/errors/erro-falta-implementacao","title":"Classificação tributária em desenvolvimento","status":422,"detail":"Tipo de documento fiscal (tpDoc) de código 77 (NFe ABI) não possui tratamento implementado na Calculadora","instance":"/api/calculadora/regime-geral","timestamp":"2026-12-18T22:26:58.783881127Z"}

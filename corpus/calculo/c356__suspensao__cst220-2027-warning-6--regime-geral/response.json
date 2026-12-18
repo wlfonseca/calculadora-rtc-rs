@@ -1,0 +1,1 @@
+{"type":"http://rtc-regular/errors/classificacao-tributaria-nao-encontrada","title":"Classificação tributária não encontrada","status":404,"detail":"Classificação tributária não encontrada para código 220001 e data 2027-03-01 (CBS e IBS)","instance":"/api/calculadora/regime-geral","timestamp":"2026-12-18T22:26:48.779215767Z"}

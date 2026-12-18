@@ -5,7 +5,7 @@ Rotas com o context-path `/api`. `request.json` é o corpo byte a byte (mesmo pa
 Casos com `repete_de` repetem a mesma entrada de outro caso, para detectar não determinismo; `meta.json` registra `nao_deterministico` e `variacao_entre_repeticoes`. O `timestamp` dos ProblemDetail sempre varia (`variavel: ["timestamp"]`).
 `itens` = tamanho de `objetos`; `erros` = soma dos `erros` por item mais `errors` do corpo, ou 1 para ProblemDetail sem lista; na NFS-e `itens` = 1 quando há `baseCalculo`.
 
-Total: **355** casos.
+Total: **465** casos.
 
 ## Distribuição
 
@@ -14,18 +14,18 @@ Total: **355** casos.
 | rota | casos |
 |---|---|
 | `/api/calculadora/nfse/base-calculo` | 3 |
-| `/api/calculadora/observabilidade/regime-geral` | 83 |
-| `/api/calculadora/regime-geral` | 269 |
+| `/api/calculadora/observabilidade/regime-geral` | 122 |
+| `/api/calculadora/regime-geral` | 340 |
 
 ### Por status HTTP
 
 | status | casos |
 |---|---|
-| 200 | 226 |
-| 400 | 47 |
-| 404 | 18 |
-| 422 | 63 |
-| 500 | 1 |
+| 200 | 288 |
+| 400 | 63 |
+| 404 | 32 |
+| 422 | 80 |
+| 500 | 2 |
 
 ### Rota x status
 
@@ -33,14 +33,15 @@ Total: **355** casos.
 |---|---|---|
 | `/api/calculadora/nfse/base-calculo` | 200 | 2 |
 | `/api/calculadora/nfse/base-calculo` | 400 | 1 |
-| `/api/calculadora/observabilidade/regime-geral` | 200 | 71 |
-| `/api/calculadora/observabilidade/regime-geral` | 400 | 4 |
-| `/api/calculadora/observabilidade/regime-geral` | 422 | 7 |
+| `/api/calculadora/observabilidade/regime-geral` | 200 | 102 |
+| `/api/calculadora/observabilidade/regime-geral` | 400 | 6 |
+| `/api/calculadora/observabilidade/regime-geral` | 422 | 13 |
 | `/api/calculadora/observabilidade/regime-geral` | 500 | 1 |
-| `/api/calculadora/regime-geral` | 200 | 153 |
-| `/api/calculadora/regime-geral` | 400 | 42 |
-| `/api/calculadora/regime-geral` | 404 | 18 |
-| `/api/calculadora/regime-geral` | 422 | 56 |
+| `/api/calculadora/regime-geral` | 200 | 184 |
+| `/api/calculadora/regime-geral` | 400 | 56 |
+| `/api/calculadora/regime-geral` | 404 | 32 |
+| `/api/calculadora/regime-geral` | 422 | 67 |
+| `/api/calculadora/regime-geral` | 500 | 1 |
 
 ### Por grupo
 
@@ -50,24 +51,27 @@ Total: **355** casos.
 | componentes | 38 |
 | compragov | 41 |
 | datas | 34 |
-| desoneracao | 12 |
-| diferimento | 3 |
+| desoneracao | 18 |
+| diferimento | 8 |
 | is | 55 |
-| itens | 3 |
+| itens | 44 |
 | json | 2 |
-| monofasia | 3 |
+| monofasia | 4 |
 | nfse | 3 |
-| nomenclatura | 2 |
+| nomenclatura | 34 |
 | quantidade | 20 |
-| reducao | 3 |
-| suspensao | 3 |
+| reducao | 7 |
+| suspensao | 4 |
 | uf | 26 |
-| validacao | 2 |
+| validacao | 22 |
 | valores | 30 |
 
 ### Não determinismo entre repetições
 
-Nenhuma variação além do `timestamp` até agora.
+- c381__itens__dois-invalidos-erros-distintos--regime-geral (timestamp; conteúdo do corpo)
+- c381__itens__dois-invalidos-erros-distintos--regime-geral__rep2 (timestamp; conteúdo do corpo)
+- c383__itens__dois-invalidos-validacao--regime-geral (timestamp; conteúdo do corpo)
+- c383__itens__dois-invalidos-validacao--regime-geral__rep2 (timestamp; conteúdo do corpo)
 
 ## Casos
 
@@ -404,25 +408,135 @@ Nenhuma variação além do `timestamp` até agora.
 | c325__desoneracao__550002-reg-000--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | desoneracao | tratamento com exige-desoneração (550002) |
 | c326__desoneracao__550016-reg-000--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | desoneracao | tratamento com exige-desoneração (550016) |
 | c327__desoneracao__550023-reg-000--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | desoneracao | tratamento com exige-desoneração (550023) |
+| c328__desoneracao__200022-reg-000--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | desoneracao | tratamento com exige-desoneração (200022) |
+| c329__desoneracao__550001-2027--regime-geral | `/api/calculadora/regime-geral` | 422 |  | 1 | desoneracao | suspensão em 2027 com nominais |
+| c330__desoneracao__550001-2027--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 200 | 1 | 1 | desoneracao | suspensão em 2027 com nominais |
+| c331__desoneracao__regular-informada-sem-exigir--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | desoneracao | REG-022 (código morto): tributacaoRegular informada sem ser exigida |
+| c332__desoneracao__regular-informada-com-tpdoc--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | desoneracao | tributacaoRegular informada com tpDoc: valida vínculo com o tipo de DFe |
+| c333__desoneracao__regular-com-compra-gov--regime-geral | `/api/calculadora/regime-geral` | 422 |  | 1 | desoneracao | tributacaoRegular + compra governamental 2029 |
 | c334__diferimento__510001-base-0--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | diferimento | diferimento: vDif subtraído duas vezes e piso 0 (CST 510) |
+| c335__diferimento__510001-base-001--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | diferimento | diferimento: vDif subtraído duas vezes e piso 0 (CST 510) |
 | c336__diferimento__510001-base-33333--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | diferimento | diferimento: vDif subtraído duas vezes e piso 0 (CST 510) |
+| c337__diferimento__510001-base-33333--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 200 | 1 | 0 | diferimento | diferimento: vDif subtraído duas vezes e piso 0 (CST 510) |
 | c338__diferimento__510001-base-100000099--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | diferimento | diferimento: vDif subtraído duas vezes e piso 0 (CST 510) |
+| c339__diferimento__515001-2026--regime-geral | `/api/calculadora/regime-geral` | 422 |  | 1 | diferimento | diferimento com redução (CST 515) |
+| c340__diferimento__510001-2027--regime-geral | `/api/calculadora/regime-geral` | 422 |  | 1 | diferimento | diferimento em 2027 com nominais |
+| c341__diferimento__510001-compra-gov--regime-geral | `/api/calculadora/regime-geral` | 422 |  | 1 | diferimento | diferimento com compra governamental |
 | c342__reducao__222001-metade-0--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | reducao | redução de base baseCalculoInformada*0.5 (tratamento 17) |
 | c343__reducao__222001-metade-33333--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | reducao | redução de base baseCalculoInformada*0.5 (tratamento 17) |
 | c344__reducao__222001-metade-100000099--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | reducao | redução de base baseCalculoInformada*0.5 (tratamento 17) |
+| c345__reducao__nbs-200044--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | reducao | alíquota reduzida por NBS |
+| c346__reducao__nbs-200038--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | reducao | alíquota reduzida por NBS |
+| c347__reducao__410019-base-zero--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | reducao | base multiplicada por (1-100/100): item sem grupo IBS/CBS |
+| c348__reducao__410019-base-zero--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 200 | 1 | 0 | reducao | base multiplicada por (1-100/100): item sem grupo IBS/CBS |
 | c349__monofasia__620001-uniforme-setorial--regime-geral | `/api/calculadora/regime-geral` | 422 |  | 1 | monofasia | CAL-007 ajuste incondicional em monofasia |
 | c350__monofasia__620001-uniforme-setorial--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 200 | 1 | 1 | monofasia | CAL-007 ajuste incondicional em monofasia |
 | c351__monofasia__620001-2027--regime-geral | `/api/calculadora/regime-geral` | 422 |  | 1 | monofasia | monofasia em 2027 com nominais |
+| c352__monofasia__620007-zera-tudo--regime-geral | `/api/calculadora/regime-geral` | 422 |  | 1 | monofasia | tratamento 42 zera alíquota, base e tributo |
 | c353__suspensao__2026-warning-5-cst010--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | suspensao | warning 5: CST 010 em 2026 |
 | c354__suspensao__2026-warning-5-cst010--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 200 | 1 | 0 | suspensao | warning 5: CST 010 em 2026 |
 | c355__suspensao__2025-cst221-sem-warning--regime-geral | `/api/calculadora/regime-geral` | 404 |  | 1 | suspensao | CST 221 em 2025 (antes de 2026): sem warning 5 |
+| c356__suspensao__cst220-2027-warning-6--regime-geral | `/api/calculadora/regime-geral` | 404 |  | 1 | suspensao | warning 6 prevalece sobre 5 em 2027 |
 | c357__itens__2-itens-iguais--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 200 | 2 | 0 | itens | totais e ordenação de muitos itens (parallelStream + sorted) |
+| c358__itens__3-itens-iguais--regime-geral | `/api/calculadora/regime-geral` | 200 | 3 | 0 | itens | totais e ordenação de muitos itens (parallelStream + sorted) |
+| c359__itens__3-itens-iguais--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 200 | 3 | 0 | itens | totais e ordenação de muitos itens (parallelStream + sorted) |
+| c360__itens__5-itens-iguais--regime-geral | `/api/calculadora/regime-geral` | 200 | 5 | 0 | itens | totais e ordenação de muitos itens (parallelStream + sorted) |
+| c360__itens__5-itens-iguais--regime-geral__rep2 | `/api/calculadora/regime-geral` | 200 | 5 | 0 | itens | totais e ordenação de muitos itens (parallelStream + sorted) [repetição] |
+| c361__itens__5-itens-iguais--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 200 | 5 | 0 | itens | totais e ordenação de muitos itens (parallelStream + sorted) |
+| c361__itens__5-itens-iguais--observabilidade-regime-geral__rep2 | `/api/calculadora/observabilidade/regime-geral` | 200 | 5 | 0 | itens | totais e ordenação de muitos itens (parallelStream + sorted) [repetição] |
+| c362__itens__10-itens-iguais--regime-geral | `/api/calculadora/regime-geral` | 200 | 10 | 0 | itens | totais e ordenação de muitos itens (parallelStream + sorted) |
+| c363__itens__10-itens-iguais--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 200 | 10 | 0 | itens | totais e ordenação de muitos itens (parallelStream + sorted) |
+| c364__itens__25-itens-iguais--regime-geral | `/api/calculadora/regime-geral` | 200 | 25 | 0 | itens | totais e ordenação de muitos itens (parallelStream + sorted) |
 | c365__itens__50-itens-iguais--regime-geral | `/api/calculadora/regime-geral` | 200 | 50 | 0 | itens | totais e ordenação de muitos itens (parallelStream + sorted) |
+| c366__itens__100-itens-iguais--regime-geral | `/api/calculadora/regime-geral` | 200 | 100 | 0 | itens | totais e ordenação de muitos itens (parallelStream + sorted) |
+| c367__itens__200-itens-iguais--regime-geral | `/api/calculadora/regime-geral` | 200 | 200 | 0 | itens | totais e ordenação de muitos itens (parallelStream + sorted) |
+| c368__itens__itens-mistos-cst--regime-geral | `/api/calculadora/regime-geral` | 200 | 5 | 0 | itens | itens com tratamentos distintos no mesmo documento |
+| c369__itens__itens-mistos-cst--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 200 | 5 | 0 | itens | itens com tratamentos distintos no mesmo documento |
+| c370__itens__numeros-fora-de-ordem--regime-geral | `/api/calculadora/regime-geral` | 200 | 3 | 0 | itens | ordenação por numero na saída |
+| c371__itens__numero-duplicado--regime-geral | `/api/calculadora/regime-geral` | 200 | 2 | 0 | itens | dois itens com o mesmo numero |
+| c372__itens__numero-duplicado--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 200 | 2 | 0 | itens | dois itens com o mesmo numero |
 | c373__itens__numero-zero--regime-geral | `/api/calculadora/regime-geral` | 400 |  | 1 | itens | @Min(1) em numero |
+| c374__itens__numero-zero--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 200 | 1 | 1 | itens | @Min(1) em numero |
+| c375__itens__numero-grande--regime-geral | `/api/calculadora/regime-geral` | 400 |  | 1 | itens | @Max 9999999 em numero |
+| c376__itens__numero-negativo--regime-geral | `/api/calculadora/regime-geral` | 400 |  | 1 | itens | @Min em numero |
+| c377__itens__numero-ausente--regime-geral | `/api/calculadora/regime-geral` | 400 |  | 1 | itens | numero obrigatório |
+| c378__itens__numero-ausente--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 200 | 1 | 1 | itens | numero obrigatório |
+| c379__itens__um-invalido-entre-validos--regime-geral | `/api/calculadora/regime-geral` | 404 |  | 1 | itens | qual erro prevalece: item 2 inválido |
+| c379__itens__um-invalido-entre-validos--regime-geral__rep2 | `/api/calculadora/regime-geral` | 404 |  | 1 | itens | qual erro prevalece: item 2 inválido [repetição] |
+| c380__itens__um-invalido-entre-validos--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 200 | 3 | 1 | itens | qual erro prevalece: item 2 inválido |
+| c380__itens__um-invalido-entre-validos--observabilidade-regime-geral__rep2 | `/api/calculadora/observabilidade/regime-geral` | 200 | 3 | 1 | itens | qual erro prevalece: item 2 inválido [repetição] |
+| c381__itens__dois-invalidos-erros-distintos--regime-geral | `/api/calculadora/regime-geral` | 404 |  | 1 | itens | qual exceção sobe com dois itens inválidos (404 x 422) [NÃO DETERMINÍSTICO] |
+| c381__itens__dois-invalidos-erros-distintos--regime-geral__rep2 | `/api/calculadora/regime-geral` | 404 |  | 1 | itens | qual exceção sobe com dois itens inválidos (404 x 422) [repetição, NÃO DETERMINÍSTICO] |
+| c382__itens__dois-invalidos-erros-distintos--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 200 | 3 | 3 | itens | qual exceção sobe com dois itens inválidos (404 x 422) |
+| c382__itens__dois-invalidos-erros-distintos--observabilidade-regime-geral__rep2 | `/api/calculadora/observabilidade/regime-geral` | 200 | 3 | 3 | itens | qual exceção sobe com dois itens inválidos (404 x 422) [repetição] |
+| c383__itens__dois-invalidos-validacao--regime-geral | `/api/calculadora/regime-geral` | 400 |  | 1 | itens | dois itens com violações de bean validation [NÃO DETERMINÍSTICO] |
+| c383__itens__dois-invalidos-validacao--regime-geral__rep2 | `/api/calculadora/regime-geral` | 400 |  | 1 | itens | dois itens com violações de bean validation [repetição, NÃO DETERMINÍSTICO] |
+| c384__itens__dois-invalidos-validacao--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 200 | 2 | 2 | itens | dois itens com violações de bean validation |
+| c384__itens__dois-invalidos-validacao--observabilidade-regime-geral__rep2 | `/api/calculadora/observabilidade/regime-geral` | 200 | 2 | 2 | itens | dois itens com violações de bean validation [repetição] |
+| c385__itens__tres-invalidos-ordem-invertida--regime-geral | `/api/calculadora/regime-geral` | 404 |  | 1 | itens | itens inválidos com numero decrescente |
+| c385__itens__tres-invalidos-ordem-invertida--regime-geral__rep2 | `/api/calculadora/regime-geral` | 404 |  | 1 | itens | itens inválidos com numero decrescente [repetição] |
+| c386__itens__tres-invalidos-ordem-invertida--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 200 | 3 | 3 | itens | itens inválidos com numero decrescente |
+| c386__itens__tres-invalidos-ordem-invertida--observabilidade-regime-geral__rep2 | `/api/calculadora/observabilidade/regime-geral` | 200 | 3 | 3 | itens | itens inválidos com numero decrescente [repetição] |
+| c387__itens__total-soma-nao-arredondada--regime-geral | `/api/calculadora/regime-geral` | 200 | 3 | 0 | itens | total soma escala 8 sem arredondar e só então formata |
+| c388__itens__total-soma-nao-arredondada--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 200 | 3 | 0 | itens | total soma escala 8 sem arredondar e só então formata |
+| c389__itens__itens-2027-com-is-misto--regime-geral | `/api/calculadora/regime-geral` | 200 | 2 | 0 | itens | documento 2027 com itens com e sem IS |
+| c390__itens__itens-2027-com-is-misto--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 200 | 2 | 0 | itens | documento 2027 com itens com e sem IS |
 | c391__nomenclatura__ncm-7-digitos--regime-geral | `/api/calculadora/regime-geral` | 404 |  | 1 | nomenclatura | REG-001/002/003, nomenclatura NCM/NBS e aplicabilidade |
+| c392__nomenclatura__ncm-9-digitos--regime-geral | `/api/calculadora/regime-geral` | 404 |  | 1 | nomenclatura | REG-001/002/003, nomenclatura NCM/NBS e aplicabilidade |
+| c393__nomenclatura__ncm-letras--regime-geral | `/api/calculadora/regime-geral` | 404 |  | 1 | nomenclatura | REG-001/002/003, nomenclatura NCM/NBS e aplicabilidade |
+| c394__nomenclatura__ncm-inexistente--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 200 | 1 | 1 | nomenclatura | REG-001/002/003, nomenclatura NCM/NBS e aplicabilidade |
+| c395__nomenclatura__ncm-vazio--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | nomenclatura | REG-001/002/003, nomenclatura NCM/NBS e aplicabilidade |
+| c396__nomenclatura__ncm-espacos--regime-geral | `/api/calculadora/regime-geral` | 404 |  | 1 | nomenclatura | REG-001/002/003, nomenclatura NCM/NBS e aplicabilidade |
+| c397__nomenclatura__ncm-pontuada--regime-geral | `/api/calculadora/regime-geral` | 404 |  | 1 | nomenclatura | REG-001/002/003, nomenclatura NCM/NBS e aplicabilidade |
+| c398__nomenclatura__ncm-nulo--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | nomenclatura | REG-001/002/003, nomenclatura NCM/NBS e aplicabilidade |
 | c399__nomenclatura__ncm-e-nbs--regime-geral | `/api/calculadora/regime-geral` | 422 |  | 1 | nomenclatura | REG-001/002/003, nomenclatura NCM/NBS e aplicabilidade |
+| c400__nomenclatura__ncm-e-nbs--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 200 | 1 | 1 | nomenclatura | REG-001/002/003, nomenclatura NCM/NBS e aplicabilidade |
+| c401__nomenclatura__nbs-sem-ncm--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | nomenclatura | REG-001/002/003, nomenclatura NCM/NBS e aplicabilidade |
+| c402__nomenclatura__nbs-inexistente--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 200 | 1 | 1 | nomenclatura | REG-001/002/003, nomenclatura NCM/NBS e aplicabilidade |
+| c403__nomenclatura__nbs-8-digitos--regime-geral | `/api/calculadora/regime-geral` | 404 |  | 1 | nomenclatura | REG-001/002/003, nomenclatura NCM/NBS e aplicabilidade |
+| c404__nomenclatura__nbs-10-digitos--regime-geral | `/api/calculadora/regime-geral` | 404 |  | 1 | nomenclatura | REG-001/002/003, nomenclatura NCM/NBS e aplicabilidade |
+| c405__nomenclatura__nbs-pontuada--regime-geral | `/api/calculadora/regime-geral` | 404 |  | 1 | nomenclatura | REG-001/002/003, nomenclatura NCM/NBS e aplicabilidade |
+| c406__nomenclatura__nenhum--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | nomenclatura | REG-001/002/003, nomenclatura NCM/NBS e aplicabilidade |
+| c407__nomenclatura__nenhum--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 200 | 1 | 0 | nomenclatura | REG-001/002/003, nomenclatura NCM/NBS e aplicabilidade |
+| c408__nomenclatura__ncm-vazio-e-nbs-vazio--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | nomenclatura | REG-001/002/003, nomenclatura NCM/NBS e aplicabilidade |
+| c409__nomenclatura__ncm-capitulo-valido-01--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | nomenclatura | REG-001/002/003, nomenclatura NCM/NBS e aplicabilidade |
+| c410__nomenclatura__tpdoc-ncm-nfe--regime-geral | `/api/calculadora/regime-geral` | 422 |  | 1 | nomenclatura | tipo de DFe: REG-028/029/030/031/033 e CAL-007 (NF-e ABI, DERE) |
+| c411__nomenclatura__tpdoc-ncm-nfe--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 200 | 1 | 1 | nomenclatura | tipo de DFe: REG-028/029/030/031/033 e CAL-007 (NF-e ABI, DERE) |
+| c412__nomenclatura__tpdoc-nbs-nfe-rejeita--regime-geral | `/api/calculadora/regime-geral` | 422 |  | 1 | nomenclatura | tipo de DFe: REG-028/029/030/031/033 e CAL-007 (NF-e ABI, DERE) |
+| c413__nomenclatura__tpdoc-ncm-nfse-rejeita--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | nomenclatura | tipo de DFe: REG-028/029/030/031/033 e CAL-007 (NF-e ABI, DERE) |
+| c414__nomenclatura__tpdoc-sem-nomenclatura-nfe--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | nomenclatura | tipo de DFe: REG-028/029/030/031/033 e CAL-007 (NF-e ABI, DERE) |
+| c415__nomenclatura__tpdoc-sem-nomenclatura-nfe--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 200 | 1 | 0 | nomenclatura | tipo de DFe: REG-028/029/030/031/033 e CAL-007 (NF-e ABI, DERE) |
+| c416__nomenclatura__tpdoc-sem-nomenclatura-nfce--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | nomenclatura | tipo de DFe: REG-028/029/030/031/033 e CAL-007 (NF-e ABI, DERE) |
+| c417__nomenclatura__tpdoc-tpdoc-inexistente-999--regime-geral | `/api/calculadora/regime-geral` | 422 |  | 1 | nomenclatura | tipo de DFe: REG-028/029/030/031/033 e CAL-007 (NF-e ABI, DERE) |
+| c418__nomenclatura__tpdoc-tpdoc-zero--regime-geral | `/api/calculadora/regime-geral` | 400 |  | 1 | nomenclatura | tipo de DFe: REG-028/029/030/031/033 e CAL-007 (NF-e ABI, DERE) |
+| c419__nomenclatura__tpdoc-tpdoc-negativo--regime-geral | `/api/calculadora/regime-geral` | 400 |  | 1 | nomenclatura | tipo de DFe: REG-028/029/030/031/033 e CAL-007 (NF-e ABI, DERE) |
+| c420__nomenclatura__tpdoc-tpdoc-abi-77--regime-geral | `/api/calculadora/regime-geral` | 422 |  | 1 | nomenclatura | tipo de DFe: REG-028/029/030/031/033 e CAL-007 (NF-e ABI, DERE) |
+| c421__nomenclatura__tpdoc-tpdoc-dere-94--regime-geral | `/api/calculadora/regime-geral` | 422 |  | 1 | nomenclatura | tipo de DFe: REG-028/029/030/031/033 e CAL-007 (NF-e ABI, DERE) |
+| c422__nomenclatura__tpdoc-tpdoc-dere-94--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 422 |  | 1 | nomenclatura | tipo de DFe: REG-028/029/030/031/033 e CAL-007 (NF-e ABI, DERE) |
+| c423__nomenclatura__tpdoc-tpdoc-string--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | nomenclatura | tipo de DFe: REG-028/029/030/031/033 e CAL-007 (NF-e ABI, DERE) |
+| c424__nomenclatura__tpdoc-tpdoc-decimal--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | nomenclatura | tipo de DFe: REG-028/029/030/031/033 e CAL-007 (NF-e ABI, DERE) |
 | c425__validacao__sem-id--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 422 |  | 1 | validacao | id obrigatório |
+| c426__validacao__sem-versao--regime-geral | `/api/calculadora/regime-geral` | 400 |  | 1 | validacao | versao obrigatória |
+| c427__validacao__sem-versao--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 422 |  | 1 | validacao | versao obrigatória |
+| c428__validacao__sem-municipio--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 422 |  | 1 | validacao | municipio obrigatório |
+| c429__validacao__sem-itens--regime-geral | `/api/calculadora/regime-geral` | 400 |  | 1 | validacao | itens obrigatório |
+| c430__validacao__sem-itens--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 422 |  | 1 | validacao | itens obrigatório |
+| c431__validacao__itens-vazio--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 422 |  | 1 | validacao | @NotEmpty itens |
+| c432__validacao__itens-nulo--regime-geral | `/api/calculadora/regime-geral` | 400 |  | 1 | validacao | itens nulo |
+| c433__validacao__itens-nulo--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 422 |  | 1 | validacao | itens nulo |
+| c434__validacao__itens-objeto--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 400 |  | 1 | validacao | itens como objeto |
+| c435__validacao__itens-string--regime-geral | `/api/calculadora/regime-geral` | 400 |  | 1 | validacao | itens como string |
+| c436__validacao__itens-string--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 400 |  | 1 | validacao | itens como string |
+| c437__validacao__item-vazio--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 200 | 1 | 3 | validacao | item vazio: todos os obrigatórios |
+| c438__validacao__item-nulo--regime-geral | `/api/calculadora/regime-geral` | 500 |  | 1 | validacao | item nulo na lista |
 | c439__validacao__item-nulo--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 500 |  | 1 | validacao | item nulo na lista |
+| c440__validacao__item-numero-decimal--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | validacao | numero decimal |
+| c441__validacao__item-sem-cst--regime-geral | `/api/calculadora/regime-geral` | 400 |  | 1 | validacao | cst obrigatório |
+| c442__validacao__item-sem-cst--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 200 | 1 | 1 | validacao | cst obrigatório |
+| c443__validacao__item-sem-cclasstrib--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 200 | 1 | 1 | validacao | cClassTrib obrigatório |
+| c444__validacao__cst-2-digitos--regime-geral | `/api/calculadora/regime-geral` | 400 |  | 1 | validacao | @Size(3) + @Pattern(\d+) em cst |
+| c445__validacao__cst-2-digitos--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 200 | 1 | 1 | validacao | @Size(3) + @Pattern(\d+) em cst |
+| c446__validacao__cst-letras--regime-geral | `/api/calculadora/regime-geral` | 400 |  | 1 | validacao | @Size(3) + @Pattern(\d+) em cst |
 | c481__json__vazio--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 400 |  | 1 | json | corpo vazio (HttpMessageNotReadable: Required request body is missing) |
 | c489__json__aspas-simples--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 400 |  | 1 | json | aspas simples |
 | c515__nfse__todos-campos--nfse-base-calculo | `/api/calculadora/nfse/base-calculo` | 200 | 1 | 0 | nfse | subtração de todos os descontos |
