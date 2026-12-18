@@ -2,12 +2,13 @@
 
 ## Dependências
 
-**Nenhuma** (`[dependencies]` vazio). Justificativa, item a item:
+**Uma só: `rusqlite`** (ver a seção SQLite abaixo). Todo o resto é código próprio. Justificativa, item a item:
 
 - **Inteiro grande**: implementação própria (`src/decimal/mag.rs`, cerca de 250 linhas: soma, subtração, multiplicação escolar, divisão de Knuth D, potências de 10 e texto decimal). O motor só precisa dessas operações; `num-bigint` traria `num-traits`, `num-integer` e código de bit a bit, genéricos e de números aleatórios que o linker até removeria, mas com mais superfície e tempo de compilação. A divisão é validada por testes de identidade `q*v + r = u` com números de até 9 limbs e contra `u128`.
 - **JSON**: leitor/escritor próprio em `src/json/` (ver a seção JSON abaixo). Sem `serde_json`.
 - **HTTP**: decidido, servidor próprio sobre `std::net` (seção HTTP abaixo). Sem `tokio`, `axum`, `hyper`, `reqwest` nem `tiny_http`.
-- **Ponto flutuante**: proibido (`f64`/`f32` não aparecem no código).
+- **Ponto flutuante**: proibido (`f64`/`f32` não aparecem no código; os `REAL` do banco entram como texto, ver a seção SQLite).
+- **SQLite**: `rusqlite` com o SQLite compilado junto (`bundled`), a única dependência externa.
 
 ## JSON
 
@@ -24,6 +25,46 @@
 
 **Custo medido** (musl, release, `main` experimental lendo stdin, `parse` e `to_string_compact`, não commitado): 393.976 bytes contra 381.624 da base, ou seja, cerca de 12 KiB.
 
+## SQLite (`src/dados/`)
+
+**Decisão (18/12/2026).** Ler o banco de referência com o SQLite de verdade, para reproduzir o mesmo SQL e a mesma ordem do Java (que também usa o SQLite em C). Uma implementação própria do formato `.db` e do planejador de consultas não daria a mesma ordem nas listas sem `ORDER BY` (rotas 1, 2, 5, 14, 23 e `tiposDfeClassificacao`).
+
+**Dependência.** `rusqlite = { version = "=0.44.0", default-features = false, features = ["bundled"] }`, versão exata (o `Cargo.lock` é versionado). Traz `libsqlite3-sys 0.41.0` (SQLite **3.55.0**, compilado com o `cc` da VM, `musl-gcc` no alvo musl), `bitflags`, `fallible-iterator`, `fallible-streaming-iterator` e `smallvec`; em tempo de build, `cc`, `shlex`, `find-msvc-tools`, `pkg-config` e `vcpkg` (só o `build.rs`; nada disso entra no binário). `cargo tree -e normal,build`:
+
+```
+calculadora-rtc-rs v0.1.0
+└── rusqlite v0.44.0
+    ├── bitflags v2.13.2
+    ├── fallible-iterator v0.3.0
+    ├── fallible-streaming-iterator v0.1.9
+    ├── libsqlite3-sys v0.41.0
+    │   [build-dependencies]
+    │   ├── cc v1.15.0 (find-msvc-tools v0.1.18, shlex v2.0.1)
+    │   ├── pkg-config v0.3.34
+    │   └── vcpkg v0.2.15
+    └── smallvec v1.16.6
+```
+
+Nenhuma outra feature (sem `load_extension`, `hooks`, `trace`, `serde_json`, `chrono`...).
+
+**Como o banco é aberto.**
+- `SQLITE_OPEN_READ_ONLY` + `SQLITE_OPEN_URI` + `SQLITE_OPEN_NO_MUTEX`, URI `file:<caminho>?mode=ro`, mais `&immutable=1` quando `RTC_IMMUTABLE=1` (arquivo em volume só de leitura). Caminho em `RTC_DB` (ou `--db`).
+- Uma conexão por thread de trabalho (`thread_local!`), aberta na primeira consulta daquela thread. Nenhum `PRAGMA` é executado (nem `optimize`, `journal_mode`, `foreign_keys`...): nada escreve no arquivo.
+- Datas ligadas sempre como texto `AAAA-MM-DD`, ids e `Long` como inteiro, nulo como `NULL`. SQL copiado do apêndice A de `camada-de-dados.md`; onde o Java usa JPQL, o SQL derivado da seção 7.
+- Sem cache de resultado: cada requisição consulta o banco. Sem instruções preparadas guardadas (`prepare`, não `prepare_cached`).
+
+**`REAL` sem `f64`.** Nas consultas, toda coluna `REAL` sai como `CAST(col AS TEXT)` na lista do SELECT (não muda o plano). O SQLite escreve o `double` com 15 dígitos (`%!.15g`); sem os zeros finais é a representação mais curta que faz ida e volta, a mesma que `BigDecimal.valueOf(double)` (`Double.toString`) usa. `src/dados/real.rs` reescreve esse texto como o `Double.toString` do Java (forma plana de 10^-3 a 10^7 com pelo menos uma casa, `d.dddE±n` fora disso) e entrega a `Decimal::parse`: `0.9`, `60.0`, `0.0`, `100.0`, `3.285`. Limite: um `double` que exigisse 16 ou 17 dígitos sairia arredondado. O teste `reais_do_banco_fazem_ida_e_volta` confere as 7 colunas `REAL` da base de referência (valores que não fazem a ida e volta, `|x| >= 1e7` ou `|x| < 1e-3` reprovam).
+
+**Opções de compilação (`LIBSQLITE3_FLAGS`).** Definidas em `scripts/sqlite-flags.sh` (variável `RTC_SQLITE_FLAGS`), lidas por `scripts/vm-build.sh`. O `build.rs` da crate aceita `-DNOME`, `-UNOME` ou `SQLITE_NOME`; os `-D` padrão dela vêm antes e os nossos depois, então o `-U` tira o que ela liga.
+- Saem: FTS3, FTS5, RTREE, DBSTAT, JSON, SOUNDEX, COLUMN_METADATA, API_ARMOR, `load_extension` (`OMIT_LOAD_EXTENSION`), cache compartilhado, APIs obsoletas, UTF-16, `progress_handler`, `trace`, autorização, `sqlite3_complete`, variáveis TCL, `get_table`, I/O incremental de blob; `THREADSAFE=2` (uma conexão por thread, sem mutex global), `DEFAULT_MEMSTATUS=0` e `DQS=0` (aspas duplas nunca viram texto).
+- **Ficam** (mudariam o plano ou a leitura do `.db`): `ANALYZE` (o `.db` traz `sqlite_stat1`), `STAT4` (traz `sqlite_stat4`), índice automático (os `LEFT JOIN` em `PERCENTUAL_REDUCAO` não têm índice em `PERE_CLTR_ID`), as otimizações de `OR`, `LIKE`, `BETWEEN`, nivelamento de subconsulta, gatilhos e visões.
+- Não funciona no amalgamation 3.55: `OMIT_ALTERTABLE`, `OMIT_VACUUM`, `OMIT_REINDEX`, `OMIT_ATTACH` (símbolos indefinidos na ligação).
+- O teste de paridade roda **com** estas opções (é o SQLite que vai para produção).
+
+**Prova.** `tests/dados_abertos_paridade.rs`: 413 de 413 casos de `corpus/dados-abertos/` idênticos (status, cabeçalhos, corpo byte a byte). Um SQLite 3.55.0 reduzido reproduz a ordem do Java real, que o Python 3.53.4 já reproduzia (`scripts/comparar-db-corpus.py`).
+
+**Servidor das rotas.** `src/main.rs` sobe o servidor HTTP próprio na porta `RTC_PORT` (padrão 8080), `RTC_BIND` (padrão `0.0.0.0`), `RTC_WORKERS` (padrão 4); `--version` imprime a versão e sai. O prefixo de contexto `/api` faz parte do padrão de cada rota (`/api/calculadora/dados-abertos/...` e `/api/calculadora/observabilidade/erros`).
+
 ## Perfil de release
 
 `opt-level = "z"`, `lto = true`, `codegen-units = 1`, `panic = "abort"`, `strip = true`. Alvo: `x86_64-unknown-linux-musl` (estático, imagem `scratch`).
@@ -36,10 +77,12 @@ Não há Rust no Mac. Tudo compila e testa na VM de build (`scripts/vm-build.sh`
 
 | Data | Conteúdo | Tamanho (musl, release) |
 |---|---|---|
+| 18/12/2026 | dados abertos: servidor HTTP + 33 rotas + SQLite (`rusqlite` bundled) **com as opções reduzidas** de `scripts/sqlite-flags.sh` | **1.375.104 bytes** (1,31 MiB; +993.480 sobre a fundação) |
+| 18/12/2026 | o mesmo, com o SQLite nas opções padrão da crate (FTS, RTREE, JSON, `load_extension`...) | 1.770.176 bytes (1,69 MiB; a redução economiza 395.072 bytes, 22%) |
 | 18/12/2026 | JSON usado por um `main` experimental (não commitado) | 393.976 bytes (+12.352) |
 | 18/12/2026 | fundação: `main` só imprime a versão, módulo `decimal` ainda não usado pelo binário | 381.624 bytes (cerca de 373 KiB) |
 
-Esse valor é a linha de base da `std` do Rust com `println!`; vai crescer com o motor, o JSON e o HTTP. O módulo `decimal` não aparece no número acima porque o `main` não o chama (o LTO descarta o código morto).
+As duas primeiras linhas (dados abertos) somam o HTTP, o JSON, o motor de consultas e o SQLite C; a linha de base abaixo é a da `std` do Rust com `println!`; vai crescer com o motor, o JSON e o HTTP. O módulo `decimal` não aparece no número acima porque o `main` não o chama (o LTO descarta o código morto).
 
 ## HTTP (`src/http/`)
 

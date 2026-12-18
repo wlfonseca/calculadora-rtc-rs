@@ -605,6 +605,28 @@ Recomendação para o port: nenhum cache é necessário para paridade. Para dese
 10. ~~`dataVersaoDb`~~ [revisado] **fechado**: sai `"2026-09-30"` (10.1).
 11. **Corpus**: a seção 2.4 exige fixar SHA-256 do `.db` e a versão `V0059`. Os testes de integração em `src/test/java/br/gov/serpro/rtc/testesintegracao/dadosabertos/` já cobrem códigos HTTP e algumas mensagens e podem alimentar o corpus, mas não gravam o corpo completo; o corpo de referência deve ser capturado do Java em execução.
 
+### 12.12 Resultado da implementação em Rust (18/12/2026)
+
+`src/dados/` implementa as 33 rotas e `GET /api/calculadora/observabilidade/erros`; `tests/dados_abertos_paridade.rs` compara os 413 casos de `corpus/dados-abertos/` com o Java (status, todos os cabeçalhos exceto `date` e os de transporte, corpo byte a byte): **413 de 413**, com o SQLite 3.55.0 embutido e reduzido (`scripts/sqlite-flags.sh`), banco de referência V0059 (sha256 `402be3b4...20ff4`). Nos 107 não determinísticos o teste tira só o `timestamp` (e confere o formato `Instant`); só `/dfe/grupos` sem data ou com `data=` vazia (data de hoje) fica em conferência de estrutura.
+
+Fechado por este trabalho:
+- **12.2** (tipo do `REAL`): as 7 colunas `REAL` lidas saem iguais ao Java (`0.0`, `100.0`, `0.9`, `0.1`, `3.285`) lendo `CAST(col AS TEXT)` e reescrevendo como `Double.toString` (`src/dados/real.rs`); nenhum valor da base precisa de mais de 15 dígitos (teste `reais_do_banco_fazem_ida_e_volta`).
+- **12.3 e 11.1** (ordem sem `ORDER BY`): `/ufs`, municípios, situações do IS, `tiposDfeClassificacao`, rota 14 e fundamentações saem na mesma ordem do Java, sem `ORDER BY` acrescentado e com o plano do próprio SQLite (3.55.0 embutido, mais novo que o 3.53.4 do Python). A `ORDER BY ct.CLTR_CD` da rota 23 não teve empate que mudasse a ordem neste `.db`.
+- **12.5**: sem situação sem tributo vigente neste `.db`; o ramo existe (devolve 500) e o texto exato do erro de formatação do Java não foi reproduzido.
+- **12.11**: SHA-256 e versão do `.db` fixados no corpus e conferidos pelo `scripts/vm-build.sh` antes do teste.
+
+Em aberto (comportamento do Java que o port não reproduz ou não pôde provar):
+1. `Accept` que não aceita JSON: o Java responde 406; o port ignora o `Accept`.
+2. Barra final no caminho (`/ufs/`): o Spring 6 responde 404; o roteador do port ignora a barra final e atende.
+3. Conversão de `Long` pelo Spring aceita hexadecimal (`0x1A`, `#1A`) via `Long.decode`; o port aceita só decimal (com sinal e espaços removidos).
+4. Parâmetro repetido (`data=a&data=b`): o Spring junta os valores; o port usa o primeiro.
+5. `X-Forwarded-*`: o `type` dos erros do projeto usa `http://` + `Host` sem porta (`https` só se `x-forwarded-proto: https`); o Java depende da configuração de proxy do Tomcat.
+6. Ramos que a base V0059 não exercita: `ALIQUOTA_PADRAO` vazia (acréscimo, decréscimo, alíquota negativa), `nomenclatura` nula na rota 22 (NPE), consulta com mais de uma linha onde o Java espera uma (500 ou 422). O port implementa a regra, mas sem corpus não há como provar o texto exato do erro.
+7. Compressão `gzip` de transporte e `Content-Length`/`Transfer-Encoding` não fazem parte da comparação (o port não comprime).
+8. `GET /api/versao/status` (perfil `offline`) não foi portado, como recomendado na seção 10.2.
+9. Valor `REAL` que exija 16 ou 17 dígitos significativos, ou fora de 10^-3 a 10^7 em notação do `Double.toString`: coberto só por teste unitário (`real.rs`); a base atual não tem nenhum.
+
+
 ## Apêndice A. SQL/JPQL literal dos repositórios
 
 Gerado por script a partir dos arquivos de `J/domain/repository/` (texto copiado dos blocos `@Query`/`@NativeQuery`; os números são `arquivo:linhaInicial-linhaFinal` do bloco). "JPQL/HQL" usa nomes de entidade e campo (mapeados na seção 3 pelas anotações `@Table`/`@Column` em `J/domain/model/entity/`); "SQL nativo" já usa as tabelas e colunas do banco. Dois blocos (`buscarClassificacaoTributariaCalculo`, `existeCst` etc.) são do cálculo e aparecem por completude.
