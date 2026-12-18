@@ -14,6 +14,8 @@ name = "calculadora-rtc"
 path = "src/main.rs"
 
 [dependencies]
+# Única dependência externa (docs/decisoes.md, seção SQLite). SQLite compilado junto (bundled).
+rusqlite = { version = "=0.44.0", default-features = false, features = ["bundled"] }
 
 [profile.release]
 opt-level = "z"
