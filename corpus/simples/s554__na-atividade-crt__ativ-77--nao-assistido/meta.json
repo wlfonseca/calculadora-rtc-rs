@@ -1,0 +1,16 @@
+{
+  "metodo": "POST",
+  "status": 200,
+  "bytes": 692,
+  "sha256": "a74b08586eef66e06fe88b288fbea5a05b773a4cc2bd4edc83c0e7731217df09",
+  "headers": {
+    "content-type": "application/json",
+    "x-calc-db-version": "V0073",
+    "x-calc-app-version": "1.0.2",
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "na-atividade-crt",
+  "ramo": "atividade desconhecida: ATIVIDADE_DESCONHECIDA",
+  "lote": 5
+}

@@ -1,0 +1,19 @@
+{
+  "metodo": "POST",
+  "status": 422,
+  "bytes": 564,
+  "sha256": "9319622c3d07bdd4119857c1eb82d07cbf88a5aad864e7f6040aee5c33fc1e86",
+  "headers": {
+    "content-type": "application/problem+json",
+    "x-calc-db-version": null,
+    "x-calc-app-version": null,
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "na-crt",
+  "ramo": "CRT x tpRegimeIBSCBS no nao-assistido: regime (SN_PLENO/SUBLIMITE/PENDENTE/SOMENTE_RECEITA) e erros",
+  "lote": 4,
+  "variavel": [
+    "timestamp"
+  ]
+}

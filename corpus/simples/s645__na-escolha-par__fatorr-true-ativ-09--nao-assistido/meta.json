@@ -1,0 +1,16 @@
+{
+  "metodo": "POST",
+  "status": 200,
+  "bytes": 1305,
+  "sha256": "51453ce832c981d6720af55c5d06efe73377db5a08ca948421ca2707179e320e",
+  "headers": {
+    "content-type": "application/json",
+    "x-calc-db-version": "V0073",
+    "x-calc-app-version": "1.0.2",
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "na-escolha-par",
+  "ramo": "fator R decide III x V na atividade 09 (VSN-040 se ausente)",
+  "lote": 6
+}

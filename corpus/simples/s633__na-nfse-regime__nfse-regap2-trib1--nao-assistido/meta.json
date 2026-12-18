@@ -1,0 +1,16 @@
+{
+  "metodo": "POST",
+  "status": 200,
+  "bytes": 1279,
+  "sha256": "47fd3a3c3b3f3f20cb7fe41b56af24d6fc73cbbadf5e3d761a94f16c14422d19",
+  "headers": {
+    "content-type": "application/json",
+    "x-calc-db-version": "V0073",
+    "x-calc-app-version": "1.0.2",
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "na-nfse-regime",
+  "ramo": "regApIBSCBSSN=2 com regApTribSN=1: aviso incoerente",
+  "lote": 5
+}

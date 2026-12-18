@@ -1,0 +1,16 @@
+{
+  "metodo": "POST",
+  "status": 200,
+  "bytes": 1311,
+  "sha256": "75c5d9d42519358cc16b216a0dbb44f95f0714564ac64d26c661e24feed69098",
+  "headers": {
+    "content-type": "application/json",
+    "x-calc-db-version": "V0073",
+    "x-calc-app-version": "1.0.2",
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "na-escolha-par",
+  "ramo": "tpBM 1 com tribISSQN 2 na atividade 12: ordem NAO_INCIDE antes de ISENCAO",
+  "lote": 6
+}

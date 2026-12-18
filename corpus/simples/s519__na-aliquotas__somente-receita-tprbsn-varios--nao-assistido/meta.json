@@ -1,0 +1,16 @@
+{
+  "metodo": "POST",
+  "status": 200,
+  "bytes": 1111,
+  "sha256": "2f85728e8b2dc1ef14339023fadf9e793e5c3a83d8a4f16ceac38b3bdc7b3321",
+  "headers": {
+    "content-type": "application/json",
+    "x-calc-db-version": "V0073",
+    "x-calc-app-version": "1.0.2",
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "na-aliquotas",
+  "ramo": "SOMENTE_RECEITA com 3 itens de tpRBSN diferentes: total só vRBSNtot",
+  "lote": 4
+}

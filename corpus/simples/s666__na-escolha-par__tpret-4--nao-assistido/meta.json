@@ -1,0 +1,16 @@
+{
+  "metodo": "POST",
+  "status": 200,
+  "bytes": 755,
+  "sha256": "da72015056df5d0bee4b99330aa81e0b054183e09a06c86132a10e00db6444ba",
+  "headers": {
+    "content-type": "application/json",
+    "x-calc-db-version": "V0073",
+    "x-calc-app-version": "1.0.2",
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "na-escolha-par",
+  "ramo": "tpRetISSQN: 2/3=ISS_RETIDO, fora de 1..3 VSN-037",
+  "lote": 6
+}

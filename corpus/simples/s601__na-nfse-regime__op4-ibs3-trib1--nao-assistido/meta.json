@@ -1,0 +1,16 @@
+{
+  "metodo": "POST",
+  "status": 200,
+  "bytes": 496,
+  "sha256": "470b2699767c1e6863c5561b650b4dfebc79307ed2199d23c4cce1f547551ade",
+  "headers": {
+    "content-type": "application/json",
+    "x-calc-db-version": "V0073",
+    "x-calc-app-version": "1.0.2",
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "na-nfse-regime",
+  "ramo": "enquadramento NFS-e: (opSimpNac, regApIBSCBSSN) e regApTribSN → regime / ISS fora do Simples",
+  "lote": 5
+}

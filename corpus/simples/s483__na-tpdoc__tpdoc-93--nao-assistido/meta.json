@@ -1,0 +1,16 @@
+{
+  "metodo": "POST",
+  "status": 200,
+  "bytes": 698,
+  "sha256": "35801f7ae6a321623094e8ff3633b9c507ba69401e03e0ad2d8f0b10359fffef",
+  "headers": {
+    "content-type": "application/json",
+    "x-calc-db-version": "V0073",
+    "x-calc-app-version": "1.0.2",
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "na-tpdoc",
+  "ramo": "tpDoc na família CRT: habilitação por documento",
+  "lote": 4
+}

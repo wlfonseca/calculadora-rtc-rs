@@ -1,0 +1,19 @@
+{
+  "metodo": "POST",
+  "status": 422,
+  "bytes": 570,
+  "sha256": "4ddcbc079d10ffc48cc644b6ef3e6b6d7659ca3b9df7a365c2e79fa548eddd87",
+  "headers": {
+    "content-type": "application/problem+json",
+    "x-calc-db-version": null,
+    "x-calc-app-version": null,
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "na-vocabulario",
+  "ramo": "família CRT só com opSimpNac: VSN-033",
+  "lote": 4,
+  "variavel": [
+    "timestamp"
+  ]
+}

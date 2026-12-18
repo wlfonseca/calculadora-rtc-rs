@@ -1,0 +1,16 @@
+{
+  "metodo": "POST",
+  "status": 200,
+  "bytes": 1431,
+  "sha256": "7ae5846c7c683a4f7255b37d0fa68c070243e73d48ea135773ed17edd32ebb5a",
+  "headers": {
+    "content-type": "application/json",
+    "x-calc-db-version": "V0073",
+    "x-calc-app-version": "1.0.2",
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "na-escolha-par",
+  "ramo": "tpRetISSQN com tribISSQN 2: desconsiderado (E0580)",
+  "lote": 6
+}

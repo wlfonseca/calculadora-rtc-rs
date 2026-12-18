@@ -1,0 +1,24 @@
+{
+  "metodo": "POST",
+  "status": 422,
+  "bytes": 1062,
+  "sha256": "2631e3bb9ee007d98f4c95393e62689fcd285b8d4fb7ec210d2fc435677120b0",
+  "headers": {
+    "content-type": "application/problem+json",
+    "x-calc-db-version": null,
+    "x-calc-app-version": null,
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "na-aliquotas",
+  "ramo": "linha de alíquotas efetivas: fatorR, impedimento, formato por anexo (VSN-005/007)",
+  "lote": 5,
+  "variavel": [
+    "timestamp"
+  ],
+  "repetido": true,
+  "nao_deterministico": false,
+  "variacao_entre_repeticoes": [
+    "timestamp"
+  ]
+}

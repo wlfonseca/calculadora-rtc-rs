@@ -1,0 +1,19 @@
+{
+  "metodo": "POST",
+  "status": 422,
+  "bytes": 649,
+  "sha256": "bb19f014ebf0753b8db62f905ee88271c51b831c5ed91618f1f71d17b2a070d8",
+  "headers": {
+    "content-type": "application/problem+json",
+    "x-calc-db-version": null,
+    "x-calc-app-version": null,
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "na-aliquotas",
+  "ramo": "aliquotasEfetivas null: VSN-039",
+  "lote": 4,
+  "variavel": [
+    "timestamp"
+  ]
+}

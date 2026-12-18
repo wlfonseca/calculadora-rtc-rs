@@ -1,0 +1,16 @@
+{
+  "metodo": "POST",
+  "status": 200,
+  "bytes": 1314,
+  "sha256": "59dbf5e2cb4246f89050f1c974c59b984212cf0e5595965e51e3847748df0ee6",
+  "headers": {
+    "content-type": "application/json",
+    "x-calc-db-version": "V0073",
+    "x-calc-app-version": "1.0.2",
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "na-escolha-par",
+  "ramo": "PADRAO / ramo base da atividade 11 (anexo III/IV)",
+  "lote": 6
+}

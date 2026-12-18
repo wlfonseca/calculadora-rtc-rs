@@ -1,0 +1,19 @@
+{
+  "metodo": "POST",
+  "status": 422,
+  "bytes": 1478,
+  "sha256": "6fd3b561d140a17853c152d6488fee01702e49cb7f18fa91865f5a089420efdd",
+  "headers": {
+    "content-type": "application/problem+json",
+    "x-calc-db-version": null,
+    "x-calc-app-version": null,
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "na-tpdoc",
+  "ramo": "{} no nao-assistido: ordem dos erros globais (tpDoc após itens)",
+  "lote": 4,
+  "variavel": [
+    "timestamp"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "metodo": "DELETE",
+  "status": 405,
+  "bytes": 172,
+  "sha256": "b6d8aad94b038d2940ee742a9dad92d30a4e5515217551620fa874450d47bac4",
+  "headers": {
+    "content-type": "application/problem+json",
+    "x-calc-db-version": null,
+    "x-calc-app-version": null,
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": "POST"
+  },
+  "grupo": "http-estrutura",
+  "ramo": "método DELETE na rota de cálculo: 405 e cabeçalho Allow",
+  "lote": 4,
+  "content_type_requisicao": null
+}

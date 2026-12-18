@@ -1,0 +1,16 @@
+{
+  "metodo": "POST",
+  "status": 200,
+  "bytes": 783,
+  "sha256": "d6c89feaef7b233bf70b9415169687fe50ee3519bb0b90991157f8528c89e421",
+  "headers": {
+    "content-type": "application/json",
+    "x-calc-db-version": "V0073",
+    "x-calc-app-version": "1.0.2",
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "na-escolha-par",
+  "ramo": "tribISSQN: 1=padrão, 2..4=ISS_NAO_INCIDE, fora do domínio VSN-036",
+  "lote": 6
+}
