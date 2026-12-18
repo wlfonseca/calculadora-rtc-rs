@@ -355,7 +355,7 @@ Total: 413 casos, 5.73 MiB de corpos (maior: 730495 bytes). Status: 200: 231, 40
 | r27__data-2026-12-18 | `/api/calculadora/dados-abertos/dfe/grupos?data=2026-12-18` | 200 | 2083 | max-age=3600, public | - | sim |
 | r27__data-2027-01-01 | `/api/calculadora/dados-abertos/dfe/grupos?data=2027-01-01` | 200 | 2083 | max-age=3600, public | - | sim |
 | r27__data-invalida | `/api/calculadora/dados-abertos/dfe/grupos?data=2026-99-99` | 400 | 263 | no-cache, no-store, max-age=0, must-revalidate | - | não |
-| r27__data-vazia | `/api/calculadora/dados-abertos/dfe/grupos?data=` | 200 | 2083 | max-age=3600, public | - | sim |
+| r27__data-vazia | `/api/calculadora/dados-abertos/dfe/grupos?data=` | 200 | 2083 | max-age=3600, public | - | não |
 | r27__sem-data | `/api/calculadora/dados-abertos/dfe/grupos` | 200 | 2083 | max-age=3600, public | - | não |
 | r28__data-2025-12-31 | `/api/calculadora/dados-abertos/ator/grupos?data=2025-12-31` | 200 | 2 | max-age=3600, public | - | sim |
 | r28__data-2026-01-01 | `/api/calculadora/dados-abertos/ator/grupos?data=2026-01-01` | 200 | 9437 | max-age=3600, public | - | sim |

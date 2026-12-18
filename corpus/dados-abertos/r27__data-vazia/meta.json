@@ -52,7 +52,9 @@
       "0"
     ]
   ],
-  "deterministico": true,
-  "motivo_nao_deterministico": [],
+  "deterministico": false,
+  "motivo_nao_deterministico": [
+    "`data=` vazia é tratada como ausente: usa LocalDate.now() e responde 200 (diferente das outras rotas, onde é 400)"
+  ],
   "nota": "cabeçalho `date` varia sempre; ignorar na comparação. Corpo gravado já descomprimido (o serviço responde gzip)."
 }
