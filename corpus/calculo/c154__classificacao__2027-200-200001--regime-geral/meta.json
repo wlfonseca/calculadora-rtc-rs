@@ -1,0 +1,16 @@
+{
+  "status": 422,
+  "headers": {
+    "content-type": "application/problem+json",
+    "x-calc-db-version": null,
+    "x-calc-app-version": null,
+    "x-warning-dados-simulados": null,
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+  },
+  "grupo": "classificacao",
+  "ramo": "2027 com alíquotas nominais: tratamento 9, tipo Padrão, CST 200",
+  "lote": 3,
+  "variavel": [
+    "timestamp"
+  ]
+}

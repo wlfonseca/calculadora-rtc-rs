@@ -1,0 +1,1 @@
+{"type":"http://rtc-regular/errors/dados-imposto-seletivo-nao-informados","title":"Dados do Imposto Seletivo não informados","status":422,"detail":"Dados do Imposto Seletivo devem ser informados para NCM 24021000 e data 2027-03-01","instance":"/api/calculadora/regime-geral","timestamp":"2026-12-18T22:25:48.540214917Z"}

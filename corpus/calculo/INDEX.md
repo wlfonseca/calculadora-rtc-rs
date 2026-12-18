@@ -5,7 +5,7 @@ Rotas com o context-path `/api`. `request.json` é o corpo byte a byte (mesmo pa
 Casos com `repete_de` repetem a mesma entrada de outro caso, para detectar não determinismo; `meta.json` registra `nao_deterministico` e `variacao_entre_repeticoes`. O `timestamp` dos ProblemDetail sempre varia (`variavel: ["timestamp"]`).
 `itens` = tamanho de `objetos`; `erros` = soma dos `erros` por item mais `errors` do corpo, ou 1 para ProblemDetail sem lista; na NFS-e `itens` = 1 quando há `baseCalculo`.
 
-Total: **154** casos.
+Total: **254** casos.
 
 ## Distribuição
 
@@ -14,17 +14,17 @@ Total: **154** casos.
 | rota | casos |
 |---|---|
 | `/api/calculadora/nfse/base-calculo` | 3 |
-| `/api/calculadora/observabilidade/regime-geral` | 44 |
-| `/api/calculadora/regime-geral` | 107 |
+| `/api/calculadora/observabilidade/regime-geral` | 63 |
+| `/api/calculadora/regime-geral` | 188 |
 
 ### Por status HTTP
 
 | status | casos |
 |---|---|
-| 200 | 94 |
-| 400 | 32 |
-| 404 | 7 |
-| 422 | 20 |
+| 200 | 150 |
+| 400 | 36 |
+| 404 | 16 |
+| 422 | 51 |
 | 500 | 1 |
 
 ### Rota x status
@@ -33,21 +33,21 @@ Total: **154** casos.
 |---|---|---|
 | `/api/calculadora/nfse/base-calculo` | 200 | 2 |
 | `/api/calculadora/nfse/base-calculo` | 400 | 1 |
-| `/api/calculadora/observabilidade/regime-geral` | 200 | 33 |
+| `/api/calculadora/observabilidade/regime-geral` | 200 | 52 |
 | `/api/calculadora/observabilidade/regime-geral` | 400 | 4 |
 | `/api/calculadora/observabilidade/regime-geral` | 422 | 6 |
 | `/api/calculadora/observabilidade/regime-geral` | 500 | 1 |
-| `/api/calculadora/regime-geral` | 200 | 59 |
-| `/api/calculadora/regime-geral` | 400 | 27 |
-| `/api/calculadora/regime-geral` | 404 | 7 |
-| `/api/calculadora/regime-geral` | 422 | 14 |
+| `/api/calculadora/regime-geral` | 200 | 96 |
+| `/api/calculadora/regime-geral` | 400 | 31 |
+| `/api/calculadora/regime-geral` | 404 | 16 |
+| `/api/calculadora/regime-geral` | 422 | 45 |
 
 ### Por grupo
 
 | grupo | casos |
 |---|---|
-| classificacao | 8 |
-| componentes | 3 |
+| classificacao | 75 |
+| componentes | 36 |
 | compragov | 3 |
 | datas | 34 |
 | desoneracao | 3 |
@@ -189,11 +189,111 @@ Nenhuma variação além do `timestamp` até agora.
 | c111__classificacao__2026-010-010001--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 200 | 1 | 0 | classificacao | varredura CST/cClassTrib em 2026: tratamento 4, tipo de alíquota Uniforme setorial, CST 010 |
 | c112__classificacao__2026-010-010002--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | classificacao | varredura CST/cClassTrib em 2026: tratamento 5, tipo de alíquota Uniforme setorial, CST 010 |
 | c113__classificacao__2026-011-011001--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 200 | 1 | 0 | classificacao | varredura CST/cClassTrib em 2026: tratamento 6, tipo de alíquota Uniforme nacional (referência), CST 011 |
+| c114__classificacao__2026-011-011005--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | classificacao | varredura CST/cClassTrib em 2026: tratamento 8, tipo de alíquota Uniforme nacional (referência), CST 011 |
+| c115__classificacao__2026-200-200001--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 200 | 1 | 0 | classificacao | varredura CST/cClassTrib em 2026: tratamento 9, tipo de alíquota Padrão, CST 200 |
+| c116__classificacao__2026-200-200016--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | classificacao | varredura CST/cClassTrib em 2026: tratamento 9, tipo de alíquota Padrão, CST 200 |
+| c117__classificacao__2026-200-200024--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | classificacao | varredura CST/cClassTrib em 2026: tratamento 39, tipo de alíquota Padrão, CST 200 |
+| c118__classificacao__2026-200-200026--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | classificacao | varredura CST/cClassTrib em 2026: tratamento 11, tipo de alíquota Padrão, CST 200 |
+| c119__classificacao__2026-200-200027--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | classificacao | varredura CST/cClassTrib em 2026: tratamento 12, tipo de alíquota Padrão, CST 200 |
+| c120__classificacao__2026-200-200035--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | classificacao | varredura CST/cClassTrib em 2026: tratamento 13, tipo de alíquota Padrão, CST 200 |
+| c121__classificacao__2026-200-200047--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | classificacao | varredura CST/cClassTrib em 2026: tratamento 15, tipo de alíquota Padrão, CST 200 |
+| c122__classificacao__2026-200-200052--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | classificacao | varredura CST/cClassTrib em 2026: tratamento 16, tipo de alíquota Padrão, CST 200 |
+| c123__classificacao__2026-220-220001--regime-geral | `/api/calculadora/regime-geral` | 404 |  | 1 | classificacao | varredura CST/cClassTrib em 2026: tratamento 34, tipo de alíquota Fixa, CST 220 |
+| c124__classificacao__2026-220-220002--regime-geral | `/api/calculadora/regime-geral` | 404 |  | 1 | classificacao | varredura CST/cClassTrib em 2026: tratamento 35, tipo de alíquota Fixa, CST 220 |
+| c125__classificacao__2026-221-221001--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | classificacao | varredura CST/cClassTrib em 2026: tratamento 43, tipo de alíquota Fixa, CST 221 |
+| c126__classificacao__2026-221-221001--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 200 | 1 | 0 | classificacao | varredura CST/cClassTrib em 2026: tratamento 43, tipo de alíquota Fixa, CST 221 |
 | c127__classificacao__2026-222-222001--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 200 | 1 | 0 | classificacao | varredura CST/cClassTrib em 2026: tratamento 17, tipo de alíquota Padrão, CST 222 |
+| c128__classificacao__2026-400-400001--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 200 | 1 | 0 | classificacao | varredura CST/cClassTrib em 2026: tratamento 18, tipo de alíquota Sem alíquota, CST 400 |
+| c129__classificacao__2026-410-410001--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 200 | 1 | 0 | classificacao | varredura CST/cClassTrib em 2026: tratamento 19, tipo de alíquota Sem alíquota, CST 410 |
+| c130__classificacao__2026-410-410019--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | classificacao | varredura CST/cClassTrib em 2026: tratamento 40, tipo de alíquota Sem alíquota, CST 410 |
+| c131__classificacao__2026-410-410999--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | classificacao | varredura CST/cClassTrib em 2026: tratamento 19, tipo de alíquota Sem alíquota, CST 410 |
+| c132__classificacao__2026-510-510001--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 200 | 1 | 0 | classificacao | varredura CST/cClassTrib em 2026: tratamento 20, tipo de alíquota Padrão, CST 510 |
+| c133__classificacao__2026-515-515001--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | classificacao | varredura CST/cClassTrib em 2026: tratamento 21, tipo de alíquota Padrão, CST 515 |
+| c134__classificacao__2026-550-550001--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | classificacao | varredura CST/cClassTrib em 2026: tratamento 22, tipo de alíquota Sem alíquota, CST 550 |
+| c135__classificacao__2026-550-550016--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | classificacao | varredura CST/cClassTrib em 2026: tratamento 22, tipo de alíquota Sem alíquota, CST 550 |
+| c136__classificacao__2026-550-550025--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | classificacao | varredura CST/cClassTrib em 2026: tratamento 22, tipo de alíquota Sem alíquota, CST 550 |
+| c137__classificacao__2026-620-620001--regime-geral | `/api/calculadora/regime-geral` | 422 |  | 1 | classificacao | varredura CST/cClassTrib em 2026: tratamento 23, tipo de alíquota Uniforme setorial, CST 620 |
+| c138__classificacao__2026-620-620002--regime-geral | `/api/calculadora/regime-geral` | 422 |  | 1 | classificacao | varredura CST/cClassTrib em 2026: tratamento 24, tipo de alíquota Uniforme setorial, CST 620 |
+| c139__classificacao__2026-620-620004--regime-geral | `/api/calculadora/regime-geral` | 422 |  | 1 | classificacao | varredura CST/cClassTrib em 2026: tratamento 26, tipo de alíquota Uniforme setorial, CST 620 |
+| c140__classificacao__2026-620-620005--regime-geral | `/api/calculadora/regime-geral` | 422 |  | 1 | classificacao | varredura CST/cClassTrib em 2026: tratamento 27, tipo de alíquota Uniforme setorial, CST 620 |
+| c141__classificacao__2026-620-620007--regime-geral | `/api/calculadora/regime-geral` | 422 |  | 1 | classificacao | varredura CST/cClassTrib em 2026: tratamento 42, tipo de alíquota Sem alíquota, CST 620 |
+| c142__classificacao__2026-800-800001--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 200 | 1 | 1 | classificacao | varredura CST/cClassTrib em 2026: tratamento 29, tipo de alíquota Sem alíquota, CST 800 |
+| c143__classificacao__2026-810-810001--regime-geral | `/api/calculadora/regime-geral` | 422 |  | 1 | classificacao | varredura CST/cClassTrib em 2026: tratamento 30, tipo de alíquota Sem alíquota, CST 810 |
+| c144__classificacao__2026-810-810001--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 200 | 1 | 1 | classificacao | varredura CST/cClassTrib em 2026: tratamento 30, tipo de alíquota Sem alíquota, CST 810 |
 | c145__classificacao__2026-811-811001--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 200 | 1 | 1 | classificacao | varredura CST/cClassTrib em 2026: tratamento 31, tipo de alíquota Sem alíquota, CST 811 |
+| c146__classificacao__2026-820-820001--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | classificacao | varredura CST/cClassTrib em 2026: tratamento 32, tipo de alíquota Sem alíquota, CST 820 |
+| c147__classificacao__2026-820-820001--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 200 | 1 | 0 | classificacao | varredura CST/cClassTrib em 2026: tratamento 32, tipo de alíquota Sem alíquota, CST 820 |
+| c148__classificacao__2026-830-830001--regime-geral | `/api/calculadora/regime-geral` | 422 |  | 1 | classificacao | varredura CST/cClassTrib em 2026: tratamento 33, tipo de alíquota Sem alíquota, CST 830 |
+| c149__classificacao__vigencia-fim-220001-em-2026-01-01--regime-geral | `/api/calculadora/regime-geral` | 422 |  | 1 | classificacao | vigência da classificação que termina em 2026-01-01 e warning 5 (CST 220) |
+| c150__classificacao__vigencia-fim-220003-em-2026-01-01--regime-geral | `/api/calculadora/regime-geral` | 422 |  | 1 | classificacao | vigência da classificação que termina em 2026-01-01 e warning 5 (CST 220) |
+| c151__classificacao__2027-010-010001--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | classificacao | 2027 com alíquotas nominais: tratamento 4, tipo Uniforme setorial, CST 010 |
+| c152__classificacao__2027-011-011001--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | classificacao | 2027 com alíquotas nominais: tratamento 6, tipo Uniforme nacional (referência), CST 011 |
+| c153__classificacao__2027-011-011005--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 200 | 1 | 0 | classificacao | 2027 com alíquotas nominais: tratamento 8, tipo Uniforme nacional (referência), CST 011 |
+| c154__classificacao__2027-200-200001--regime-geral | `/api/calculadora/regime-geral` | 422 |  | 1 | classificacao | 2027 com alíquotas nominais: tratamento 9, tipo Padrão, CST 200 |
+| c155__classificacao__2027-200-200027--regime-geral | `/api/calculadora/regime-geral` | 422 |  | 1 | classificacao | 2027 com alíquotas nominais: tratamento 12, tipo Padrão, CST 200 |
+| c156__classificacao__2027-200-200028--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | classificacao | 2027 com alíquotas nominais: tratamento 13, tipo Padrão, CST 200 |
+| c157__classificacao__2027-200-200052--regime-geral | `/api/calculadora/regime-geral` | 422 |  | 1 | classificacao | 2027 com alíquotas nominais: tratamento 16, tipo Padrão, CST 200 |
+| c158__classificacao__2027-200-200052--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 200 | 1 | 1 | classificacao | 2027 com alíquotas nominais: tratamento 16, tipo Padrão, CST 200 |
+| c159__classificacao__2027-400-400001--regime-geral | `/api/calculadora/regime-geral` | 422 |  | 1 | classificacao | 2027 com alíquotas nominais: tratamento 18, tipo Sem alíquota, CST 400 |
+| c160__classificacao__2027-510-510001--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 200 | 1 | 1 | classificacao | 2027 com alíquotas nominais: tratamento 20, tipo Padrão, CST 510 |
+| c161__classificacao__2027-515-515001--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | classificacao | 2027 com alíquotas nominais: tratamento 21, tipo Padrão, CST 515 |
+| c162__classificacao__2027-620-620001--regime-geral | `/api/calculadora/regime-geral` | 422 |  | 1 | classificacao | 2027 com alíquotas nominais: tratamento 23, tipo Uniforme setorial, CST 620 |
+| c163__classificacao__2027-620-620002--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 200 | 1 | 1 | classificacao | 2027 com alíquotas nominais: tratamento 24, tipo Uniforme setorial, CST 620 |
+| c164__classificacao__2027-620-620006--regime-geral | `/api/calculadora/regime-geral` | 422 |  | 1 | classificacao | 2027 com alíquotas nominais: tratamento 28, tipo Uniforme setorial, CST 620 |
+| c165__classificacao__2027-620-620006--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 200 | 1 | 1 | classificacao | 2027 com alíquotas nominais: tratamento 28, tipo Uniforme setorial, CST 620 |
+| c166__classificacao__2027-810-810001--regime-geral | `/api/calculadora/regime-geral` | 422 |  | 1 | classificacao | 2027 com alíquotas nominais: tratamento 30, tipo Sem alíquota, CST 810 |
+| c167__classificacao__2027-820-820001--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 200 | 1 | 0 | classificacao | 2027 com alíquotas nominais: tratamento 32, tipo Sem alíquota, CST 820 |
+| c168__classificacao__2027-830-830001--regime-geral | `/api/calculadora/regime-geral` | 422 |  | 1 | classificacao | 2027 com alíquotas nominais: tratamento 33, tipo Sem alíquota, CST 830 |
+| c169__classificacao__2027-220-220003--regime-geral | `/api/calculadora/regime-geral` | 404 |  | 1 | classificacao | 2027 com alíquotas nominais: tratamento 36, tipo Fixa, CST 220 |
+| c170__classificacao__2027-200-200022--regime-geral | `/api/calculadora/regime-geral` | 422 |  | 1 | classificacao | 2027 com alíquotas nominais: tratamento 38, tipo Padrão, CST 200 |
+| c171__classificacao__2027-410-410019--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 200 | 1 | 1 | classificacao | 2027 com alíquotas nominais: tratamento 40, tipo Sem alíquota, CST 410 |
+| c172__classificacao__2027-620-620007--regime-geral | `/api/calculadora/regime-geral` | 422 |  | 1 | classificacao | 2027 com alíquotas nominais: tratamento 42, tipo Sem alíquota, CST 620 |
+| c173__classificacao__so-IS-ou-inexistente-100-100001--regime-geral | `/api/calculadora/regime-geral` | 404 |  | 1 | classificacao | REG-005 classificação inexistente para o CBS/IBS na data |
+| c174__classificacao__so-IS-ou-inexistente-300-300001--regime-geral | `/api/calculadora/regime-geral` | 404 |  | 1 | classificacao | REG-005 classificação inexistente para o CBS/IBS na data |
+| c175__classificacao__so-IS-ou-inexistente-500-500001--regime-geral | `/api/calculadora/regime-geral` | 404 |  | 1 | classificacao | REG-005 classificação inexistente para o CBS/IBS na data |
+| c176__classificacao__so-IS-ou-inexistente-999-999999--regime-geral | `/api/calculadora/regime-geral` | 404 |  | 1 | classificacao | REG-005 classificação inexistente para o CBS/IBS na data |
+| c177__classificacao__so-IS-ou-inexistente-000-000000--regime-geral | `/api/calculadora/regime-geral` | 404 |  | 1 | classificacao | REG-005 classificação inexistente para o CBS/IBS na data |
+| c178__classificacao__vinculo-200-000001--regime-geral | `/api/calculadora/regime-geral` | 422 |  | 1 | classificacao | REG-006 vínculo CST x cClassTrib (só checado com NCM/NBS) |
+| c179__classificacao__vinculo-000-200044--regime-geral | `/api/calculadora/regime-geral` | 422 |  | 1 | classificacao | REG-006 vínculo CST x cClassTrib (só checado com NCM/NBS) |
+| c180__classificacao__vinculo-550-200044--regime-geral | `/api/calculadora/regime-geral` | 422 |  | 1 | classificacao | REG-006 vínculo CST x cClassTrib (só checado com NCM/NBS) |
+| c181__classificacao__cst-inexistente-777--regime-geral | `/api/calculadora/regime-geral` | 404 |  | 1 | classificacao | REG-004 situação tributária inexistente |
+| c182__classificacao__cst-inexistente-777--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 200 | 1 | 1 | classificacao | REG-004 situação tributária inexistente |
 | c183__componentes__vFrete-isolado-2026-nfe--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | componentes | ElementoBaseCalculo vFrete: composição da base (tpDoc 55, 2026, bem) |
+| c184__componentes__vSeg-isolado-2026-nfe--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | componentes | ElementoBaseCalculo vSeg: composição da base (tpDoc 55, 2026, bem) |
+| c185__componentes__vOutro-isolado-2026-nfe--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | componentes | ElementoBaseCalculo vOutro: composição da base (tpDoc 55, 2026, bem) |
+| c186__componentes__vII-isolado-2026-nfe--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 200 | 1 | 0 | componentes | ElementoBaseCalculo vII: composição da base (tpDoc 55, 2026, bem) |
+| c187__componentes__vIS-isolado-2026-nfe--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | componentes | ElementoBaseCalculo vIS: composição da base (tpDoc 55, 2026, bem) |
+| c188__componentes__vDesc-isolado-2026-nfe--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | componentes | ElementoBaseCalculo vDesc: composição da base (tpDoc 55, 2026, bem) |
+| c189__componentes__vPIS-isolado-2026-nfe--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | componentes | ElementoBaseCalculo vPIS: composição da base (tpDoc 55, 2026, bem) |
+| c190__componentes__vCOFINS-isolado-2026-nfe--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | componentes | ElementoBaseCalculo vCOFINS: composição da base (tpDoc 55, 2026, bem) |
+| c191__componentes__vICMS-isolado-2026-nfe--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | componentes | ElementoBaseCalculo vICMS: composição da base (tpDoc 55, 2026, bem) |
 | c192__componentes__vICMS-isolado-2026-nfe--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 200 | 1 | 0 | componentes | ElementoBaseCalculo vICMS: composição da base (tpDoc 55, 2026, bem) |
+| c193__componentes__vFCP-isolado-2026-nfe--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | componentes | ElementoBaseCalculo vFCP: composição da base (tpDoc 55, 2026, bem) |
+| c194__componentes__vFCPUFDest-isolado-2026-nfe--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | componentes | ElementoBaseCalculo vFCPUFDest: composição da base (tpDoc 55, 2026, bem) |
+| c195__componentes__vICMSMono-isolado-2026-nfe--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | componentes | ElementoBaseCalculo vICMSMono: composição da base (tpDoc 55, 2026, bem) |
+| c196__componentes__vISSQN-isolado-2026-nfe--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 200 | 1 | 0 | componentes | ElementoBaseCalculo vISSQN: composição da base (tpDoc 55, 2026, bem) |
+| c197__componentes__vII-nfce--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | componentes | vII em NFC-e (tpDoc 65): componente que só vale para NF-e ou bem |
+| c198__componentes__vICMSUFDest-nfce--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | componentes | vICMSUFDest em NFC-e (tpDoc 65): componente que só vale para NF-e ou bem |
+| c199__componentes__vFCPUFDest-nfce--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | componentes | vFCPUFDest em NFC-e (tpDoc 65): componente que só vale para NF-e ou bem |
+| c200__componentes__servico-nbs-vISSQN--regime-geral | `/api/calculadora/regime-geral` | 422 |  | 1 | componentes | natureza SERVIÇO (nbs): vISSQN subtrai, vICMS não |
 | c201__componentes__sem-natureza-sem-ncm-nbs--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | componentes | natureza nula não compõe elementos com natureza |
+| c202__componentes__todos-os-componentes--regime-geral | `/api/calculadora/regime-geral` | 422 |  | 1 | componentes | soma e subtração de todos |
+| c203__componentes__vis-2027--regime-geral | `/api/calculadora/regime-geral` | 422 |  | 1 | componentes | vIS compõe a partir de 2027 |
+| c204__componentes__pis-cofins-2027-nao-compoe--regime-geral | `/api/calculadora/regime-geral` | 422 |  | 1 | componentes | vPIS/vCOFINS só até 2026 |
+| c205__componentes__icms-2033-nao-compoe--regime-geral | `/api/calculadora/regime-geral` | 422 |  | 1 | componentes | vICMS só até 2032 |
+| c206__componentes__sem-tpdoc--regime-geral | `/api/calculadora/regime-geral` | 400 |  | 1 | componentes | REG-024 tpDoc nulo com componentes |
+| c207__componentes__tpdoc-57--regime-geral | `/api/calculadora/regime-geral` | 400 |  | 1 | componentes | REG-024 tpDoc diferente de 55/65 com componentes |
+| c208__componentes__tpdoc-91--regime-geral | `/api/calculadora/regime-geral` | 400 |  | 1 | componentes | REG-024 tpDoc diferente de 55/65 com componentes |
+| c209__componentes__tpdoc-1--regime-geral | `/api/calculadora/regime-geral` | 422 |  | 1 | componentes | REG-024 tpDoc diferente de 55/65 com componentes |
+| c210__componentes__declarada-igual--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | componentes | baseCalculo declarada igual à calculada |
+| c211__componentes__declarada-diverge--regime-geral | `/api/calculadora/regime-geral` | 422 |  | 1 | componentes | REG-034 base declarada diverge |
+| c212__componentes__declarada-diverge--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 200 | 1 | 1 | componentes | REG-034 base declarada diverge |
+| c213__componentes__negativa-calculada--regime-geral | `/api/calculadora/regime-geral` | 422 |  | 1 | componentes | REG-023 base calculada negativa |
+| c214__componentes__objeto-vazio-legado--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | componentes | gComponentesBC vazio cai no caminho legado |
+| c215__componentes__objeto-vazio-sem-base--regime-geral | `/api/calculadora/regime-geral` | 422 |  | 1 | componentes | gComponentesBC vazio sem baseCalculo: REG-025 |
+| c216__componentes__valor-negativo--regime-geral | `/api/calculadora/regime-geral` | 400 |  | 1 | componentes | @PositiveOrZero em componente |
+| c217__componentes__muitas-casas--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | componentes | arredondamento da soma dos componentes em 8 casas |
+| c218__componentes__nulos--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | componentes | componentes nulos são ignorados |
 | c221__is__com-calculo-padrao--observabilidade-regime-geral | `/api/calculadora/observabilidade/regime-geral` | 200 | 1 | 0 | is | IS tratamento 1: ad valorem + ad rem |
 | c234__is__aliq-adrem-negativo--regime-geral | `/api/calculadora/regime-geral` | 400 |  | 1 | is | validação e cálculo das alíquotas nominais do IS |
 | c247__is__base-ii-ausente-base-maior--regime-geral | `/api/calculadora/regime-geral` | 200 | 1 | 0 | is | validarBaseCalculoLegado: REG-023/025/026/027 e derivação da base |
