@@ -1,0 +1,20 @@
+{
+  "metodo": "POST",
+  "status": 200,
+  "bytes": 984,
+  "sha256": "931f4c981666cd159dc2505ef93e29d9dac5678f80299abdbbd37486e3f32bef",
+  "headers": {
+    "content-type": "application/json",
+    "x-calc-db-version": "V0073",
+    "x-calc-app-version": "1.0.2",
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "classico-base",
+  "ramo": "baseCalculo: formato 13v2, ausência, tipo JSON, trim",
+  "lote": 9,
+  "repete_de": "s005__classico-base__base-333-33--classico",
+  "repetido": true,
+  "nao_deterministico": false,
+  "variacao_entre_repeticoes": []
+}

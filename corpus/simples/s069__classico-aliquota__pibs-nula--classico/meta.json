@@ -1,0 +1,16 @@
+{
+  "metodo": "POST",
+  "status": 200,
+  "bytes": 381,
+  "sha256": "5381c243677a7732d55ce6b5384115a80d15ab825aa2454f64d80478074f0d98",
+  "headers": {
+    "content-type": "application/json",
+    "x-calc-db-version": "V0073",
+    "x-calc-app-version": "1.0.2",
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "classico-aliquota",
+  "ramo": "pIBSSN: formato 3.34, ausente quando exigida (VSN-006/007)",
+  "lote": 1
+}

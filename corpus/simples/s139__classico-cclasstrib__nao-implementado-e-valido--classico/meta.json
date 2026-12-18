@@ -1,0 +1,16 @@
+{
+  "metodo": "POST",
+  "status": 200,
+  "bytes": 2251,
+  "sha256": "2111f4ab0136c63c86fc13beac3f13bf269d09a4470507d5dbc8d5dedebcb1f3",
+  "headers": {
+    "content-type": "application/json",
+    "x-calc-db-version": "V0073",
+    "x-calc-app-version": "1.0.2",
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "classico-cclasstrib",
+  "ramo": "item NAO_IMPLEMENTADO misturado com itens válidos: totais",
+  "lote": 2
+}

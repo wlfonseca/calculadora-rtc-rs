@@ -1,0 +1,16 @@
+{
+  "metodo": "GET",
+  "status": 404,
+  "bytes": 119,
+  "sha256": "7a81c3c3adbd29315057ea0c69d2a4a3d1f7608c54ad71deaf856ecdb0e9e9d4",
+  "headers": {
+    "content-type": "application/problem+json",
+    "x-calc-db-version": null,
+    "x-calc-app-version": null,
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "get-versao",
+  "ramo": "barra final",
+  "lote": 8
+}

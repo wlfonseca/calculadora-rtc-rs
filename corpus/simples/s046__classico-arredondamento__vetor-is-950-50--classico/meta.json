@@ -1,0 +1,16 @@
+{
+  "metodo": "POST",
+  "status": 200,
+  "bytes": 992,
+  "sha256": "0058fa3d6082437af05aa4cc0663be0072cb8a8fd3b41fb2534640b2151961c9",
+  "headers": {
+    "content-type": "application/json",
+    "x-calc-db-version": "V0073",
+    "x-calc-app-version": "1.0.2",
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "classico-arredondamento",
+  "ramo": "vIS não compõe a receita; totalItem soma IS",
+  "lote": 1
+}

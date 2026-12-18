@@ -1,0 +1,20 @@
+{
+  "metodo": "GET",
+  "status": 200,
+  "bytes": 236,
+  "sha256": "ce7dbaa1e55f1e3c0ec039a5d997b0a0359cbd0bb9fb29505e83b9ea864a3d67",
+  "headers": {
+    "content-type": "application/json",
+    "x-calc-db-version": "V0073",
+    "x-calc-app-version": "1.0.2",
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "get-versao",
+  "ramo": "versão do app e da base (GET /api/versao)",
+  "lote": 9,
+  "repete_de": "s1008__get-versao__versao--api-versao",
+  "repetido": true,
+  "nao_deterministico": false,
+  "variacao_entre_repeticoes": []
+}

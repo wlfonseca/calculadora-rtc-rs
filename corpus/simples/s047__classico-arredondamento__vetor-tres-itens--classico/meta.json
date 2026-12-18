@@ -1,0 +1,16 @@
+{
+  "metodo": "POST",
+  "status": 200,
+  "bytes": 2464,
+  "sha256": "9d7a9a42a67c47d8ed4759ae945be3141793337e4603bfd980a2798c55c1b465",
+  "headers": {
+    "content-type": "application/json",
+    "x-calc-db-version": "V0073",
+    "x-calc-app-version": "1.0.2",
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "classico-arredondamento",
+  "ramo": "totais somam valores já arredondados",
+  "lote": 1
+}

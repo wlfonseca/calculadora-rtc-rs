@@ -1,0 +1,16 @@
+{
+  "metodo": "POST",
+  "status": 200,
+  "bytes": 463,
+  "sha256": "045ec6122e4f5f8f5fb709a6dbb80b765c341d06bd24a2c2c2db7f2478a9c522",
+  "headers": {
+    "content-type": "application/json",
+    "x-calc-db-version": "V0073",
+    "x-calc-app-version": "1.0.2",
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "classico-tprbsn",
+  "ramo": "VSN-023: atividade 90 com tpRBSN 1",
+  "lote": 1
+}

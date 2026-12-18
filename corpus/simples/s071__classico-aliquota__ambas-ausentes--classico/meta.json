@@ -1,0 +1,16 @@
+{
+  "metodo": "POST",
+  "status": 200,
+  "bytes": 638,
+  "sha256": "abc0d0e8135017b7f08a5122323900e9b3dea6d2e5bbdc42ef6439e844793392",
+  "headers": {
+    "content-type": "application/json",
+    "x-calc-db-version": "V0073",
+    "x-calc-app-version": "1.0.2",
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "classico-aliquota",
+  "ramo": "alíquotas ausentes com tpRBSN 1: VSN-004 e VSN-006",
+  "lote": 1
+}

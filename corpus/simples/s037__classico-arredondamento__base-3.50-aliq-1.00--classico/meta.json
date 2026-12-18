@@ -1,0 +1,16 @@
+{
+  "metodo": "POST",
+  "status": 200,
+  "bytes": 966,
+  "sha256": "c4d052622722e752cfd19ecb1d3f306af8cf020beaa2b1ab3c810ab69e48ace0",
+  "headers": {
+    "content-type": "application/json",
+    "x-calc-db-version": "V0073",
+    "x-calc-app-version": "1.0.2",
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "classico-arredondamento",
+  "ramo": "HALF_EVEN no valor por tributo (2 casas)",
+  "lote": 1
+}

@@ -1,0 +1,16 @@
+{
+  "metodo": "POST",
+  "status": 200,
+  "bytes": 580,
+  "sha256": "4e95a6891462923c83865710681563aa59d0ee4bee04d2385809c4946a21bbd4",
+  "headers": {
+    "content-type": "application/json",
+    "x-calc-db-version": "V0073",
+    "x-calc-app-version": "1.0.2",
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "classico-cclasstrib",
+  "ramo": "VSN-027 NAO_IMPLEMENTADO (TRTR_IN_POSSUI_AJUSTE)",
+  "lote": 2
+}
