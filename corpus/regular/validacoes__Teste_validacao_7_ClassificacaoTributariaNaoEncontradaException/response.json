@@ -1,0 +1,1 @@
+{"type":"http://rtc-regular/errors/classificacao-tributaria-nao-encontrada","title":"Classificação tributária não encontrada","status":404,"detail":"Classificação tributária não encontrada para código 999999 e data 2026-01-01 (CBS e IBS)","instance":"/api/calculadora/regime-geral","timestamp":"2026-12-18T17:41:18.797086567Z"}

@@ -1,0 +1,1 @@
+{"type":"http://rtc-regular/errors/nbs-nao-vinculada","title":"NBS não vinculada","status":422,"detail":"NBS de código 114052200 não vinculada à Classificação Tributária de código 200028 (CBS e IBS)","instance":"/api/calculadora/regime-geral","timestamp":"2026-12-18T17:41:18.763867077Z"}

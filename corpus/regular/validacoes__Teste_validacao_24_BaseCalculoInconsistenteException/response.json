@@ -1,0 +1,1 @@
+{"type":"http://rtc-regular/errors/base-calculo-inconsistente","title":"Base de cálculo inconsistente","status":422,"detail":"A base de cálculo de CBS e IBS informada 200 difere da soma da base de cálculo do Imposto Seletivo 187 com o Imposto Seletivo informado 12","instance":"/api/calculadora/regime-geral","timestamp":"2026-12-18T17:41:18.713910076Z"}

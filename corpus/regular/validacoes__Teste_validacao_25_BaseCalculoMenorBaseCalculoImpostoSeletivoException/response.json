@@ -1,0 +1,1 @@
+{"type":"http://rtc-regular/errors/base-calculo-menor-base-calculo-imposto-seletivo","title":"Base de cálculo menor que a base de cálculo do Imposto Seletivo","status":422,"detail":"A base de cálculo de CBS e IBS informada 100 é menor que a base de cálculo do Imposto Seletivo 188","instance":"/api/calculadora/regime-geral","timestamp":"2026-12-18T17:41:18.722715076Z"}

@@ -1,0 +1,1 @@
+{"type":"http://rtc-regular/errors/situacao-tributaria-nao-encontrada","title":"Situação tributária não encontrada","status":404,"detail":"Situação tributária (CST) não encontrada para código 999 e data 2026-01-01 (CBS e IBS)","instance":"/api/calculadora/regime-geral","timestamp":"2026-12-18T17:41:13.774651573Z"}

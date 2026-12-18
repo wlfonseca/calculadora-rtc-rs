@@ -1,0 +1,1 @@
+{"type":"http://rtc-regular/errors/municipio-nao-encontrado","title":"Município não encontrado","status":404,"detail":"Município de código 9999990 não encontrado","instance":"/api/calculadora/regime-geral","timestamp":"2026-12-18T17:41:16.206549087Z"}

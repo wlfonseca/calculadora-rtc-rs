@@ -1,0 +1,1 @@
+{"type":"http://rtc-regular/errors/fato-gerador-nao-informada","title":"Data do fato gerador não informada","status":400,"detail":"A data do fato gerador não foi informada.","instance":"/api/calculadora/regime-geral","timestamp":"2026-12-18T17:41:16.238762679Z"}
