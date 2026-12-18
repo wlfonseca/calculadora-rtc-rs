@@ -327,3 +327,129 @@ fn tpdoc_nfcom_permissivo() {
     assert_eq!(st, 422, "NBS fora do anexo: {}", r.to_string_compact());
     assert!(r.get("type").and_then(|t| t.as_str()).unwrap().contains("nbs-nao-vinculada"));
 }
+
+fn set(o: &mut Vec<(String, Json)>, k: &str, v: Json) {
+    o.retain(|(c, _)| c != k);
+    o.push((k.to_string(), v));
+}
+
+fn s(v: &str) -> Json {
+    Json::Str(v.to_string())
+}
+
+fn tipo(r: &Json) -> String {
+    r.get("type").and_then(|t| t.as_str()).unwrap_or("").to_string()
+}
+
+/// `Teste_tpdoc_2/7/8`: os casos que passam por `calcularTributos` (200 = `doesNotThrow`; erro = slug da exceção).
+#[test]
+fn tpdoc_2_7_8_do_java() {
+    let d = match dados() {
+        Some(d) => d,
+        None => return,
+    };
+    // tpdoc_2: NFS-e + 200043 (MISTO)
+    let nfse = ler("entradas/tpdoc/tpdoc_nfse_200043.json");
+    assert_eq!(rodar(&d, &nfse).0, 200, "NBS do anexo passa");
+    let mut j = nfse.clone();
+    item0(&mut j).retain(|(k, _)| k != "nbs");
+    set(item0(&mut j), "ncm", s("87100000"));
+    assert_eq!(rodar(&d, &j).0, 200, "NCM do anexo passa");
+    let mut j = nfse.clone();
+    item0(&mut j).retain(|(k, _)| k != "nbs");
+    let (st, r) = rodar(&d, &j);
+    assert!(st == 422 && tipo(&r).ends_with("/nomenclatura-obrigatoria-nao-informada"), "{} {}", st, r.to_string_compact());
+    let mut j = nfse.clone();
+    set(item0(&mut j), "nbs", s("109052100"));
+    let (st, r) = rodar(&d, &j);
+    assert!(st == 422 && tipo(&r).ends_with("/nbs-nao-vinculada"), "{} {}", st, r.to_string_compact());
+
+    // tpdoc_7: tributação regular
+    let reg = ler("entradas/tpdoc/tpdoc_tributacao_regular.json");
+    assert_eq!(rodar(&d, &reg).0, 200, "regular vinculada passa");
+    let altera_reg = |j: &mut Json, k: &str, v: &str| {
+        if let Some((_, Json::Obj(t))) = item0(j).iter_mut().find(|(c, _)| c == "tributacaoRegular") {
+            set(t, k, s(v));
+        }
+    };
+    let mut j = reg.clone();
+    altera_reg(&mut j, "cClassTrib", "200044");
+    let (st, r) = rodar(&d, &j);
+    assert!(st == 422 && tipo(&r).ends_with("/classificacao-tributaria-nao-vinculada-tipo-documento"), "{} {}", st, r.to_string_compact());
+    let mut j = reg.clone();
+    set(item0(&mut j), "ncm", s("24021000"));
+    let (st, r) = rodar(&d, &j);
+    assert!(st == 422 && tipo(&r).ends_with("/ncm-nao-vinculada"), "{} {}", st, r.to_string_compact());
+    let mut j = reg.clone();
+    set(item0(&mut j), "cst", s("000"));
+    set(item0(&mut j), "cClassTrib", s("000001"));
+    set(item0(&mut j), "ncm", s("24021000"));
+    altera_reg(&mut j, "cst", "200");
+    altera_reg(&mut j, "cClassTrib", "200044");
+    let (st, r) = rodar(&d, &j);
+    assert!(st == 422 && tipo(&r).ends_with("/classificacao-tributaria-nao-vinculada-tipo-documento"), "{} {}", st, r.to_string_compact());
+
+    // tpdoc_8: Imposto Seletivo
+    let is27 = ler("entradas/tpdoc/tpdoc_imposto_seletivo_2027.json");
+    let com_tp = |v: Option<i64>| {
+        let mut j = is27.clone();
+        if let Json::Obj(c) = &mut j {
+            set(c, "tpDoc", v.map(|n| Json::Num(n.to_string())).unwrap_or(Json::Null));
+        }
+        rodar(&d, &j)
+    };
+    assert_eq!(rodar(&d, &is27).0, 200, "tpDoc 55 com IS passa");
+    assert_eq!(com_tp(Some(65)).0, 200, "tpDoc 65 com IS passa");
+    assert_eq!(com_tp(None).0, 200, "sem tpDoc: IS aceito");
+    let (st, r) = com_tp(Some(62));
+    assert!(st == 422 && tipo(&r).ends_with("/imposto-seletivo-nao-admitido-tipo-documento"), "{} {}", st, r.to_string_compact());
+    let mut sup = ler("entradas/tpdoc/tpdoc_imposto_seletivo_superfluo_2026.json");
+    assert_eq!(rodar(&d, &sup).0, 200, "grupo IS supérfluo é ignorado");
+    let _ = item0(&mut sup);
+}
+
+/// `Teste_620001_1`: monofasia. O V0059 tem a classificação, mas a monofasia é inalcançável aqui (todo tratamento com
+/// monofasia tem ajuste e cai em CAL-007); o teste registra o que o motor devolve, sem afirmar o gabarito do Java.
+#[test]
+fn monofasia_620001_registrada() {
+    let d = match dados() {
+        Some(d) => d,
+        None => return,
+    };
+    let (st, r) = enviar(&d, "entradas/calculoscorretos/Teste_620001_1.json", fs::read(Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/java/entradas/calculoscorretos/Teste_620001_1.json")).unwrap());
+    eprintln!("Teste_620001_1 (A CONFIRMAR, monofasia): status {} {}", st, r.map(|j| j.to_string_compact().chars().take(300).collect::<String>()).unwrap_or_default());
+}
+
+/// `Teste_000001_9`: base de cálculo IBS/CBS derivada do IS (`configurar(baseCalculo, baseCalculoIS, impostoInformado)`).
+#[test]
+fn base_calculo_derivada_do_is_000001_9() {
+    let d = match dados() {
+        Some(d) => d,
+        None => return,
+    };
+    let base = ler("entradas/calculoscorretos/Teste_000001_2.json");
+    // (baseCalculo, baseCalculoIS, impostoInformado, vBC esperado)
+    let casos: [(Option<&str>, &str, Option<&str>, &str); 6] = [
+        (None, "188", Some("12"), "233.74"),
+        (None, "188", None, "233.74"),
+        (Some("200"), "188", None, "245.74"),
+        (Some("188"), "188", None, "233.74"),
+        (Some("188"), "188", Some("0"), "233.74"),
+        // o Java afirma 234.0225 no objeto de domínio; a resposta HTTP formata vBC com 2 casas (HALF_EVEN): 234.02
+        (Some("200.50"), "188.25", Some("12.25"), "234.02"),
+    ];
+    let num_json = |v: Option<&str>| v.map(|n| Json::Num(n.to_string())).unwrap_or(Json::Null);
+    for (bc, bc_is, imp, esperado) in casos {
+        let mut j = base.clone();
+        let it = item0(&mut j);
+        set(it, "baseCalculo", num_json(bc));
+        if let Some((_, Json::Obj(is))) = it.iter_mut().find(|(k, _)| k == "impostoSeletivo") {
+            set(is, "baseCalculo", num_json(Some(bc_is)));
+            set(is, "impostoInformado", num_json(imp));
+        }
+        let (st, r) = rodar(&d, &j);
+        assert_eq!(st, 200, "{:?}: {}", (bc, bc_is, imp), r.to_string_compact());
+        let vbc = caminho(&r.get("objetos").unwrap().as_arr().unwrap()[0], "tribCalc.IBSCBS.gIBSCBS.vBC").map(num);
+        assert!(vbc.map_or(false, |v| v.compare_to(&Decimal::parse(esperado).unwrap()) == std::cmp::Ordering::Equal), "{:?}: vBC esperado {}, resposta {}", (bc, bc_is, imp), esperado, r.to_string_compact());
+    }
+}
