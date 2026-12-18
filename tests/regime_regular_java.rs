@@ -68,6 +68,9 @@ const TOTAIS: &[(&str, &str)] = &[
     ("total.tribCalc.IBSCBSTot.gMono.vIBSMonoReten", "0.00"),
 ];
 
+/// Únicos testes Java cuja classificação (510002, 620001, IS 000000) não existe no banco de referência V0059.
+const SEM_CLASSIFICACAO_NO_V0059: &[&str] = &["Teste_510002_1.json", "Teste_totais_1.json"];
+
 fn dados() -> Option<Dados> {
     match std::env::var("RTC_DB") {
         Ok(p) if !p.is_empty() && Path::new(&p).exists() => {
@@ -88,6 +91,13 @@ fn dados() -> Option<Dados> {
 /// banco): fica registrado como pendência e não como falha.
 fn chamar(d: &Dados, arquivo: &str) -> Option<Json> {
     let corpo = fs::read(Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/java").join(arquivo)).unwrap();
+    let (st, j) = enviar(d, arquivo, corpo);
+    assert!(st == 200 || j.is_none(), "{}: status {}", arquivo, st);
+    j
+}
+
+/// (status, corpo, JSON do 200). `None` só no caso tolerado de classificação ausente do V0059.
+fn enviar(d: &Dados, arquivo: &str, corpo: Vec<u8>) -> (u16, Option<Json>) {
     let mut req = Request::new(Method::Post, "/api/calculadora/regime-geral")
         .unwrap()
         .with_header("host", "rtc-regular")
@@ -95,12 +105,11 @@ fn chamar(d: &Dados, arquivo: &str) -> Option<Json> {
         .with_body(corpo);
     let r = router().dispatch(d, &mut req);
     let txt = String::from_utf8_lossy(&r.body).to_string();
-    if r.status == 404 && txt.contains("classificacao-tributaria-nao-encontrada") {
+    if r.status == 404 && txt.contains("classificacao-tributaria-nao-encontrada") && SEM_CLASSIFICACAO_NO_V0059.iter().any(|a| arquivo.ends_with(a)) {
         eprintln!("PENDENTE (banco V0059 sem a classificação): {}: {}", arquivo, txt);
-        return None;
+        return (r.status, None);
     }
-    assert_eq!(r.status, 200, "{}: {}", arquivo, txt);
-    Some(parse(&txt).unwrap())
+    (r.status, Some(parse(&txt).unwrap()))
 }
 
 fn caminho<'a>(j: &'a Json, p: &str) -> Option<&'a Json> {
@@ -209,4 +218,112 @@ fn comparar(p: &str, e: &Json, o: &Json, difs: &mut Vec<String>) {
             }
         }
     }
+}
+
+// ---- testes por HTTP derivados de asserções Java sem valor numérico (presença/ausência, status, título) ----
+
+fn ler(arquivo: &str) -> Json {
+    parse(&fs::read_to_string(Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/java").join(arquivo)).unwrap()).unwrap()
+}
+
+fn item0(j: &mut Json) -> &mut Vec<(String, Json)> {
+    match j {
+        Json::Obj(c) => match c.iter_mut().find(|(k, _)| k == "itens").map(|(_, v)| v) {
+            Some(Json::Arr(a)) => match &mut a[0] {
+                Json::Obj(o) => o,
+                _ => panic!("item não é objeto"),
+            },
+            _ => panic!("sem itens"),
+        },
+        _ => panic!("raiz não é objeto"),
+    }
+}
+
+/// (status, JSON da resposta, com ou sem sucesso) para a entrada alterada.
+fn rodar(d: &Dados, j: &Json) -> (u16, Json) {
+    let (st, r) = enviar(d, "(alterado)", j.to_string_compact().into_bytes());
+    (st, r.expect("resposta"))
+}
+
+fn grupo<'a>(saida: &'a Json, g: &str) -> &'a Json {
+    caminho(&saida.get("objetos").unwrap().as_arr().unwrap()[0], &["tribCalc.IBSCBS.gIBSCBS.", g].concat()).unwrap_or(&Json::Null)
+}
+
+/// `Teste_indicador_gRed_1..4`: presença/ausência de `gRed` e `gDif` por CST.
+#[test]
+fn indicador_gred_do_java() {
+    let d = match dados() {
+        Some(d) => d,
+        None => return,
+    };
+    let regs = ["gCBS", "gIBSUF", "gIBSMun"];
+    let presente = |arq: &str, com_gred: bool, com_gdif: bool| {
+        let s = chamar(&d, arq).expect(arq);
+        for g in regs {
+            let x = grupo(&s, g);
+            assert_eq!(x.get("gRed").is_some(), com_gred, "{} {} gRed", arq, g);
+            if com_gred {
+                let pr = num(x.get("gRed").unwrap().get("pRedAliq").unwrap());
+                if arq.contains("gRed_1") || arq.contains("gRed_4") {
+                    assert!(pr.signum() > 0, "{} {} pRedAliq deve ser > 0", arq, g);
+                }
+                assert!(x.get("gRed").unwrap().get("pAliqEfet").is_some());
+            }
+            if com_gdif {
+                assert!(x.get("gDif").is_some(), "{} {} gDif", arq, g);
+            }
+        }
+        s
+    };
+    presente("entradas/indicadores/Teste_indicador_gRed_1_presente.json", true, false);
+    presente("entradas/indicadores/Teste_indicador_gRed_2_ausente.json", false, false);
+    let s3 = presente("entradas/indicadores/Teste_indicador_gRed_3_tributacaoRegular.json", false, false);
+    assert!(grupo(&s3, "gTribRegular").get("CSTReg").is_some(), "gTribRegular presente");
+    presente("entradas/indicadores/Teste_indicador_gRed_4_cst515.json", true, true);
+}
+
+/// `Teste_000001_EquivalenciaAliquotasNominais` (3 testes, por HTTP no Java).
+#[test]
+fn equivalencia_aliquotas_nominais_2027() {
+    let d = match dados() {
+        Some(d) => d,
+        None => return,
+    };
+    let base = ler("entradas/calculoscorretos/Teste_000001_2.json");
+    assert_eq!(rodar(&d, &base).0, 200);
+    let titulo = |j: &Json| j.get("title").and_then(|t| t.as_str()).map(|s| s.to_string());
+    let mut sem = base.clone();
+    item0(&mut sem).retain(|(k, _)| k != "aliquotasNominais");
+    let (st, r) = rodar(&d, &sem);
+    assert_eq!((st, titulo(&r).as_deref()), (422, Some("Alíquotas nominais não informadas")));
+    let mut parcial = base.clone();
+    if let Some((_, Json::Obj(n))) = item0(&mut parcial).iter_mut().find(|(k, _)| k == "aliquotasNominais") {
+        n.retain(|(k, _)| k == "cbs");
+    }
+    let (st, r) = rodar(&d, &parcial);
+    assert_eq!((st, titulo(&r).as_deref()), (422, Some("Alíquotas nominais não informadas")));
+}
+
+/// `Teste_tpdoc_3_NfcomPermissivoRigido`, casos permissivos (os RIGIDO chamam o service direto, sem rota).
+#[test]
+fn tpdoc_nfcom_permissivo() {
+    let d = match dados() {
+        Some(d) => d,
+        None => return,
+    };
+    let base = ler("entradas/tpdoc/tpdoc_nfcom_200044.json");
+    let com = |campo: &str, v: &str| {
+        let mut j = base.clone();
+        item0(&mut j).push((campo.to_string(), Json::Str(v.to_string())));
+        rodar(&d, &j)
+    };
+    assert_eq!(rodar(&d, &base).0, 200, "sem NCM/NBS passa");
+    assert_eq!(com("ncm", "87100000").0, 200, "NCM do anexo passa");
+    let (st, r) = com("ncm", "24021000");
+    assert_eq!(st, 422, "NCM fora do anexo: {}", r.to_string_compact());
+    assert!(r.get("type").and_then(|t| t.as_str()).unwrap().contains("ncm-nao-vinculada"));
+    assert_eq!(com("nbs", "115012000").0, 200, "NBS do anexo passa");
+    let (st, r) = com("nbs", "109052100");
+    assert_eq!(st, 422, "NBS fora do anexo: {}", r.to_string_compact());
+    assert!(r.get("type").and_then(|t| t.as_str()).unwrap().contains("nbs-nao-vinculada"));
 }

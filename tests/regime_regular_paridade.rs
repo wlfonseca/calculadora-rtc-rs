@@ -189,8 +189,19 @@ fn corpus_regime_regular_paridade() {
         }
         if nao_det {
             // O Java varia o corpo entre repetições (itens em `parallelStream`: qual erro sobe primeiro não é fixo).
-            // Confere só status e cabeçalhos (acima) e que o corpo é um ProblemDetail ou resultado válido.
-            nao_deterministicos += 1;
+            // Aceita o corpo obtido se, sem `timestamp` e normalizado, for igual ao de qualquer repetição do mesmo caso.
+            let base = nome.split("__rep").next().unwrap().to_string();
+            let chave = |t: &str| parse(t).ok().map(|j| normalizar(&sem_timestamp(&j).0).to_string_compact());
+            let o = chave(&obtido);
+            let igual = todas.iter().filter(|q| q.file_name().unwrap().to_string_lossy().split("__rep").next() == Some(base.as_str())).any(|q| {
+                let t = fs::read_to_string(q.join("response.json")).unwrap_or_default();
+                o.is_some() && chave(&t) == o
+            });
+            if igual {
+                nao_deterministicos += 1;
+            } else {
+                erros.push("corpo não bate com nenhuma das repetições do Java (nao_deterministico)".to_string());
+            }
         } else if obtido.as_bytes() != esperado.as_bytes() {
             match (parse(&esperado), parse(&obtido)) {
                 (Ok(e), Ok(o)) => {
@@ -240,7 +251,7 @@ fn corpus_regime_regular_paridade() {
         t += n;
         ok += o;
     }
-    println!("TOTAL: {} de {} casos idênticos ao Java ({} só com a ordem do Bean Validation normalizada; {} não determinísticos no Java com o corpo não comparado)", ok, t, normalizados, nao_deterministicos);
+    println!("TOTAL: {} de {} casos idênticos ao Java ({} só com a ordem do Bean Validation normalizada; {} não determinísticos no Java, iguais a alguma repetição)", ok, t, normalizados, nao_deterministicos);
     for x in &toleradas {
         println!("TOLERADA {}", x);
     }
