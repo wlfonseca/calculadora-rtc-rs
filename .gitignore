@@ -1,5 +1,1 @@
-/bin/
-*.db
-*.sqlite
-.env
-/target/
+target/

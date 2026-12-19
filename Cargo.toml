@@ -1,0 +1,23 @@
+[package]
+name = "calculadora-rtc-rs"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Rust port of the Brazilian tax reform (RTC) calculators"
+publish = false
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "calculadora-rtc"
+path = "src/main.rs"
+
+[dependencies]
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
