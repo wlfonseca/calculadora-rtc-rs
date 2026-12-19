@@ -1,0 +1,6 @@
+{
+  "metodo": "GET",
+  "rota": "/api/calculadora/../versao",
+  "query": "",
+  "url": "/api/calculadora/../versao"
+}

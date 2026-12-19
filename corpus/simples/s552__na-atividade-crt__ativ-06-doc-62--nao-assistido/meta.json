@@ -1,0 +1,16 @@
+{
+  "metodo": "POST",
+  "status": 200,
+  "bytes": 1300,
+  "sha256": "161d3a9dd8839d3325467a16c50d366257479db80c304c44ae25869d6994fbe3",
+  "headers": {
+    "content-type": "application/json",
+    "x-calc-db-version": "V0073",
+    "x-calc-app-version": "1.0.2",
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "na-atividade-crt",
+  "ramo": "resolução do anexo na família CRT (I, II, III) e atividade 90",
+  "lote": 5
+}

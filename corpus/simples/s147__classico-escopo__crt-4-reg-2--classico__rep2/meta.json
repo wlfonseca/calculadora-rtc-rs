@@ -1,0 +1,25 @@
+{
+  "metodo": "POST",
+  "status": 422,
+  "bytes": 878,
+  "sha256": "3ba2400119b3017202db3916e8b8caf83615bb1e77ceb675a1b322537c0d5fe2",
+  "headers": {
+    "content-type": "application/problem+json",
+    "x-calc-db-version": null,
+    "x-calc-app-version": null,
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "classico-escopo",
+  "ramo": "CRT x tpRegimeIBSCBS: VSN-016/017/018/019 e regimes",
+  "lote": 9,
+  "repete_de": "s147__classico-escopo__crt-4-reg-2--classico",
+  "variavel": [
+    "timestamp"
+  ],
+  "repetido": true,
+  "nao_deterministico": false,
+  "variacao_entre_repeticoes": [
+    "timestamp"
+  ]
+}

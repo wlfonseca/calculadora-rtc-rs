@@ -1,0 +1,19 @@
+{
+  "metodo": "POST",
+  "status": 422,
+  "bytes": 560,
+  "sha256": "bfb7981488e916957e571ecc72c285c2f3f3a8bda04fe5280344478e1ca019ce",
+  "headers": {
+    "content-type": "application/problem+json",
+    "x-calc-db-version": null,
+    "x-calc-app-version": null,
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "classico-escopo",
+  "ramo": "CRT x tpRegimeIBSCBS: VSN-016/017/018/019 e regimes",
+  "lote": 2,
+  "variavel": [
+    "timestamp"
+  ]
+}

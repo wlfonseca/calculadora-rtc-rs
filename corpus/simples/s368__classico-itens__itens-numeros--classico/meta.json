@@ -1,0 +1,19 @@
+{
+  "metodo": "POST",
+  "status": 400,
+  "bytes": 469,
+  "sha256": "4593e89a2d8837184f525822bf0f8db145b16acd0a44ec6592a60d4c990cd422",
+  "headers": {
+    "content-type": "application/problem+json",
+    "x-calc-db-version": null,
+    "x-calc-app-version": null,
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "classico-itens",
+  "ramo": "itens com elementos escalares: 400",
+  "lote": 3,
+  "variavel": [
+    "timestamp"
+  ]
+}

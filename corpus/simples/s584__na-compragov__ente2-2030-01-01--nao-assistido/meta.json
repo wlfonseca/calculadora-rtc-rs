@@ -1,0 +1,16 @@
+{
+  "metodo": "POST",
+  "status": 200,
+  "bytes": 1302,
+  "sha256": "228f73c59f2dc3c02793385b378a64941a9699ff78eb251b7e9f2d458d5633d3",
+  "headers": {
+    "content-type": "application/json",
+    "x-calc-db-version": "V0073",
+    "x-calc-app-version": "1.0.2",
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "na-compragov",
+  "ramo": "fator por ano no nao-assistido",
+  "lote": 5
+}

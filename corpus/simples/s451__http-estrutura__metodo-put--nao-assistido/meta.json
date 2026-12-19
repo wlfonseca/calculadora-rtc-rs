@@ -1,0 +1,16 @@
+{
+  "metodo": "PUT",
+  "status": 405,
+  "bytes": 183,
+  "sha256": "84ddc234816d55900fe164c480f93faa31e95eb73ee4ad5616216fcad376ec0e",
+  "headers": {
+    "content-type": "application/problem+json",
+    "x-calc-db-version": null,
+    "x-calc-app-version": null,
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": "POST"
+  },
+  "grupo": "http-estrutura",
+  "ramo": "método PUT na rota de cálculo: 405 e cabeçalho Allow",
+  "lote": 4
+}

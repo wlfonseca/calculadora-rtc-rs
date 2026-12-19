@@ -1,0 +1,6 @@
+{
+  "metodo": "GET",
+  "rota": "/api/calculadora/observabilidade/simples-nacional/erros",
+  "query": "codigo=x",
+  "url": "/api/calculadora/observabilidade/simples-nacional/erros?codigo=x"
+}

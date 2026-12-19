@@ -2,6 +2,7 @@
 
 - `regular/`: POST do regime regular (cálculo) contra o serviço Java. Ver `regular/INDEX.md`.
 - `calculo/`: ampliação com 588 casos de POST de cálculo (`regime-geral`, `observabilidade/regime-geral`, `nfse/base-calculo`) por mutação e construção a partir do doc, com o ramo mirado em cada `meta.json`. Ver `calculo/INDEX.md`.
+- `simples/`: 498 casos do serviço do Simples Nacional (POST clássico e nao-assistido, GET de erros, atividades e versão), com o banco de referência V0073. Ver `simples/README.md` e `simples/INDEX.md`.
 - `dados-abertos/`: GET das 33 rotas de dados abertos e de `/api/calculadora/observabilidade/erros` (413 casos). Ver `dados-abertos/INDEX.md`.
 
 ## Banco de referência

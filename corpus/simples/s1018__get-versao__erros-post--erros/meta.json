@@ -1,0 +1,17 @@
+{
+  "metodo": "POST",
+  "status": 405,
+  "bytes": 176,
+  "sha256": "32deb0ecc74c314e1d0395efbbb52c3f54a212f82bc6d2abc8d1bf9fff6566e5",
+  "headers": {
+    "content-type": "application/problem+json",
+    "x-calc-db-version": null,
+    "x-calc-app-version": null,
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": "GET"
+  },
+  "grupo": "get-versao",
+  "ramo": "POST em /erros: 405",
+  "lote": 8,
+  "query": "codigo=VSN-001"
+}

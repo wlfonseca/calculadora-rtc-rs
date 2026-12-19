@@ -1,0 +1,19 @@
+{
+  "metodo": "POST",
+  "status": 422,
+  "bytes": 830,
+  "sha256": "9dc6a38b960c62f2642269f42bbff262db5cc7a8a1186c4eaa00a441ee2b8e54",
+  "headers": {
+    "content-type": "application/problem+json",
+    "x-calc-db-version": null,
+    "x-calc-app-version": null,
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "classico-compragov",
+  "ramo": "tpEnteGov inválido e data pré-vigência",
+  "lote": 3,
+  "variavel": [
+    "timestamp"
+  ]
+}

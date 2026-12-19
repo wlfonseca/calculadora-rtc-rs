@@ -1,0 +1,16 @@
+{
+  "metodo": "POST",
+  "status": 200,
+  "bytes": 1446,
+  "sha256": "3e4689bf5c7fbaeaa1c109bdd7cb4cfb14083e27a4bf797faa8f56a51f5d97e9",
+  "headers": {
+    "content-type": "application/json",
+    "x-calc-db-version": "V0073",
+    "x-calc-app-version": "1.0.2",
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "na-escolha-par",
+  "ramo": "anexo V com ISS fora do Simples sem par sem",
+  "lote": 6
+}

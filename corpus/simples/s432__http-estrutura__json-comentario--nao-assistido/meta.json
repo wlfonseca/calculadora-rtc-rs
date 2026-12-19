@@ -1,0 +1,19 @@
+{
+  "metodo": "POST",
+  "status": 400,
+  "bytes": 409,
+  "sha256": "05deb8d89f6d5cabcd05c0b154c0f516f2bbb7c2437e791505d3ccfdf74cdc16",
+  "headers": {
+    "content-type": "application/problem+json",
+    "x-calc-db-version": null,
+    "x-calc-app-version": null,
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "http-estrutura",
+  "ramo": "JSON com comentário: 400",
+  "lote": 4,
+  "variavel": [
+    "timestamp"
+  ]
+}

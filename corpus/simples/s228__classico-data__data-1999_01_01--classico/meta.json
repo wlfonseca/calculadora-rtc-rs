@@ -1,0 +1,19 @@
+{
+  "metodo": "POST",
+  "status": 422,
+  "bytes": 546,
+  "sha256": "91b20c887457e84fbdc8aad0aa460603cfba1971c04615712510e1a29b51c30b",
+  "headers": {
+    "content-type": "application/problem+json",
+    "x-calc-db-version": null,
+    "x-calc-app-version": null,
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "classico-data",
+  "ramo": "data do fato gerador: VSN-012 e vigência por data",
+  "lote": 2,
+  "variavel": [
+    "timestamp"
+  ]
+}

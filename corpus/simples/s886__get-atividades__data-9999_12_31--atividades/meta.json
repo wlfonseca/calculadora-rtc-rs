@@ -1,0 +1,17 @@
+{
+  "metodo": "GET",
+  "status": 200,
+  "bytes": 5365,
+  "sha256": "e935ed1af2574dac6f3ff450114e908f77128d2b76436ad3e3f40b6c5e4d5769",
+  "headers": {
+    "content-type": "application/json",
+    "x-calc-db-version": "V0073",
+    "x-calc-app-version": "1.0.2",
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "get-atividades",
+  "ramo": "data: obrigatória, formato e vigência (vazia antes de 2027-01-01)",
+  "lote": 7,
+  "query": "data=9999-12-31"
+}

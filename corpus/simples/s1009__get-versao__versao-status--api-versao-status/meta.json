@@ -1,0 +1,19 @@
+{
+  "metodo": "GET",
+  "status": 200,
+  "bytes": 157,
+  "sha256": "fc56d0d15b2ae07588c3d401c62fca14c520de3bcb756ac17133c39c55b1041a",
+  "headers": {
+    "content-type": "application/json",
+    "x-calc-db-version": "V0073",
+    "x-calc-app-version": "1.0.2",
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "get-versao",
+  "ramo": "versão/status do perfil offline",
+  "lote": 8,
+  "repetido": true,
+  "nao_deterministico": false,
+  "variacao_entre_repeticoes": []
+}

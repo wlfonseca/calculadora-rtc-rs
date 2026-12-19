@@ -1,0 +1,19 @@
+{
+  "metodo": "POST",
+  "status": 422,
+  "bytes": 548,
+  "sha256": "5aceecf99653eb3c995085e837eea385b9692a90ab00484943ca6c3089e67930",
+  "headers": {
+    "content-type": "application/problem+json",
+    "x-calc-db-version": null,
+    "x-calc-app-version": null,
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "classico-tpdoc",
+  "ramo": "tpDoc: suportado, sem tratamento, não suportado, não numérico (VSN-014/015)",
+  "lote": 2,
+  "variavel": [
+    "timestamp"
+  ]
+}

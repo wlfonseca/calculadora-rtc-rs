@@ -1,0 +1,16 @@
+{
+  "metodo": "POST",
+  "status": 200,
+  "bytes": 1234,
+  "sha256": "00813954c162d101039c9a3169ccb5c3244ced2bc4556be9ad221f452e9c3b9d",
+  "headers": {
+    "content-type": "application/json",
+    "x-calc-db-version": "V0073",
+    "x-calc-app-version": "1.0.2",
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "na-nfse-regime",
+  "ramo": "NFS-e com item {}",
+  "lote": 5
+}

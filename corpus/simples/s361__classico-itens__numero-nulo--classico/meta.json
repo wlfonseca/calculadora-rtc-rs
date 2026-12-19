@@ -1,0 +1,16 @@
+{
+  "metodo": "POST",
+  "status": 200,
+  "bytes": 346,
+  "sha256": "53a5a3c7b2407fa07915925ce503f18a6e4eae2777d85885e135c70186d62d8d",
+  "headers": {
+    "content-type": "application/json",
+    "x-calc-db-version": "V0073",
+    "x-calc-app-version": "1.0.2",
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "classico-itens",
+  "ramo": "numero (Integer): coerção e tipos",
+  "lote": 3
+}

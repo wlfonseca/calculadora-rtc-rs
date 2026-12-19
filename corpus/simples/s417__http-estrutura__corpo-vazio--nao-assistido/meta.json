@@ -1,0 +1,19 @@
+{
+  "metodo": "POST",
+  "status": 400,
+  "bytes": 608,
+  "sha256": "34102967484c6ae1a62b14ff33b37d45e6a26bf8be11809530e4aa3689c68dc7",
+  "headers": {
+    "content-type": "application/problem+json",
+    "x-calc-db-version": null,
+    "x-calc-app-version": null,
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "http-estrutura",
+  "ramo": "POST sem corpo: 400 mensagem incompreensível",
+  "lote": 4,
+  "variavel": [
+    "timestamp"
+  ]
+}

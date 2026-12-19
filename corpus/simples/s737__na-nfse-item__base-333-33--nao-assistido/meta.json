@@ -1,0 +1,19 @@
+{
+  "metodo": "POST",
+  "status": 200,
+  "bytes": 1275,
+  "sha256": "b8897303ce0ddf0a8b4bcf1951adfb54612b9109de3f1cc890f68e172321c3f5",
+  "headers": {
+    "content-type": "application/json",
+    "x-calc-db-version": "V0073",
+    "x-calc-app-version": "1.0.2",
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "na-nfse-item",
+  "ramo": "baseCalculo na NFS-e (alíquota arredondada a 2 casas)",
+  "lote": 6,
+  "repetido": true,
+  "nao_deterministico": false,
+  "variacao_entre_repeticoes": []
+}

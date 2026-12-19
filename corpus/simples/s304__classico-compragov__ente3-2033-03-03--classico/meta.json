@@ -1,0 +1,16 @@
+{
+  "metodo": "POST",
+  "status": 200,
+  "bytes": 1015,
+  "sha256": "52e451cce89a8a87fb819b9107a6008e063e4fa14e2f5f8187bf8f5d477773cf",
+  "headers": {
+    "content-type": "application/json",
+    "x-calc-db-version": "V0073",
+    "x-calc-app-version": "1.0.2",
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "classico-compragov",
+  "ramo": "DF usa fator de transição",
+  "lote": 3
+}

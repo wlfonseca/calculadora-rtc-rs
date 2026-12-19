@@ -1,0 +1,16 @@
+{
+  "metodo": "POST",
+  "status": 200,
+  "bytes": 1132,
+  "sha256": "7f3ba0b479efe19743eba2fec198006961182c77ebaea55441e50f889ef41e27",
+  "headers": {
+    "content-type": "application/json",
+    "x-calc-db-version": "V0073",
+    "x-calc-app-version": "1.0.2",
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "na-tprbsn",
+  "ramo": "tpRBSN 2 no nao-assistido (crt2)",
+  "lote": 5
+}

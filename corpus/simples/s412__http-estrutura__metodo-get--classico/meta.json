@@ -1,0 +1,16 @@
+{
+  "metodo": "GET",
+  "status": 405,
+  "bytes": 169,
+  "sha256": "4301cde01b831208015f2c83e7d172b0a3b2be00796843993846c89c6465994e",
+  "headers": {
+    "content-type": "application/problem+json",
+    "x-calc-db-version": null,
+    "x-calc-app-version": null,
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": "POST"
+  },
+  "grupo": "http-estrutura",
+  "ramo": "método GET na rota de cálculo: 405 e cabeçalho Allow",
+  "lote": 4
+}

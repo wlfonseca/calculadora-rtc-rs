@@ -1,0 +1,17 @@
+{
+  "metodo": "DELETE",
+  "status": 405,
+  "bytes": 167,
+  "sha256": "f811731b95b7ef88da86dc8d0c3534a648b0c045118aa993ffdf87d23d01317c",
+  "headers": {
+    "content-type": "application/problem+json",
+    "x-calc-db-version": null,
+    "x-calc-app-version": null,
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": "GET"
+  },
+  "grupo": "get-versao",
+  "ramo": "DELETE em /atividades: 405",
+  "lote": 8,
+  "query": "data=2027-03-15"
+}

@@ -1,0 +1,16 @@
+{
+  "metodo": "POST",
+  "status": 200,
+  "bytes": 657,
+  "sha256": "d6dea7b83de7f04b17492e98c34f55f5bdb0b598b0edf1a44643a3876a186dd4",
+  "headers": {
+    "content-type": "application/json",
+    "x-calc-db-version": "V0073",
+    "x-calc-app-version": "1.0.2",
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "na-itens-crt",
+  "ramo": "NCM e NBS juntos: VSN-041",
+  "lote": 7
+}

@@ -1,0 +1,19 @@
+{
+  "metodo": "POST",
+  "status": 422,
+  "bytes": 560,
+  "sha256": "d1c312121b3b43ed750fbd8900c816e270e873427f91e39e5dd68e81938a59c4",
+  "headers": {
+    "content-type": "application/problem+json",
+    "x-calc-db-version": null,
+    "x-calc-app-version": null,
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "na-nfse-regime",
+  "ramo": "NFS-e antes de 2027",
+  "lote": 5,
+  "variavel": [
+    "timestamp"
+  ]
+}

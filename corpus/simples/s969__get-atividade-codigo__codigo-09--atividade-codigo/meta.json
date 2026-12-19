@@ -1,0 +1,20 @@
+{
+  "metodo": "GET",
+  "status": 200,
+  "bytes": 302,
+  "sha256": "5d723c64fdfa16666027f4abebe990801dabedefcbb87fa12632238a42ae6dba",
+  "headers": {
+    "content-type": "application/json",
+    "x-calc-db-version": "V0073",
+    "x-calc-app-version": "1.0.2",
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "get-atividade-codigo",
+  "ramo": "atividade por código (15 linhas do catálogo)",
+  "lote": 8,
+  "query": "data=2027-03-15",
+  "repetido": true,
+  "nao_deterministico": false,
+  "variacao_entre_repeticoes": []
+}

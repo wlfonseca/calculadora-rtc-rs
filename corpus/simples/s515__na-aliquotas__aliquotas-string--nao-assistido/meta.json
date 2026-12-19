@@ -1,0 +1,19 @@
+{
+  "metodo": "POST",
+  "status": 400,
+  "bytes": 492,
+  "sha256": "296ee5369cd2bd891c63cab992eefc552a6244408db85e147330f51844f17596",
+  "headers": {
+    "content-type": "application/problem+json",
+    "x-calc-db-version": null,
+    "x-calc-app-version": null,
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "na-aliquotas",
+  "ramo": "aliquotasEfetivas como string: 400",
+  "lote": 4,
+  "variavel": [
+    "timestamp"
+  ]
+}

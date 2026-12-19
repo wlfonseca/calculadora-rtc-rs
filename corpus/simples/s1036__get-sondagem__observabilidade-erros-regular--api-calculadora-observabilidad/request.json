@@ -1,0 +1,6 @@
+{
+  "metodo": "GET",
+  "rota": "/api/calculadora/observabilidade/erros",
+  "query": "",
+  "url": "/api/calculadora/observabilidade/erros"
+}

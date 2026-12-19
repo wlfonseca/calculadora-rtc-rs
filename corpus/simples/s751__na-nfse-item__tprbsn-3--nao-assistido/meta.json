@@ -1,0 +1,16 @@
+{
+  "metodo": "POST",
+  "status": 200,
+  "bytes": 1313,
+  "sha256": "c2dd5cec9ba220fb6274ce5555a3552055dda7363f3a653b7e85e752491854c3",
+  "headers": {
+    "content-type": "application/json",
+    "x-calc-db-version": "V0073",
+    "x-calc-app-version": "1.0.2",
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "na-nfse-item",
+  "ramo": "tpRBSN 3 no vocabulário NFSE (só 1 exige alíquota)",
+  "lote": 6
+}

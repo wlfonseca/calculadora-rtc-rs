@@ -1,0 +1,16 @@
+{
+  "metodo": "POST",
+  "status": 200,
+  "bytes": 1018,
+  "sha256": "1df5edbc8414fdc194e9381610a444c6ff28a301f3907a11274c5621ed75cca9",
+  "headers": {
+    "content-type": "application/json",
+    "x-calc-db-version": "V0073",
+    "x-calc-app-version": "1.0.2",
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "classico-compragov",
+  "ramo": "tpEnteGov: domínio 1..4 (VSN-024) e deslocamento CBS/IBS",
+  "lote": 3
+}

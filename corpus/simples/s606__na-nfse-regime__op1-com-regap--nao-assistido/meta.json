@@ -1,0 +1,19 @@
+{
+  "metodo": "POST",
+  "status": 422,
+  "bytes": 946,
+  "sha256": "84ba15e0e4618810f9bd79069197764e0fec441b014f1579e34473f55bd651f8",
+  "headers": {
+    "content-type": "application/problem+json",
+    "x-calc-db-version": null,
+    "x-calc-app-version": null,
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "na-nfse-regime",
+  "ramo": "opSimpNac/regApIBSCBSSN/regApTribSN: VSN-019/030/031/032",
+  "lote": 5,
+  "variavel": [
+    "timestamp"
+  ]
+}

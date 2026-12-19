@@ -1,0 +1,16 @@
+{
+  "metodo": "POST",
+  "status": 200,
+  "bytes": 1023,
+  "sha256": "5764381dc3bc0c04f2908a5b03a770bb822ac94a8727005dfdc9aaf8dd065751",
+  "headers": {
+    "content-type": "application/json",
+    "x-calc-db-version": "V0073",
+    "x-calc-app-version": "1.0.2",
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "classico-escopo",
+  "ramo": "CRT x tpRegimeIBSCBS: VSN-016/017/018/019 e regimes",
+  "lote": 2
+}

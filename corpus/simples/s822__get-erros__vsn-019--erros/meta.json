@@ -1,0 +1,17 @@
+{
+  "metodo": "GET",
+  "status": 200,
+  "bytes": 276,
+  "sha256": "35c956ee645aaa6c44da01e6ee546951943a594c18c7ab576093a4685053d43f",
+  "headers": {
+    "content-type": "application/json",
+    "x-calc-db-version": null,
+    "x-calc-app-version": null,
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "get-erros",
+  "ramo": "catálogo VSN: código existente",
+  "lote": 7,
+  "query": "codigo=VSN-019"
+}

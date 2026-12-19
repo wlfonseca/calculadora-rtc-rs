@@ -1,0 +1,19 @@
+{
+  "metodo": "POST",
+  "status": 422,
+  "bytes": 528,
+  "sha256": "28cbe44418d7cebc21e9032fa078f043e4f607c4c2a60fd085f9708a6b374db7",
+  "headers": {
+    "content-type": "application/problem+json",
+    "x-calc-db-version": null,
+    "x-calc-app-version": null,
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "na-nfse-regime",
+  "ramo": "NFS-e com 3 itens: VSN-034",
+  "lote": 5,
+  "variavel": [
+    "timestamp"
+  ]
+}

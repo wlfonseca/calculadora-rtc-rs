@@ -1,0 +1,16 @@
+{
+  "metodo": "POST",
+  "status": 200,
+  "bytes": 1172,
+  "sha256": "b30d284f020f6d5d4b615e6699aec24d3be2d1c1e787ad2a210a2edc0e295f79",
+  "headers": {
+    "content-type": "application/json",
+    "x-calc-db-version": "V0073",
+    "x-calc-app-version": "1.0.2",
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "classico-base",
+  "ramo": "baseCalculo: formato 13v2, ausência, tipo JSON, trim",
+  "lote": 1
+}

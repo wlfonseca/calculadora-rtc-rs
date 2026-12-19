@@ -1,0 +1,16 @@
+{
+  "metodo": "POST",
+  "status": 200,
+  "bytes": 1004,
+  "sha256": "7b2c32f77171cfc9b2cec8f02ce4c5024bf9f60b5a4da6329313265a42dbd4f3",
+  "headers": {
+    "content-type": "application/json",
+    "x-calc-db-version": "V0073",
+    "x-calc-app-version": "1.0.2",
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "classico-aliquota",
+  "ramo": "valorImpostoSeletivo: formato 13v2 e valor",
+  "lote": 1
+}

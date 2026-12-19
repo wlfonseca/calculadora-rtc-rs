@@ -1,0 +1,19 @@
+{
+  "metodo": "POST",
+  "status": 422,
+  "bytes": 546,
+  "sha256": "d322db9bbe8e4bba6a5f88a1b2e9107ab5ffebd074399b6cbb3640bd87b4adcc",
+  "headers": {
+    "content-type": "application/problem+json",
+    "x-calc-db-version": null,
+    "x-calc-app-version": null,
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "na-vocabulario",
+  "ramo": "NFS-e com CRT: VSN-033",
+  "lote": 4,
+  "variavel": [
+    "timestamp"
+  ]
+}

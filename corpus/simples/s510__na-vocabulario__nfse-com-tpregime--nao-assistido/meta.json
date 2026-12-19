@@ -1,0 +1,19 @@
+{
+  "metodo": "POST",
+  "status": 422,
+  "bytes": 568,
+  "sha256": "4991abae631f9166f2716eb76cda75e5d14d0d5362f4d80beea024019ca788e6",
+  "headers": {
+    "content-type": "application/problem+json",
+    "x-calc-db-version": null,
+    "x-calc-app-version": null,
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "na-vocabulario",
+  "ramo": "NFS-e com tpRegimeIBSCBS: VSN-033",
+  "lote": 4,
+  "variavel": [
+    "timestamp"
+  ]
+}

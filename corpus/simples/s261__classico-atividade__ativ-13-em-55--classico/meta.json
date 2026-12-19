@@ -1,0 +1,16 @@
+{
+  "metodo": "POST",
+  "status": 200,
+  "bytes": 418,
+  "sha256": "a17e09a272e43b796c06a25dc54eb6d0bff2597124387080ddb0ef9e63eae0ce",
+  "headers": {
+    "content-type": "application/json",
+    "x-calc-db-version": "V0073",
+    "x-calc-app-version": "1.0.2",
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "classico-atividade",
+  "ramo": "atividade inadmissível no documento: CATIVSN_INADMISSIVEL_NO_DOCUMENTO",
+  "lote": 3
+}

@@ -1,0 +1,16 @@
+{
+  "metodo": "POST",
+  "status": 200,
+  "bytes": 741,
+  "sha256": "872b9b93dbbd5ac091b49fa432f0dbc79597ef4a54b608451f8491d0d22f55cb",
+  "headers": {
+    "content-type": "application/json",
+    "x-calc-db-version": "V0073",
+    "x-calc-app-version": "1.0.2",
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "na-escolha-par",
+  "ramo": "tpBM não numérico: VSN-038",
+  "lote": 6
+}

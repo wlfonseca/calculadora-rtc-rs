@@ -1,0 +1,6 @@
+{
+  "metodo": "GET",
+  "rota": "/api/actuator/health",
+  "query": "",
+  "url": "/api/actuator/health"
+}

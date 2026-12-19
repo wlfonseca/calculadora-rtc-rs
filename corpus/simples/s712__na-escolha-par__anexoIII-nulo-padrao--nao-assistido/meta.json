@@ -1,0 +1,16 @@
+{
+  "metodo": "POST",
+  "status": 200,
+  "bytes": 1175,
+  "sha256": "33329650ac44abadd22c81731f05db956c3ffb2c367e1a6971cb8639b413f4e6",
+  "headers": {
+    "content-type": "application/json",
+    "x-calc-db-version": "V0073",
+    "x-calc-app-version": "1.0.2",
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "na-escolha-par",
+  "ramo": "par com/sem redistribuição e alíquotas ausentes (VSN-004/006 com caminho)",
+  "lote": 6
+}

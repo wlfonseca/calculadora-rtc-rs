@@ -1,0 +1,19 @@
+{
+  "metodo": "GET",
+  "status": 400,
+  "bytes": 450,
+  "sha256": "ee8f346272c6734d1056dc612a1ceff3024abf1a65d55af5885571ed9deaefae",
+  "headers": {
+    "content-type": "application/problem+json",
+    "x-calc-db-version": null,
+    "x-calc-app-version": null,
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "get-atividades",
+  "ramo": "data ausente: 400",
+  "lote": 7,
+  "variavel": [
+    "timestamp"
+  ]
+}

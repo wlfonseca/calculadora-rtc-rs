@@ -1,0 +1,20 @@
+{
+  "metodo": "GET",
+  "status": 200,
+  "bytes": 506,
+  "sha256": "9889ed8040dcd6725f4303c09b72220b4857cb5293e7ba96f7f81b487e5f2659",
+  "headers": {
+    "content-type": "application/json",
+    "x-calc-db-version": null,
+    "x-calc-app-version": null,
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "get-erros",
+  "ramo": "catálogo VSN: código existente",
+  "lote": 7,
+  "query": "codigo=VSN-027",
+  "repetido": true,
+  "nao_deterministico": false,
+  "variacao_entre_repeticoes": []
+}

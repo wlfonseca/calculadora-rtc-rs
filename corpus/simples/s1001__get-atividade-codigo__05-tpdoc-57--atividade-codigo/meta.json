@@ -1,0 +1,17 @@
+{
+  "metodo": "GET",
+  "status": 200,
+  "bytes": 460,
+  "sha256": "c8004e49113e06b9fab8da3ecc922b84604679c6adea02587b737eb1ac198880",
+  "headers": {
+    "content-type": "application/json",
+    "x-calc-db-version": "V0073",
+    "x-calc-app-version": "1.0.2",
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "get-atividade-codigo",
+  "ramo": "atividade 05 em tpDoc 57: true",
+  "lote": 8,
+  "query": "data=2027-03-15&tpDoc=57"
+}

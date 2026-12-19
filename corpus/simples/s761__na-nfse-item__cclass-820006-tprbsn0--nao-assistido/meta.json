@@ -1,0 +1,16 @@
+{
+  "metodo": "POST",
+  "status": 200,
+  "bytes": 1253,
+  "sha256": "f71b53be4c79716ee16103e923979f6b39fd9703354a338f201e6d77daf27b63",
+  "headers": {
+    "content-type": "application/json",
+    "x-calc-db-version": "V0073",
+    "x-calc-app-version": "1.0.2",
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "na-nfse-item",
+  "ramo": "cClassTrib na NFS-e: tpRBSN, nomenclatura e não implementado",
+  "lote": 6
+}

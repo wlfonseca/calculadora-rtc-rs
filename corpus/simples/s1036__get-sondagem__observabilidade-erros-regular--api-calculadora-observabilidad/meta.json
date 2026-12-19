@@ -1,0 +1,16 @@
+{
+  "metodo": "GET",
+  "status": 404,
+  "bytes": 172,
+  "sha256": "decd4e61fce4052f7740ff0e42b87419327d9efa223f92009e1fc4f5b45ab54d",
+  "headers": {
+    "content-type": "application/problem+json",
+    "x-calc-db-version": null,
+    "x-calc-app-version": null,
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "get-sondagem",
+  "ramo": "rota inexistente ou fora do escopo do Simples (dados abertos não existem neste serviço)",
+  "lote": 8
+}

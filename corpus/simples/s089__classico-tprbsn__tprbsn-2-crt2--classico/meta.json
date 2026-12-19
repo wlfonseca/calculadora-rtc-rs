@@ -1,0 +1,16 @@
+{
+  "metodo": "POST",
+  "status": 200,
+  "bytes": 716,
+  "sha256": "1c02d8b9a0903da5f7c20136436c8c12dffcf5f19910c17a3f4ff344daa25175",
+  "headers": {
+    "content-type": "application/json",
+    "x-calc-db-version": "V0073",
+    "x-calc-app-version": "1.0.2",
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "classico-tprbsn",
+  "ramo": "tpRBSN 2: fator/pendente/regime crt2 (tabela 8.1, 8.2)",
+  "lote": 1
+}

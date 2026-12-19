@@ -1,0 +1,1 @@
+{"codigo":"VSN-036","titulo":"Tributação do ISSQN (tribISSQN) ausente ou inválida","descricao":"Na NFS-e, a tributação do ISSQN (tribISSQN) é obrigatória quando a atividade tem ISS no Simples e o regime calcula tributos, e deve ser 1 (operação tributável), 2 (imunidade), 3 (exportação de serviço) ou 4 (não incidência)."}

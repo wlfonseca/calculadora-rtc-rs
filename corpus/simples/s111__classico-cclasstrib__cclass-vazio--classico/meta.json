@@ -1,0 +1,16 @@
+{
+  "metodo": "POST",
+  "status": 200,
+  "bytes": 443,
+  "sha256": "758f1870654cfb0b0ea6c86bbf6399e2b235b47fbbb73c6f206a07f8d423fb76",
+  "headers": {
+    "content-type": "application/json",
+    "x-calc-db-version": "V0073",
+    "x-calc-app-version": "1.0.2",
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "classico-cclasstrib",
+  "ramo": "cClassTrib: VSN-020/021/022 e trim",
+  "lote": 1
+}

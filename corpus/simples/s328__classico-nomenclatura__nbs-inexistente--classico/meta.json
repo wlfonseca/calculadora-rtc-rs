@@ -1,0 +1,16 @@
+{
+  "metodo": "POST",
+  "status": 200,
+  "bytes": 365,
+  "sha256": "8bebf7b448e183dfdc6ec070b4fcdfa5ee871260915160ae50402346c5c1f2db",
+  "headers": {
+    "content-type": "application/json",
+    "x-calc-db-version": "V0073",
+    "x-calc-app-version": "1.0.2",
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "classico-nomenclatura",
+  "ramo": "validarEstrutural: VSN-041/049/050/051 e formato",
+  "lote": 3
+}

@@ -1,0 +1,16 @@
+{
+  "metodo": "POST",
+  "status": 200,
+  "bytes": 1321,
+  "sha256": "ce29e2bddb4ca586199498dda4a35c9bce90d135035fdb0685141927d94df85c",
+  "headers": {
+    "content-type": "application/json",
+    "x-calc-db-version": "V0073",
+    "x-calc-app-version": "1.0.2",
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "na-nfse-item",
+  "ramo": "fator de transição por ano na NFS-e",
+  "lote": 7
+}

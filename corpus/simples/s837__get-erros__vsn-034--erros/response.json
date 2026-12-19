@@ -1,0 +1,1 @@
+{"codigo":"VSN-034","titulo":"Número de itens não admitido pelo documento","descricao":"O documento admite um número máximo de itens (parametrizado em banco). A NFS-e tem exatamente 1 item: a DPS tem um só serviço, com um cTribNac e um cClassTrib."}

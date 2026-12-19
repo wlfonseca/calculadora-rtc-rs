@@ -1,0 +1,19 @@
+{
+  "metodo": "POST",
+  "status": 422,
+  "bytes": 1456,
+  "sha256": "773c14bc99226994de4e70d2e65dc32147c498f574866a79275c22a829dc7f16",
+  "headers": {
+    "content-type": "application/problem+json",
+    "x-calc-db-version": null,
+    "x-calc-app-version": null,
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "na-vocabulario",
+  "ramo": "combinação de erros NFS-e (doc 11.6): VSN-033, 031, 032, 034",
+  "lote": 4,
+  "variavel": [
+    "timestamp"
+  ]
+}

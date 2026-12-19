@@ -1,0 +1,19 @@
+{
+  "metodo": "POST",
+  "status": 200,
+  "bytes": 1042,
+  "sha256": "22c9760e159e9c7990790ebdff3a8e3ffb17697447f7063cdf799bf0e1b126ef",
+  "headers": {
+    "content-type": "application/json",
+    "x-calc-db-version": "V0073",
+    "x-calc-app-version": "1.0.2",
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "classico-tprbsn",
+  "ramo": "tpRBSN 4: fator/pendente/regime crt1 (tabela 8.1, 8.2)",
+  "lote": 1,
+  "repetido": true,
+  "nao_deterministico": false,
+  "variacao_entre_repeticoes": []
+}

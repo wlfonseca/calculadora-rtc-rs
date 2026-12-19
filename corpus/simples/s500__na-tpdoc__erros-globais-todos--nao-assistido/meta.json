@@ -1,0 +1,19 @@
+{
+  "metodo": "POST",
+  "status": 422,
+  "bytes": 1803,
+  "sha256": "f73410d249a935d86d7e2cd746f40999a68cb9bdb6cdff6a146559f3e11c75cb",
+  "headers": {
+    "content-type": "application/problem+json",
+    "x-calc-db-version": null,
+    "x-calc-app-version": null,
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "na-tpdoc",
+  "ramo": "id/versão/data/tpEnteGov/itens/tpDoc acumulados",
+  "lote": 4,
+  "variavel": [
+    "timestamp"
+  ]
+}

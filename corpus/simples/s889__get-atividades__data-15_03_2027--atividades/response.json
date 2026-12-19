@@ -1,0 +1,1 @@
+{"type":"http://rtc-simples/errors/tipo-argumento-invalido","title":"Tipo de argumento inválido","status":400,"detail":"Parâmetro inválido [data: 15/03/2027] ","instance":"/api/calculadora/simples-nacional/atividades","timestamp":"2026-12-18T23:18:13.785242784Z","errors":[{"title":"Tipo de argumento inválido","pointer":"#/data","detail":"Parâmetro inválido [data: 15/03/2027]"}]}

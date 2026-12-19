@@ -1,0 +1,16 @@
+{
+  "metodo": "POST",
+  "status": 404,
+  "bytes": 202,
+  "sha256": "bb7f6c0dd0cd8bfd0995a310fa0b3e4ef936e9c722e6190a6f4446146f69db75",
+  "headers": {
+    "content-type": "application/problem+json",
+    "x-calc-db-version": null,
+    "x-calc-app-version": null,
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "http-estrutura",
+  "ramo": "POST em rota inexistente",
+  "lote": 4
+}

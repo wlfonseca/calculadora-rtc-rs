@@ -1,0 +1,20 @@
+{
+  "metodo": "GET",
+  "status": 400,
+  "bytes": 387,
+  "sha256": "0d4bbd4c94bbeb1d53cdc778b2d63df0916909ab3025b5515a7ce9e66cdc9c64",
+  "headers": {
+    "content-type": "application/problem+json",
+    "x-calc-db-version": null,
+    "x-calc-app-version": null,
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "get-atividades",
+  "ramo": "data: obrigatória, formato e vigência (vazia antes de 2027-01-01)",
+  "lote": 7,
+  "query": "data=15/03/2027",
+  "variavel": [
+    "timestamp"
+  ]
+}

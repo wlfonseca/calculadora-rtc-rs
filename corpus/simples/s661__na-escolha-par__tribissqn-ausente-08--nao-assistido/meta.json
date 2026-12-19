@@ -1,0 +1,16 @@
+{
+  "metodo": "POST",
+  "status": 200,
+  "bytes": 1314,
+  "sha256": "c93adb2e317bbc5151924d68abc0ae7bbceaca6162c213d872fe6df1ebff4bf4",
+  "headers": {
+    "content-type": "application/json",
+    "x-calc-db-version": "V0073",
+    "x-calc-app-version": "1.0.2",
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "na-escolha-par",
+  "ramo": "tribISSQN ausente sem issNoSimples (atividade 08)",
+  "lote": 6
+}

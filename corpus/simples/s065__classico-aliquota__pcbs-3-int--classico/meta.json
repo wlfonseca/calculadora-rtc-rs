@@ -1,0 +1,16 @@
+{
+  "metodo": "POST",
+  "status": 200,
+  "bytes": 1019,
+  "sha256": "35afba8e14210269995dcf6bff136324eca544427b0714604258bf55b4e9c93a",
+  "headers": {
+    "content-type": "application/json",
+    "x-calc-db-version": "V0073",
+    "x-calc-app-version": "1.0.2",
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "classico-aliquota",
+  "ramo": "pCBSSN: formato 3.34, negativa, ausente quando exigida (VSN-004/005)",
+  "lote": 1
+}

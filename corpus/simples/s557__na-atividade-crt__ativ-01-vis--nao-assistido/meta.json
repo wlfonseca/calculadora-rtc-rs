@@ -1,0 +1,16 @@
+{
+  "metodo": "POST",
+  "status": 200,
+  "bytes": 1281,
+  "sha256": "9c6fe035a570cbba2e527dfa536855a0e64f34d1dc310e023cca574b91238db4",
+  "headers": {
+    "content-type": "application/json",
+    "x-calc-db-version": "V0073",
+    "x-calc-app-version": "1.0.2",
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "na-atividade-crt",
+  "ramo": "vIS na família CRT entra no totalItem",
+  "lote": 5
+}

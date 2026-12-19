@@ -1,0 +1,16 @@
+{
+  "metodo": "PUT",
+  "status": 405,
+  "bytes": 131,
+  "sha256": "763991cd2e253e8e30c92b316125ca28415e1b353815f8801bb04c161175b7fb",
+  "headers": {
+    "content-type": "application/problem+json",
+    "x-calc-db-version": null,
+    "x-calc-app-version": null,
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": "GET"
+  },
+  "grupo": "get-versao",
+  "ramo": "PUT em /versao: 405",
+  "lote": 8
+}

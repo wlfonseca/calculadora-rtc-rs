@@ -1,0 +1,19 @@
+{
+  "metodo": "POST",
+  "status": 422,
+  "bytes": 558,
+  "sha256": "3c009cca611882c16eb8177c0afeafcca488768c49fe86bc4c5de6c2556f9d73",
+  "headers": {
+    "content-type": "application/problem+json",
+    "x-calc-db-version": null,
+    "x-calc-app-version": null,
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "na-nfse-item",
+  "ramo": "compra governamental na NFS-e (alíquotas 2 casas após transformação)",
+  "lote": 7,
+  "variavel": [
+    "timestamp"
+  ]
+}

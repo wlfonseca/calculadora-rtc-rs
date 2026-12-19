@@ -1,0 +1,6 @@
+{
+  "metodo": "GET",
+  "rota": "/api/versao",
+  "query": "x=1",
+  "url": "/api/versao?x=1"
+}

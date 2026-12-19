@@ -1,0 +1,16 @@
+{
+  "metodo": "POST",
+  "status": 405,
+  "bytes": 132,
+  "sha256": "4fc1ee281ded25b0aec87ae5e244ff85843e95df05fad24f2866b87eb48cdf78",
+  "headers": {
+    "content-type": "application/problem+json",
+    "x-calc-db-version": null,
+    "x-calc-app-version": null,
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": "GET"
+  },
+  "grupo": "get-versao",
+  "ramo": "POST em /versao: 405",
+  "lote": 8
+}

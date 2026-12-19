@@ -1,0 +1,6 @@
+{
+  "metodo": "GET",
+  "rota": "/api/calculadora/observabilidade/simples-nacional/erros",
+  "query": "codigo=VSN-003",
+  "url": "/api/calculadora/observabilidade/simples-nacional/erros?codigo=VSN-003"
+}

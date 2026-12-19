@@ -1,0 +1,20 @@
+{
+  "metodo": "POST",
+  "status": 200,
+  "bytes": 1305,
+  "sha256": "0f034e18d8f0928a6935932b9cb4b126a65705d9244baed75749837beaaceb5f",
+  "headers": {
+    "content-type": "application/json",
+    "x-calc-db-version": "V0073",
+    "x-calc-app-version": "1.0.2",
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "na-escolha-par",
+  "ramo": "PADRAO / ramo base da atividade 07 (anexo III/IV)",
+  "lote": 9,
+  "repete_de": "s636__na-escolha-par__padrao-ativ-07--nao-assistido",
+  "repetido": true,
+  "nao_deterministico": false,
+  "variacao_entre_repeticoes": []
+}

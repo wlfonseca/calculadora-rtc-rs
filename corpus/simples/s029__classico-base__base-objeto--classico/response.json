@@ -1,0 +1,1 @@
+{"type":"http://rtc-simples/errors/mensagem-incompreensivel","title":"Mensagem incompreensível","status":400,"detail":"JSON parse error: Cannot deserialize value of type `java.lang.String` from Object value (token `JsonToken.START_OBJECT`)","instance":"/api/calculadora/observabilidade/simples-nacional","timestamp":"2026-12-18T23:14:36.420773094Z"}

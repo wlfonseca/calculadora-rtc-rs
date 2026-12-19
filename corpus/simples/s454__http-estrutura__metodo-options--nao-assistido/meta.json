@@ -1,0 +1,17 @@
+{
+  "metodo": "OPTIONS",
+  "status": 200,
+  "bytes": 0,
+  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "headers": {
+    "content-type": null,
+    "x-calc-db-version": null,
+    "x-calc-app-version": null,
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": "POST,OPTIONS"
+  },
+  "grupo": "http-estrutura",
+  "ramo": "método OPTIONS na rota de cálculo: 405 e cabeçalho Allow",
+  "lote": 4,
+  "content_type_requisicao": null
+}

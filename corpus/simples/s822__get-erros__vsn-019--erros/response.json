@@ -1,0 +1,1 @@
+{"codigo":"VSN-019","titulo":"Operação fora do escopo do cálculo do Simples Nacional","descricao":"A operação não é calculada por este endpoint: optante pelo regime regular do IBS/CBS (tpRegimeIBSCBS=1), MEI (CRT=4) ou regime normal puro (CRT=3 sem tpRegimeIBSCBS=2)."}

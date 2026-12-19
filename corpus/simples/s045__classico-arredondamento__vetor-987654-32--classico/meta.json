@@ -1,0 +1,16 @@
+{
+  "metodo": "POST",
+  "status": 200,
+  "bytes": 1045,
+  "sha256": "0a8a60f6bd053841a3a412cfa8d08cbe587afb82e0490962fee35aa24bab53eb",
+  "headers": {
+    "content-type": "application/json",
+    "x-calc-db-version": "V0073",
+    "x-calc-app-version": "1.0.2",
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "classico-arredondamento",
+  "ramo": "vetor dourado: todas as casas da alíquota entram na conta",
+  "lote": 1
+}

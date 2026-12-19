@@ -1,0 +1,16 @@
+{
+  "metodo": "POST",
+  "status": 200,
+  "bytes": 1314,
+  "sha256": "011d4016195806787377a7e4391f6a3b76bd05c6e6140f05ff623d08a57b606e",
+  "headers": {
+    "content-type": "application/json",
+    "x-calc-db-version": "V0073",
+    "x-calc-app-version": "1.0.2",
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "na-escolha-par",
+  "ramo": "tpBM: 1=ISENCAO_MUNICIPAL, desconsiderado sem admiteBeneficioMunicipal (E0536), fora de 1..4 VSN-038",
+  "lote": 6
+}

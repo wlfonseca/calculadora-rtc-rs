@@ -1,0 +1,16 @@
+{
+  "metodo": "POST",
+  "status": 200,
+  "bytes": 1002,
+  "sha256": "cafe7e5781504edfdbe04266e59d4ee3dbfa5fd8898bdc0237b8ddf0c393b8ad",
+  "headers": {
+    "content-type": "application/json",
+    "x-calc-db-version": "V0073",
+    "x-calc-app-version": "1.0.2",
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "classico-arredondamento",
+  "ramo": "alíquota de saída arredonda a 4 casas HALF_EVEN",
+  "lote": 1
+}

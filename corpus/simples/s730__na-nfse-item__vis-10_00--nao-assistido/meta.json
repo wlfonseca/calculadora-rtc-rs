@@ -1,0 +1,16 @@
+{
+  "metodo": "POST",
+  "status": 200,
+  "bytes": 782,
+  "sha256": "3ed40b992e20cd72ddac45e352b46ec623661936bc613a27c2ad540c3612f9cb",
+  "headers": {
+    "content-type": "application/json",
+    "x-calc-db-version": "V0073",
+    "x-calc-app-version": "1.0.2",
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+    "allow": null
+  },
+  "grupo": "na-nfse-item",
+  "ramo": "IS não admitido na NFS-e: zero ou ausente; VSN-035/003",
+  "lote": 6
+}
