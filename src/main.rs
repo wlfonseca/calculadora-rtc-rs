@@ -9,7 +9,8 @@
 //! * `RTC_BIND` / `--bind <ip>`: endereço (padrão `0.0.0.0`);
 //! * `RTC_IMMUTABLE=1` / `--immutable`: abre o banco com `immutable=1` (arquivo em mídia só de leitura);
 //! * `RTC_WORKERS` / `--workers <n>`: threads de atendimento (padrão 4, uma conexão de banco por thread);
-//! * `--version`: imprime a versão e sai.
+//! * `--version`: imprime a versão e sai;
+//! * `--health <porta> <caminho>`: GET em 127.0.0.1 e sai com 0 se a resposta for 200 (healthcheck de imagem sem shell).
 
 use calculadora_rtc_rs::dados::{self, Dados, Db};
 use calculadora_rtc_rs::http::{Config, Server};
@@ -34,6 +35,11 @@ fn main() {
     if args.iter().any(|a| a == "--version") {
         println!("calculadora-rtc {}", calculadora_rtc_rs::VERSION);
         return;
+    }
+    if let Some(i) = args.iter().position(|a| a == "--health") {
+        let porta = args.get(i + 1).map(String::as_str).unwrap_or("8080");
+        let rota = args.get(i + 2).map(String::as_str).unwrap_or("/");
+        std::process::exit(if saude(porta, rota) { 0 } else { 1 });
     }
     let caminho = match valor(&args, "--db", "RTC_DB") {
         Some(c) => c,
@@ -76,4 +82,30 @@ fn main() {
     };
     eprintln!("calculadora-rtc {} ({}) em {}", calculadora_rtc_rs::VERSION, modo, addr);
     server.run(&AtomicBool::new(false));
+}
+
+/// Healthcheck sem shell nem curl: pede `rota` ao próprio servidor e confere o `200`.
+fn saude(porta: &str, rota: &str) -> bool {
+    use std::io::{Read, Write};
+    use std::time::Duration;
+    let mut addr = String::from("127.0.0.1:");
+    addr.push_str(porta);
+    let alvo = match addr.parse() {
+        Ok(a) => a,
+        Err(_) => return false,
+    };
+    let t = Duration::from_secs(3);
+    let mut s = match std::net::TcpStream::connect_timeout(&alvo, t) {
+        Ok(s) => s,
+        Err(_) => return false,
+    };
+    let _ = s.set_read_timeout(Some(t));
+    let mut req = String::from("GET ");
+    req.push_str(rota);
+    req.push_str(" HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n");
+    if s.write_all(req.as_bytes()).is_err() {
+        return false;
+    }
+    let mut buf = [0u8; 16];
+    s.read_exact(&mut buf).is_ok() && buf.starts_with(b"HTTP/1.1 200")
 }
