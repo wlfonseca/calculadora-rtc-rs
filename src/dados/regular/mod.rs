@@ -2,10 +2,10 @@
 //! Especificação: `docs/regras-regime-regular.md`. O Java é o padrão: divergência numérica ou de texto é defeito do port.
 
 mod calculo;
-mod cod;
-mod entrada;
+pub(in crate::dados) mod cod;
+pub(in crate::dados) mod entrada;
 mod expr;
-mod leitura;
+pub(in crate::dados) mod leitura;
 mod nfse;
 mod obs;
 mod repo;
@@ -205,6 +205,23 @@ fn regime_geral(d: &Dados, r: &Request) -> R<Response> {
     let json = Json::obj().opt("oper", oper).put("objetos", Json::Arr(objetos)).put("total", saida::total_json(&refs)).build();
     let a = aviso(&res.data, op.itens.as_deref().unwrap_or(&[]));
     ok_calculo(d, json, a)
+}
+
+/// Validação de nomenclatura por tipo de documento (`ValidacaoNomenclaturaService.validar`, modo PERMISSIVO), usada
+/// também pelo Simples (o serviço Java é o mesmo nos dois módulos). Devolve o código REG do erro e a mensagem.
+pub(in crate::dados) fn nomenclatura_dfe(
+    d: &Dados,
+    data: &str,
+    sigla: &str,
+    id_class: i64,
+    cod_class: &str,
+    ncm: &Option<String>,
+    nbs: &Option<String>,
+) -> Result<(), (&'static str, String)> {
+    let tipo = repo::TipoDfe { id: 0, tipo: 0, nome: sigla.to_string() };
+    let cl = repo::Clas { id: id_class, codigo: cod_class.to_string(), cst: String::new() };
+    let c = calculo::Ctx { d, data, municipio: 0, uf: "", tipo: None, tp_ente: None, tp_doc: None };
+    calculo::validar_nomenclatura_dfe(&c, &tipo, &cl, ncm, nbs).map_err(|e| (e.cod.codigo, e.detail.unwrap_or_default()))
 }
 
 /// Só para o teste de cobertura das expressões do banco.

@@ -14,6 +14,7 @@ mod param;
 mod real;
 mod saida;
 mod regular;
+mod simples;
 
 pub use db::Db;
 pub use regular::expressao_reconhecida;
@@ -37,6 +38,18 @@ impl Dados {
     pub fn novo(db: Db) -> Dados {
         Dados { db, versao_app: "1.6.1".to_string(), ambiente: "offline".to_string() }
     }
+}
+
+impl Dados {
+    /// Estado do serviço do Simples (`info.app.version` 1.0.2).
+    pub fn simples(db: Db) -> Dados {
+        Dados { db, versao_app: "1.0.2".to_string(), ambiente: "offline".to_string() }
+    }
+}
+
+/// Rotas do modo Simples (`RTC_MODO=simples`).
+pub fn router_simples() -> Router<Dados> {
+    simples::router()
 }
 
 const DA: &str = "/api/calculadora/dados-abertos";
