@@ -13,8 +13,10 @@ mod nomenc;
 mod param;
 mod real;
 mod saida;
+mod regular;
 
 pub use db::Db;
+pub use regular::expressao_reconhecida;
 
 use crate::http::{Method, Request, Response, Router};
 use saida::Saida;
@@ -146,5 +148,6 @@ pub fn router() -> Router<Dados> {
     }
     r = r.route(g, &caminho("/versao"), h_versao);
     r = r.route(g, "/api/calculadora/observabilidade/erros", h_erros);
+    r = regular::rotas(r);
     r.on_not_found(nao_encontrada).on_method_not_allowed(metodo_errado)
 }
