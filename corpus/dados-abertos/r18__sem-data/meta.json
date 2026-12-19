@@ -1,0 +1,58 @@
+{
+  "status": 400,
+  "bytes": 158,
+  "sha256": "d0ee1ab342fcb80bb8f72bf5423e2bf5a865824220f79f17a70751fe43457d0c",
+  "headers": {
+    "content-type": "application/problem+json",
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+  },
+  "headers_todos": [
+    [
+      "cache-control",
+      "no-cache, no-store, max-age=0, must-revalidate"
+    ],
+    [
+      "connection",
+      "close"
+    ],
+    [
+      "content-type",
+      "application/problem+json"
+    ],
+    [
+      "date",
+      "Fri, 18 Dec 2026 19:26:56 GMT"
+    ],
+    [
+      "expires",
+      "0"
+    ],
+    [
+      "pragma",
+      "no-cache"
+    ],
+    [
+      "transfer-encoding",
+      "chunked"
+    ],
+    [
+      "vary",
+      "Origin, Access-Control-Request-Method, Access-Control-Request-Headers"
+    ],
+    [
+      "x-content-type-options",
+      "nosniff"
+    ],
+    [
+      "x-frame-options",
+      "SAMEORIGIN"
+    ],
+    [
+      "x-xss-protection",
+      "0"
+    ]
+  ],
+  "deterministico": true,
+  "motivo_nao_deterministico": [],
+  "nota": "cabeçalho `date` varia sempre; ignorar na comparação. Corpo gravado já descomprimido (o serviço responde gzip)."
+}

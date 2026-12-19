@@ -1,0 +1,8 @@
+{
+  "method": "GET",
+  "path": "/api/calculadora/dados-abertos/aliquota-uniao",
+  "query": {
+    "data": ""
+  },
+  "url": "/api/calculadora/dados-abertos/aliquota-uniao?data="
+}

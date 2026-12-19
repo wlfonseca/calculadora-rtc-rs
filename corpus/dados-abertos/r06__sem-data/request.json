@@ -1,0 +1,6 @@
+{
+  "method": "GET",
+  "path": "/api/calculadora/dados-abertos/classificacoes-tributarias/1",
+  "query": {},
+  "url": "/api/calculadora/dados-abertos/classificacoes-tributarias/1"
+}

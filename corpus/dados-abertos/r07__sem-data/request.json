@@ -1,0 +1,6 @@
+{
+  "method": "GET",
+  "path": "/api/calculadora/dados-abertos/classificacoes-tributarias/imposto-seletivo/000",
+  "query": {},
+  "url": "/api/calculadora/dados-abertos/classificacoes-tributarias/imposto-seletivo/000"
+}

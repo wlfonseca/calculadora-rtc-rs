@@ -1,0 +1,8 @@
+{
+  "method": "GET",
+  "path": "/api/calculadora/dados-abertos/aliquota-uniao",
+  "query": {
+    "data": "2026-99-99"
+  },
+  "url": "/api/calculadora/dados-abertos/aliquota-uniao?data=2026-99-99"
+}

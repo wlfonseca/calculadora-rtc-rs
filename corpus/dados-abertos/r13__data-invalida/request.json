@@ -1,0 +1,8 @@
+{
+  "method": "GET",
+  "path": "/api/calculadora/dados-abertos/classificacoes-tributarias/imposto-seletivo",
+  "query": {
+    "data": "2026-99-99"
+  },
+  "url": "/api/calculadora/dados-abertos/classificacoes-tributarias/imposto-seletivo?data=2026-99-99"
+}

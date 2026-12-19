@@ -1,0 +1,9 @@
+{
+  "method": "GET",
+  "path": "/api/calculadora/dados-abertos/nbs",
+  "query": {
+    "nbs": "999999999",
+    "data": "2026-12-18"
+  },
+  "url": "/api/calculadora/dados-abertos/nbs?nbs=999999999&data=2026-12-18"
+}

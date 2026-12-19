@@ -1,0 +1,1 @@
+{"type":"http://rtc-regular/errors/tipo-argumento-invalido","title":"Tipo de argumento inválido","status":400,"detail":"Parâmetro inválido [data: 2026-99-99] ","instance":"/api/calculadora/dados-abertos/situacoes-tributarias/cbs-ibs","timestamp":"2026-12-18T19:26:14.582065470Z"}

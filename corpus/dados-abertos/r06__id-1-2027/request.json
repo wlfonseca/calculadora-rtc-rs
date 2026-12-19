@@ -1,0 +1,8 @@
+{
+  "method": "GET",
+  "path": "/api/calculadora/dados-abertos/classificacoes-tributarias/1",
+  "query": {
+    "data": "2027-01-01"
+  },
+  "url": "/api/calculadora/dados-abertos/classificacoes-tributarias/1?data=2027-01-01"
+}

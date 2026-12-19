@@ -1,0 +1,6 @@
+{
+  "method": "GET",
+  "path": "/api/calculadora/dados-abertos/ufs",
+  "query": {},
+  "url": "/api/calculadora/dados-abertos/ufs"
+}

@@ -1,0 +1,8 @@
+{
+  "method": "GET",
+  "path": "/api/calculadora/dados-abertos/ncm/vigentes",
+  "query": {
+    "data": ""
+  },
+  "url": "/api/calculadora/dados-abertos/ncm/vigentes?data="
+}

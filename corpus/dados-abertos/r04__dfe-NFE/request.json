@@ -1,0 +1,9 @@
+{
+  "method": "GET",
+  "path": "/api/calculadora/dados-abertos/situacoes-tributarias/is",
+  "query": {
+    "siglaDfe": "NFE",
+    "data": "2027-01-01"
+  },
+  "url": "/api/calculadora/dados-abertos/situacoes-tributarias/is?siglaDfe=NFE&data=2027-01-01"
+}

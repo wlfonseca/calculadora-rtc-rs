@@ -1,0 +1,8 @@
+{
+  "method": "GET",
+  "path": "/api/calculadora/dados-abertos/classificacoes-tributarias/cbs-ibs/por-atores",
+  "query": {
+    "data": "01/01/2027"
+  },
+  "url": "/api/calculadora/dados-abertos/classificacoes-tributarias/cbs-ibs/por-atores?data=01%2F01%2F2027"
+}
