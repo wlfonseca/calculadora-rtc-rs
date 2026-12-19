@@ -1,0 +1,13 @@
+{
+  "status": 200,
+  "headers": {
+    "content-type": "application/json",
+    "x-calc-db-version": "V0059",
+    "x-calc-app-version": "1.6.1",
+    "x-warning-dados-simulados": null,
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+  },
+  "grupo": "classificacao",
+  "ramo": "varredura CST/cClassTrib em 2026: tratamento 20, tipo de alíquota Padrão, CST 510",
+  "lote": 3
+}

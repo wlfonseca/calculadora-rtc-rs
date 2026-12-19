@@ -1,0 +1,1 @@
+{"type":"http://rtc-regular/errors/erro-de-sistema-nao-previsto","title":"Campos inválidos.","status":400,"detail":"Um ou mais campos são inválidos - [versao: must not be null] ","instance":"/api/calculadora/regime-geral","timestamp":"2026-12-18T22:26:59.574104366Z"}

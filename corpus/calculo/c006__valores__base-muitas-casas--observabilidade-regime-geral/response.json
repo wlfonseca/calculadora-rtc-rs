@@ -1,0 +1,1 @@
+{"objetos":[{"nObj":1,"estadoItem":"INCONSISTENCIA_ENTRADA","erros":[{"type":"http://rtc-regular/api/calculadora/observabilidade/erros?codigo=VAL-010","title":"Quantidade de dígitos inválida","code":"VAL-010","pointer":"#/itens/0/baseCalculo","detail":"Campo 'baseCalculo' numeric value out of bounds (<13 digits>.<2 digits> expected), recebido: '0.123456789012345'"}]}]}

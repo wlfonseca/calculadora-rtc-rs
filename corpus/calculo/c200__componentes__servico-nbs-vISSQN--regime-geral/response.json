@@ -1,0 +1,1 @@
+{"type":"http://rtc-regular/errors/classificacao-tributaria-nao-vinculada-tipo-documento","title":"Classificação tributária não vinculada ao tipo de documento","status":422,"detail":"Classificação Tributária de código 200044 não vinculada ao tipo de documento fiscal (tpDoc) 55 (CBS e IBS)","instance":"/api/calculadora/regime-geral","timestamp":"2026-12-18T22:25:52.669223945Z"}

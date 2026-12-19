@@ -1,0 +1,17 @@
+{
+  "status": 200,
+  "headers": {
+    "content-type": "application/json",
+    "x-calc-db-version": "V0059",
+    "x-calc-app-version": "1.6.1",
+    "x-warning-dados-simulados": null,
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+  },
+  "grupo": "itens",
+  "ramo": "totais e ordenação de muitos itens (parallelStream + sorted)",
+  "lote": 5,
+  "repete_de": "c360__itens__5-itens-iguais--regime-geral",
+  "repetido": true,
+  "nao_deterministico": false,
+  "variacao_entre_repeticoes": []
+}

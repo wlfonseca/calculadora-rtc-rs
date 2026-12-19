@@ -1,0 +1,22 @@
+{
+  "status": 400,
+  "headers": {
+    "content-type": "application/problem+json",
+    "x-calc-db-version": null,
+    "x-calc-app-version": null,
+    "x-warning-dados-simulados": null,
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+  },
+  "grupo": "validacao",
+  "ramo": "violações aninhadas (IS e aliquotasNominais)",
+  "lote": 6,
+  "variavel": [
+    "timestamp"
+  ],
+  "repetido": true,
+  "nao_deterministico": true,
+  "variacao_entre_repeticoes": [
+    "timestamp",
+    "ordem das violações em detail (mesmo conjunto)"
+  ]
+}

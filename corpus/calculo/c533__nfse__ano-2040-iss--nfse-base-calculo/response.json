@@ -1,0 +1,1 @@
+{"type":"http://rtc-regular/errors/campo-invalido","title":"Campo inválido","status":400,"detail":"Os seguintes campos não podem ser informados a partir de 2033: ISS","instance":"/api/calculadora/nfse/base-calculo","timestamp":"2026-12-18T22:27:32.126284348Z"}

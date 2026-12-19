@@ -1,0 +1,1 @@
+{"objetos":[{"nObj":1,"estadoItem":"INCONSISTENCIA_ENTRADA","erros":[{"type":"http://rtc-regular/api/calculadora/observabilidade/erros?codigo=REG-010","title":"Incompatibilidade com suspensão","code":"REG-010","pointer":"#/itens/0/tributacaoRegular/cClassTrib","detail":"Classificação tributária (cClassTrib) 550001 e situação tributária (CST) 550 incompatíveis com suspensão"}]}]}

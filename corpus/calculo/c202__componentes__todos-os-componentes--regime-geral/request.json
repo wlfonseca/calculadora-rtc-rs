@@ -1,0 +1,35 @@
+{
+  "id": "6194602ea71cbf9431c236de4409d920",
+  "versao": "0.0.1",
+  "dhFatoGerador": "2026-03-01T10:00:00-03:00",
+  "municipio": 4314902,
+  "uf": "RS",
+  "tpDoc": 55,
+  "itens": [
+    {
+      "numero": 1,
+      "ncm": "24021000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "quantidade": 1,
+      "unidade": "UN",
+      "gComponentesBC": {
+        "vProd": 10,
+        "vFrete": 20,
+        "vSeg": 30,
+        "vOutro": 40,
+        "vII": 50,
+        "vIS": 60,
+        "vDesc": 70,
+        "vPIS": 80,
+        "vCOFINS": 90,
+        "vICMS": 100,
+        "vICMSUFDest": 110,
+        "vFCP": 120,
+        "vFCPUFDest": 130,
+        "vICMSMono": 140,
+        "vISSQN": 150
+      }
+    }
+  ]
+}

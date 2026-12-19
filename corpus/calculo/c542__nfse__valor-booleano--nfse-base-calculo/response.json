@@ -1,0 +1,1 @@
+{"type":"http://rtc-regular/errors/erro-de-sistema-nao-previsto","title":"Erro de sistema não previsto","status":400,"detail":"JSON parse error: Cannot deserialize value of type `java.math.BigDecimal` from Boolean value (token `JsonToken.VALUE_FALSE`)","instance":"/api/calculadora/nfse/base-calculo","timestamp":"2026-12-18T22:27:33.520856740Z"}

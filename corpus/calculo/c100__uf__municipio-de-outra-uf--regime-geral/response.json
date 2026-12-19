@@ -1,0 +1,1 @@
+{"type":"http://rtc-regular/errors/municipio-nao-pertencente-uf","title":"Município não pertencente à UF","status":422,"detail":"Município de código 4314902 não pertence à UF de sigla SP","instance":"/api/calculadora/regime-geral","timestamp":"2026-12-18T22:25:22.465188562Z"}

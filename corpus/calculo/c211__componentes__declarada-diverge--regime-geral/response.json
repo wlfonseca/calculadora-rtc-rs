@@ -1,0 +1,1 @@
+{"type":"http://rtc-regular/errors/base-calculo-inconsistente","title":"Base de cálculo inconsistente","status":422,"detail":"A base de cálculo declarada (1000) diverge da base calculada a partir dos componentes informados (1050.00000000)","instance":"/api/calculadora/regime-geral","timestamp":"2026-12-18T22:25:54.253198030Z"}

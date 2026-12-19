@@ -1,0 +1,19 @@
+{
+  "status": 200,
+  "headers": {
+    "content-type": "application/json",
+    "x-calc-db-version": "V0059",
+    "x-calc-app-version": "1.6.1",
+    "x-warning-dados-simulados": null,
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+  },
+  "grupo": "validacao",
+  "ramo": "violações aninhadas (IS e aliquotasNominais)",
+  "lote": 6,
+  "repete_de": "c459__validacao__multiplas-violacoes-aninhadas--observabilidade-regime-geral",
+  "repetido": true,
+  "nao_deterministico": true,
+  "variacao_entre_repeticoes": [
+    "ordem das violações em detail (mesmo conjunto)"
+  ]
+}

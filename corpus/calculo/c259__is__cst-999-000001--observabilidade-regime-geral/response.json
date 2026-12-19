@@ -1,0 +1,1 @@
+{"objetos":[{"nObj":1,"estadoItem":"INCONSISTENCIA_ENTRADA","erros":[{"type":"http://rtc-regular/api/calculadora/observabilidade/erros?codigo=REG-004","title":"Situação tributária não encontrada","code":"REG-004","pointer":"#/itens/0/cst","detail":"Situação tributária (CST) não encontrada para código 999 e data 2027-03-01 (Imposto Seletivo)"}]}]}

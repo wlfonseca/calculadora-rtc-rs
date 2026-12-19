@@ -1,0 +1,1 @@
+{"type":"http://rtc-regular/errors/base-calculo-nao-informada","title":"Base de cálculo não informada","status":422,"detail":"A base de cálculo de CBS e IBS deve ser informada quando o grupo do Imposto Seletivo não é informado","instance":"/api/calculadora/regime-geral","timestamp":"2026-12-18T22:24:32.072328290Z"}

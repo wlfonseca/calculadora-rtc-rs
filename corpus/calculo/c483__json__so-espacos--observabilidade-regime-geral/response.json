@@ -1,0 +1,1 @@
+{"type":"http://rtc-regular/errors/erro-de-sistema-nao-previsto","title":"Erro de sistema não previsto","status":400,"detail":"JSON parse error: No content to map due to end-of-input","instance":"/api/calculadora/observabilidade/regime-geral","timestamp":"2026-12-18T22:27:24.850338058Z"}

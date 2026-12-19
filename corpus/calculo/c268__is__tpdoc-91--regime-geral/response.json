@@ -1,0 +1,1 @@
+{"type":"http://rtc-regular/errors/nomenclatura-incompativel-tipo-documento","title":"Nomenclatura incompatível com o tipo de documento","status":422,"detail":"NCM não permitida para a Classificação Tributária de código 000001 no tipo de documento NFSe","instance":"/api/calculadora/regime-geral","timestamp":"2026-12-18T22:26:22.672027800Z"}

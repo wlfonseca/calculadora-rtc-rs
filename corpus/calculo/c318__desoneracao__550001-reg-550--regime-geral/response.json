@@ -1,0 +1,1 @@
+{"type":"http://rtc-regular/errors/incompatibilidade-suspensao","title":"Incompatibilidade com suspensão","status":422,"detail":"Classificação tributária (cClassTrib) 550001 e situação tributária (CST) 550 incompatíveis com suspensão","instance":"/api/calculadora/regime-geral","timestamp":"2026-12-18T22:26:30.056617709Z"}

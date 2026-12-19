@@ -1,0 +1,1 @@
+{"type":"http://rtc-regular/errors/erro-de-sistema-nao-previsto","title":"Campos inválidos.","status":400,"detail":"Um ou mais campos são inválidos - [itens[0].cClassTrib: size must be between 6 and 6] [itens[0].cClassTrib: Informar somente dígitos] ","instance":"/api/calculadora/regime-geral","timestamp":"2026-12-18T22:27:20.617397882Z"}

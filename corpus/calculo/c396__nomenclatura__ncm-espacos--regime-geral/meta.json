@@ -1,0 +1,16 @@
+{
+  "status": 404,
+  "headers": {
+    "content-type": "application/problem+json",
+    "x-calc-db-version": null,
+    "x-calc-app-version": null,
+    "x-warning-dados-simulados": null,
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+  },
+  "grupo": "nomenclatura",
+  "ramo": "REG-001/002/003, nomenclatura NCM/NBS e aplicabilidade",
+  "lote": 5,
+  "variavel": [
+    "timestamp"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "status": 200,
+  "headers": {
+    "content-type": "application/json",
+    "x-calc-db-version": "V0059",
+    "x-calc-app-version": "1.6.1",
+    "x-warning-dados-simulados": "6",
+    "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+  },
+  "grupo": "datas",
+  "ramo": "data do fato gerador: vigência de classificação/alíquotas e REG-036/037 (ano 2027)",
+  "lote": 1
+}
