@@ -29,3 +29,9 @@ Em início. Ordem prevista: leitura das tabelas (SQLite gerado pelo flyway do or
 ## Licença
 
 MIT. O código original é da Receita Federal do Brasil; este port mantém o aviso de copyright dela.
+
+## Varredura de segredos
+
+O commit, o push e o build local passam pelo [gitleaks](https://github.com/gitleaks/gitleaks) (`scripts/gitleaks.sh`). Em clone novo, ligue os hooks com `git config core.hooksPath .githooks`.
+
+O build roda `scripts/seguranca.sh`: além do gitleaks, que barra, o OSV-Scanner (dependências), o Trivy (Dockerfile e imagem) e o Semgrep (código) avisam sem barrar. Precisa de Docker e jq. Projeto inteiro: `scripts/seguranca.sh --tudo`.
