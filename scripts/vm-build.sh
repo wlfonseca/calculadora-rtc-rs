@@ -26,6 +26,7 @@ SSH=(ssh -i "$KEY" -o BatchMode=yes -o StrictHostKeyChecking=accept-new)
 # shellcheck source=scripts/sqlite-flags.sh
 source "$ROOT/scripts/sqlite-flags.sh"
 
+sh "$ROOT/scripts/gitleaks.sh"
 rsync -az --delete --exclude target/ --exclude target-completo/ --exclude .git/ --exclude '*.db' -e "${SSH[*]}" "$ROOT/" "$VM:$DEST/"
 
 if [ -f "$REF_DB" ]; then
